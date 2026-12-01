@@ -39,7 +39,7 @@ export const locationContent: Record<string, LocationContent> = {
     lead: 'Our Basel clinic at Steinenvorstadt 73, in the middle of the city centre: the same approach and the same methods as at our other locations.',
     sub: 'Reimbursement may be available through supplementary insurance, depending on your policy. Requests are welcome in English or German.',
     about: [
-      'Our Basel clinic is at Steinenvorstadt 73. Treatment follows the same principle as at every TCM.ch location: plenty of time per appointment and a clear diagnostic process.',
+      'Our clinic for acupuncture and traditional Chinese medicine in Basel is at Steinenvorstadt 73. Treatment follows the same principle as at every TCM.ch location: plenty of time per appointment and a clear diagnostic process.',
       'At your first appointment we take time to listen, look at any existing findings and carry out a TCM assessment. Only then do we decide whether acupuncture, cupping, Tuina or a herbal prescription makes sense, and in which order. If we think we cannot help you, we say so and point you elsewhere.',
       'Requests are possible in English or German. Being able to describe your symptoms precisely matters, especially during the case history.',
       'Reimbursement may be available through Swiss supplementary insurance, depending on your policy, treatment and the individual practitioner\'s recognition. We work it out with you beforehand; see our <a href="/en/health-insurance-acupuncture/">insurance guide</a>.',
@@ -50,7 +50,7 @@ export const locationContent: Record<string, LocationContent> = {
       BOOK_FAQ('Basel'),
       { q: 'What does acupuncture cost in Basel?', a: SESSION_PRICE },
       { q: 'How can I check my health insurance benefits?', a: INSURANCE },
-      { q: 'When is the Basel clinic open?', a: 'Monday to Saturday 7:30 to 19:30, Sunday 8:00 to 17:00. Appointments are by arrangement: tell us your preferred days and time of day and we come back to you with a proposal.' },
+      { q: 'When is the Basel clinic open?', a: 'Monday to Friday 7:30 to 19:30, Saturday 7:30 to 16:30. Appointments are by arrangement: tell us your preferred days and time of day and we come back to you with a proposal.' },
       { q: 'Do you treat cross-border commuters from Germany and France?', a: 'Yes. What matters is not where you live but how you are insured. If you work in Switzerland and have Swiss basic insurance, you can take out Swiss supplementary insurance for complementary medicine and claim through it. If you are insured in Germany or France, you pay us directly and submit the invoice to your insurer; whether it reimburses anything depends on your tariff. Send us your details beforehand and we tell you what to expect.' },
     ],
     hero: { src: '/images/basel-reception.webp', alt: 'Illustrative image: reception area of a TCM.ch clinic', caption: 'Illustrative image', symbolic: true },
