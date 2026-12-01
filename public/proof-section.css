@@ -12,14 +12,14 @@
   column-gap:clamp(30px,5vw,86px);row-gap:18px;align-items:start;
 }
 #home-content #s-offer .proof-intro{grid-area:intro;min-width:0}
-#home-content #s-offer .proof-heart{color:#1769B1;display:block;margin-bottom:12px}
+#home-content #s-offer .proof-heart{color:#1A73E8;display:block;margin-bottom:12px}
 #home-content #s-offer .proof-kicker{
   margin:0 0 13px;font-family:var(--font-sans);
   font-size:11px;font-weight:800;line-height:1.5;letter-spacing:.13em;
   color:#40576A;
 }
 #home-content #s-offer .proof-heading{
-  margin:0!important;max-width:760px;color:#1769B1!important;
+  margin:0!important;max-width:760px;color:#1A73E8!important;
   font-family:var(--font-sans);font-weight:700;line-height:.98;letter-spacing:-.058em;
 }
 #home-content #s-offer .proof-number{
@@ -46,13 +46,13 @@
   border-radius:50%;padding:20px 15px;
 }
 #home-content #s-offer .proof-review-source:focus-visible{
-  outline:3px solid #1769B1;outline-offset:4px;
+  outline:3px solid #1A73E8;outline-offset:4px;
 }
 #home-content #s-offer .proof-metric--top{top:0;left:27.5%;z-index:1}
 #home-content #s-offer .proof-metric--left{bottom:0;left:2%;z-index:2}
 #home-content #s-offer .proof-metric--right{bottom:0;right:2%;z-index:3}
 #home-content #s-offer .proof-metric-number{
-  display:flex;align-items:baseline;gap:4px;color:#1769B1;
+  display:flex;align-items:baseline;gap:4px;color:#1A73E8;
   font-size:clamp(46px,5.3vw,75px);font-weight:650;
   line-height:1;letter-spacing:-.055em;font-variant-numeric:tabular-nums;
 }
@@ -70,7 +70,7 @@
 #home-content #s-offer .proof-review-head{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
 #home-content #s-offer .proof-review-avatar{
   flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;
-  background:#1769B1;border-radius:50%;color:white;font-weight:750;
+  background:#1A73E8;border-radius:50%;color:white;font-weight:750;
   font-size:18px;
 }
 #home-content #s-offer .proof-review-head>div:nth-child(2){display:flex;flex-direction:column;gap:2px}
@@ -79,7 +79,7 @@
 #home-content #s-offer .proof-review-source{
   margin-left:auto;display:inline-flex;align-items:center;gap:6px;
   padding:9px 12px;border:1px solid #E4EBEF;border-radius:999px;
-  font-size:12px;font-weight:700;text-decoration:none!important;color:#1769B1;
+  font-size:12px;font-weight:700;text-decoration:none!important;color:#1A73E8;
 }
 #home-content #s-offer .proof-review blockquote{
   border:0;padding:0;margin:14px 0 0;color:#344958;
