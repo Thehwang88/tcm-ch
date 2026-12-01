@@ -197,4 +197,48 @@ const schema = { '@context': 'https://schema.org', '@type': 'AboutPage', name: t
   #page-ueber-uns .ueber-intro{padding-bottom:34px!important}
   #page-ueber-uns .sub-desc{max-width:32ch!important}
 }
+/* Mobile only: the studio videos are a user-controlled native swipe rail.
+   Overrides the legacy automatic marquee, mask, and inner-scroll rules.
+   One scroll container (the stage) prevents competing touch handlers. */
+@media(max-width:768px){
+  #page-ueber-uns #ueber-uns-bts .bts-stage{
+    display:block;
+    max-width:100%;
+    min-width:0;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    -webkit-overflow-scrolling:touch;
+    scroll-snap-type:x mandatory;
+    scroll-padding-inline:16px;
+    overscroll-behavior-x:contain;
+    scrollbar-width:none;
+    -webkit-mask-image:none!important;
+    mask-image:none!important;
+  }
+  #page-ueber-uns #ueber-uns-bts .bts-stage::-webkit-scrollbar{display:none}
+  #page-ueber-uns #ueber-uns-bts .bts-video-grid{
+    display:flex!important;
+    flex-wrap:nowrap!important;
+    gap:12px!important;
+    width:max-content!important;
+    min-width:100%;
+    max-width:none!important;
+    padding:0 16px 8px;
+    box-sizing:border-box;
+    overflow:visible!important;
+    scroll-snap-type:none!important;
+    animation:none!important;
+    transform:none!important;
+    will-change:auto!important;
+    touch-action:auto!important;
+  }
+  #page-ueber-uns #ueber-uns-bts .bts-video-grid>.bts-col-item{
+    flex:0 0 min(73vw,290px)!important;
+    width:min(73vw,290px)!important;
+    max-width:min(73vw,290px)!important;
+    scroll-snap-align:start;
+    aspect-ratio:9/16;
+  }
+}
+
 </style>
