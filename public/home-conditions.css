@@ -38,7 +38,7 @@
 }
 #home-content #s-beschwerden .home-condition-card:focus-visible,
 #home-content #s-beschwerden .home-conditions-more a:focus-visible{
-  outline:3px solid #1769B1;outline-offset:4px;
+  outline:3px solid #1A73E8;outline-offset:4px;
 }
 #home-content #s-beschwerden .home-condition-card h3{
   font-size:clamp(17px,1.5vw,21px);font-weight:750;
@@ -52,7 +52,7 @@
 #home-content #s-beschwerden .home-condition-arrow{
   display:grid;place-items:center;position:absolute;
   right:20px;bottom:19px;width:26px;height:26px;
-  color:#1769B1;font-size:23px;line-height:1;
+  color:#1A73E8;font-size:23px;line-height:1;
 }
 #home-content #s-beschwerden .home-conditions-more{
   margin-top:22px;text-align:center;
@@ -61,7 +61,7 @@
   display:inline-flex;align-items:center;justify-content:center;
   gap:14px;min-height:48px;padding:10px 20px;
   border:1px solid #D3DDE3;border-radius:999px;
-  background:#fff;color:#1769B1!important;
+  background:#fff;color:#1A73E8!important;
   font-size:15px;font-weight:750;text-decoration:none!important;
   transition:border-color .16s ease,background .16s ease;
 }
