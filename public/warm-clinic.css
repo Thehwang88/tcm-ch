@@ -9,9 +9,9 @@
    No spacing, typography, content, tracking or imagery changes here. */
 
 body.tcm-warm{
-  --tcm-offer:#E8F2FA;
-  --tcm-offer-hover:#D4E7F5;
-  --tcm-offer-border:#C8E0F2;
+  --tcm-offer:#E8F0FE;
+  --tcm-offer-hover:#D2E3FC;
+  --tcm-offer-border:#C6DAFC;
   /* Legacy aliases become NEUTRAL inside the pilot. This prevents old code that
      calls its accent "--blue" from turning decorative labels/links/icons blue. */
   --brand:var(--tcm-surface-strong);
@@ -387,7 +387,7 @@ body.tcm-warm .kf :is(.kf-opt--behandlung,.kf-opt--behandlung.is-checked,.kf-opt
   background:#fff!important;
 }
 body.tcm-warm .kf :is(.kf-opt--checkin,.kf-opt--checkin.is-checked,.kf-opt--checkin:has(input:checked)){
-  background:#E8F2FA!important;
+  background:#E8F0FE!important;
 }
 body.tcm-warm .kf :is(.kf-opt--checkin,.kf-opt--checkin.is-checked){
   background:var(--tcm-offer)!important;
@@ -481,7 +481,7 @@ body.tcm-warm .clinic-symptoms-compact .svc-card:hover{
   border-color:var(--tcm-text-soft,#505453);box-shadow:0 4px 16px rgba(23,27,26,.07);
 }
 body.tcm-warm .clinic-symptoms-compact .svc-card:focus-visible{
-  outline:3px solid var(--tcm-primary,#1769B1);outline-offset:3px;
+  outline:3px solid var(--tcm-primary,#1A73E8);outline-offset:3px;
 }
 @media(max-width:1000px){
   body.tcm-warm .clinic-symptoms-compact .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -544,7 +544,7 @@ body.tcm-location-page .clinic-symptoms-universal .svc-card:hover{
   box-shadow:0 4px 16px rgba(23,27,26,.07)!important;
 }
 body.tcm-location-page .clinic-symptoms-universal .svc-card:focus-visible{
-  outline:3px solid var(--tcm-primary,#1769B1);outline-offset:2px;
+  outline:3px solid var(--tcm-primary,#1A73E8);outline-offset:2px;
 }
 @media(max-width:1000px){
   body.tcm-location-page .clinic-symptoms-universal .svc-grid{
@@ -575,16 +575,16 @@ body.tcm-location-page :is(.usp-icon,.up-ico,.intake-icon,.sgu-icon) svg{
    No changes to the actual anchors, handlers or dataLayer tracking. */
 body.tcm-location-page :is(.sg-bs-cta,.sg-merged-cta,.std-beschwerden)
   :is(.btn-primary,.tcm-btn--primary){
-  background:var(--tcm-primary,#1769B1)!important;
-  border-color:var(--tcm-primary,#1769B1)!important;
+  background:var(--tcm-primary,#1A73E8)!important;
+  border-color:var(--tcm-primary,#1A73E8)!important;
   color:#fff!important;
   box-shadow:none!important;
   filter:none!important;
 }
 body.tcm-location-page :is(.sg-bs-cta,.sg-merged-cta,.std-beschwerden)
   :is(.btn-primary,.tcm-btn--primary):hover{
-  background:var(--tcm-primary-hover,#10558F)!important;
-  border-color:var(--tcm-primary-hover,#10558F)!important;
+  background:var(--tcm-primary-hover,#155FC4)!important;
+  border-color:var(--tcm-primary-hover,#155FC4)!important;
   box-shadow:none!important;
 }
 body.tcm-location-page .sg-bs-cta{
@@ -805,7 +805,7 @@ body.tcm-warm .symptom-scope :is(.bx-cr-badge,.bx-cr-arrow,.bx-cat-link-arrow){
   color:var(--tcm-text-soft,#505453)!important;
 }
 body.tcm-warm .symptom-scope :is(.bx-hchip,.bx-cat-link,.bx-complaint-row):focus-visible{
-  outline:3px solid var(--tcm-primary,#1769B1)!important;
+  outline:3px solid var(--tcm-primary,#1A73E8)!important;
   outline-offset:2px;
 }
 /* Other complaint/therapy cards inherit old greenish time/recognition pills. */
@@ -892,7 +892,7 @@ body.tcm-warm #home-content .wa-section--merged .wa-yuna-link:hover{
   border-color:rgba(255,255,255,.65);
 }
 body.tcm-warm #home-content .wa-section--merged .wa-yuna-link:focus-visible{
-  outline:3px solid var(--tcm-primary,#1769B1);outline-offset:3px;
+  outline:3px solid var(--tcm-primary,#1A73E8);outline-offset:3px;
 }
 body.tcm-warm #home-content .wa-section--merged .wa-concierge{
   background:#fff!important;
@@ -901,15 +901,15 @@ body.tcm-warm #home-content .wa-section--merged .wa-concierge{
   box-shadow:0 12px 32px rgba(0,0,0,.12)!important;
 }
 body.tcm-warm #home-content .wa-section--merged .wa-concierge-submit{
-  background:var(--tcm-primary,#1769B1)!important;
+  background:var(--tcm-primary,#1A73E8)!important;
   color:#fff!important;
-  border:1px solid var(--tcm-primary,#1769B1)!important;
+  border:1px solid var(--tcm-primary,#1A73E8)!important;
   box-shadow:none!important;
   min-height:48px;
 }
 body.tcm-warm #home-content .wa-section--merged .wa-concierge-submit:hover{
-  background:var(--tcm-primary-hover,#10558F)!important;
-  border-color:var(--tcm-primary-hover,#10558F)!important;
+  background:var(--tcm-primary-hover,#155FC4)!important;
+  border-color:var(--tcm-primary-hover,#155FC4)!important;
   box-shadow:none!important;
 }
 @media(max-width:900px){
@@ -1150,7 +1150,7 @@ body.tcm-warm #home-content .glb-section--compact .glb-compact-cta{
   padding:0 0 4px;min-height:36px;
 }
 body.tcm-warm #home-content .glb-section--compact .glb-compact-cta:hover{
-  color:var(--tcm-primary,#1769B1)!important;
+  color:var(--tcm-primary,#1A73E8)!important;
 }
 body.tcm-warm #home-content .glb-section--compact .glb-compact-links{
   display:flex;flex-wrap:wrap;gap:8px;align-content:center;
@@ -1170,7 +1170,7 @@ body.tcm-warm #home-content .glb-section--compact .glb-compact-links a:hover{
   color:var(--tcm-ink,#171B1A)!important;
 }
 body.tcm-warm #home-content .glb-section--compact a:focus-visible{
-  outline:3px solid var(--tcm-primary,#1769B1);outline-offset:3px;
+  outline:3px solid var(--tcm-primary,#1A73E8);outline-offset:3px;
 }
 @media(max-width:767px){
   body.tcm-warm #home-content .glb-section--compact{
@@ -1243,13 +1243,13 @@ body.tcm-warm #home-content .kkc-section--compact .kkc-compact-contact{
   background:var(--tcm-surface,#F4F2EF);
 }
 body.tcm-warm #home-content .kkc-section--compact .kkc-compact-details{
-  padding:8px 3px;color:var(--tcm-primary,#1769B1)!important;
+  padding:8px 3px;color:var(--tcm-primary,#1A73E8)!important;
 }
 body.tcm-warm #home-content .kkc-section--compact a:hover{
   text-decoration:underline!important;text-underline-offset:3px;
 }
 body.tcm-warm #home-content .kkc-section--compact a:focus-visible{
-  outline:3px solid var(--tcm-primary,#1769B1);outline-offset:3px;
+  outline:3px solid var(--tcm-primary,#1A73E8);outline-offset:3px;
 }
 /* FAQ actions previously inherited their layout from the now-removed
    Gesundheitsbibliothek inline styles. Give them independent styling. */
@@ -1260,8 +1260,8 @@ body.tcm-warm #home-content .hf-section .hf-actions{
 body.tcm-warm #home-content .hf-section .hf-appointment-cta{
   display:inline-flex;align-items:center;justify-content:center;
   min-height:46px;padding:10px 22px;
-  background:var(--tcm-primary,#1769B1)!important;
-  border:1px solid var(--tcm-primary,#1769B1);
+  background:var(--tcm-primary,#1A73E8)!important;
+  border:1px solid var(--tcm-primary,#1A73E8);
   border-radius:999px;
   color:#fff!important;
   font-size:14px;font-weight:750;text-decoration:none;
@@ -1277,7 +1277,7 @@ body.tcm-warm #home-content .hf-section .hf-questions-link:hover{
   text-decoration:underline!important;text-underline-offset:3px;
 }
 body.tcm-warm #home-content .hf-section .hf-actions a:focus-visible{
-  outline:3px solid var(--tcm-primary,#1769B1);outline-offset:3px;
+  outline:3px solid var(--tcm-primary,#1A73E8);outline-offset:3px;
 }
 @media(max-width:767px){
   body.tcm-warm #home-content .kkc-section--compact{
@@ -1357,8 +1357,8 @@ body.tcm-warm #home-content .hf-section .hf-actions a:focus-visible{
   }
   body.tcm-warm :is(.std-location-hero,.lsr-hero.hlsg,.akz .lsr-hero.akzh) .lsr-ctas > a:first-child{
     order:1!important;
-    background:var(--tcm-primary,#1769B1)!important;
-    color:#fff!important;border:2px solid var(--tcm-primary,#1769B1)!important;
+    background:var(--tcm-primary,#1A73E8)!important;
+    color:#fff!important;border:2px solid var(--tcm-primary,#1A73E8)!important;
   }
   body.tcm-warm :is(.std-location-hero,.lsr-hero.hlsg,.akz .lsr-hero.akzh) .lsr-ctas > a:nth-child(2){
     order:2!important;
@@ -1412,8 +1412,8 @@ body.tcm-warm #home-content .hf-section .hf-actions a:focus-visible{
     font-weight:750!important;text-align:center!important;text-decoration:none!important;
   }
   body.tcm-warm #generic-premium-hero .sg-text .sg-m-primary{
-    background:var(--tcm-primary,#1769B1)!important;
-    border:2px solid var(--tcm-primary,#1769B1)!important;color:#fff!important;
+    background:var(--tcm-primary,#1A73E8)!important;
+    border:2px solid var(--tcm-primary,#1A73E8)!important;color:#fff!important;
   }
   body.tcm-warm #generic-premium-hero .sg-text .sg-m-phone{
     background:transparent!important;border:2px solid var(--tcm-ink,#171B1A)!important;
@@ -1488,8 +1488,8 @@ body.tcm-warm #home-content .hf-section .hf-actions a:focus-visible{
     white-space:normal!important;
   }
   body.tcm-warm :is(.std-location-hero,.lsr-hero.hlsg,.akz .lsr-hero.akzh) .lsr-ctas > a:first-child{
-    border:1.5px solid var(--tcm-primary,#1769B1)!important;
-    background:var(--tcm-primary,#1769B1)!important;color:#fff!important;
+    border:1.5px solid var(--tcm-primary,#1A73E8)!important;
+    background:var(--tcm-primary,#1A73E8)!important;color:#fff!important;
   }
   body.tcm-warm :is(.std-location-hero,.lsr-hero.hlsg,.akz .lsr-hero.akzh) .lsr-ctas > a:nth-child(2){
     border:1.5px solid var(--tcm-ink,#171B1A)!important;
@@ -1625,7 +1625,7 @@ body.tcm-warm .kf .kf-opt--checkin,
 body.tcm-warm .kf .kf-opt--checkin.is-checked,
 body.tcm-warm .kf--gelb.kf--ruhig .kf-opt--checkin,
 body.tcm-warm .kf--gelb.kf--ruhig .kf-opt--checkin.is-checked{
-  background:#E8F2FA!important;border-color:#C8E0F2!important;
+  background:#E8F0FE!important;border-color:#C6DAFC!important;
   color:#171B1A!important;
 }
 body.tcm-warm .kf .kf-opt--behandlung,
@@ -1637,32 +1637,32 @@ body.tcm-warm .kf--gelb.kf--ruhig .kf-opt--behandlung.is-checked{
 }
 body.tcm-warm .kf .kf-opt--checkin.is-checked,
 body.tcm-warm .kf .kf-opt--behandlung.is-checked{
-  border-color:#1E6BB0!important;
-  box-shadow:inset 0 0 0 1px #1E6BB0!important;
+  border-color:#1A73E8!important;
+  box-shadow:inset 0 0 0 1px #1A73E8!important;
 }
 body.tcm-warm .sc .sc-btn--gelb,
 body.tcm-warm .sc .sc-chip--gelb,
 body.tcm-warm #home-content .home-loc-gratis{
-  background:#E8F2FA!important;
-  border-color:#C8E0F2!important;
+  background:#E8F0FE!important;
+  border-color:#C6DAFC!important;
   color:#171B1A!important;
 }
 body.tcm-warm .sc .sc-btn--gelb:hover{
-  background:#D4E7F5!important;border-color:#1E6BB0!important;
+  background:#D2E3FC!important;border-color:#1A73E8!important;
 }
 /* St. Gallen free 360° quick booking surface. This exception must be
    specific to the SG component: other .sgt-ch--primary cards can be paid. */
 body.tcm-warm .sgt .sgt-ch[data-care-cta="termin-karte-checkin"]{
-  background:#E8F2FA!important;
-  border-color:#C8E0F2!important;
+  background:#E8F0FE!important;
+  border-color:#C6DAFC!important;
   color:#171B1A!important;
 }
 body.tcm-warm .sgt .sgt-ch[data-care-cta="termin-karte-checkin"] :is(.sgt-ch-title,.sgt-ch-label,.sgt-ch-sub){
   color:#171B1A!important;
 }
 body.tcm-warm .sgt .sgt-ch[data-care-cta="termin-karte-checkin"] .sgt-ch-go{
-  color:#1769B1!important;
+  color:#1A73E8!important;
 }
 body.tcm-warm .sgt .sgt-ch[data-care-cta="termin-karte-checkin"]:hover{
-  background:#D4E7F5!important;border-color:#1769B1!important;
+  background:#D2E3FC!important;border-color:#1A73E8!important;
 }
