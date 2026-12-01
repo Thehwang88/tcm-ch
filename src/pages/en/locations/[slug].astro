@@ -77,7 +77,9 @@ const eyebrow = partnerLabel ? `${partnerLabel} · partner ${partner ? 'practice
   : underReview ? `Status under review · ${city}` : planned ? `Planned location · ${city}` : `TCM.ch clinic · ${city}`;
 const h1 = `Acupuncture & TCM in <em>${name}</em>`;
 const title = partner ? `Acupuncture & TCM ${name} · ${partner.marke} | TCM.ch` : `Acupuncture & TCM ${name} | TCM.ch`;
-const description = planned
+const description = id === 'bern' && !planned && !partner
+  ? 'Acupuncture and Chinese medicine in Bern, Marktgasse 50. Enquiries in English or German. Supplementary insurance may cover treatment.'
+  : planned
   ? underReview
     ? `Acupuncture & TCM in ${name}: status under review, not confirmed as an operating clinic. Send your request and we suggest an available practice nearby.`
     : inPreparation
