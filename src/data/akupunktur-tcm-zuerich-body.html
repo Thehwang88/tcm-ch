@@ -176,7 +176,7 @@
   .zh-proof-section .zh-proof-grid{display:none!important}
   .zh-proof-mobile{display:flex;flex-wrap:wrap;align-items:center;gap:9px 16px;font-size:13px;line-height:1.45;font-weight:600;color:#29343a}
   .zh-proof-mobile>span{display:inline-flex;align-items:center;gap:6px}
-  .zh-proof-mobile>span>span{font-weight:800;color:#2368a6}
+  .zh-proof-mobile>span>span{font-weight:800;color:#1A73E8}
 }
 </style>
 <style>
@@ -218,11 +218,11 @@
   @media(min-width:1101px){.zhx-praxis-tags{min-height:69px;align-content:flex-start}}
   .zhx-praxis-ctas .btn-primary,.zhx-praxis-ctas .btn-secondary{min-height:48px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;border-radius:100px}
   /* Softriver-CTA-Farben statt Legacy-Gruen - nur innerhalb .akz */
-  .akz .btn-primary{background:var(--tcm-primary,#1769B1);color:#fff;box-shadow:none}
-  .akz .btn-primary:hover{background:var(--tcm-primary-hover,#10558F);color:#fff}
+  .akz .btn-primary{background:var(--tcm-primary,#1A73E8);color:#fff;box-shadow:none}
+  .akz .btn-primary:hover{background:var(--tcm-primary-hover,#155FC4);color:#fff}
   /* CTA-Band liegt im Dokument ausserhalb des (unbalancierten) .akz-Wrappers - eigene Regel. */
-  .cta-band .btn-primary{background:var(--tcm-primary,#1769B1);color:#fff;box-shadow:none}
-  .cta-band .btn-primary:hover{background:var(--tcm-primary-hover,#10558F);color:#fff}
+  .cta-band .btn-primary{background:var(--tcm-primary,#1A73E8);color:#fff;box-shadow:none}
+  .cta-band .btn-primary:hover{background:var(--tcm-primary-hover,#155FC4);color:#fff}
   .akz .btn-primary:focus-visible,.akz .btn-secondary:focus-visible,.akzh-row:focus-visible,.akz .lsr-btn-primary:focus-visible,.akz .lsr-btn-ghost:focus-visible{outline:3px solid var(--brand-black,#020B10);outline-offset:2px}
   @media(prefers-reduced-motion:reduce){.akzh-row-arrow{transition:none}}
   .akz-hero{background:var(--green-mint);border-bottom:1px solid var(--border)}
@@ -430,31 +430,31 @@
     }
   }
   /* Primary CTA colour pilot: brighter modern Korean blue, Zürich funnel only. */
-  .akz .lsr-btn-primary,.akz .btn-primary{background:var(--tcm-primary,#1769B1);color:#FFFFFF;box-shadow:none}
-  .akz .lsr-btn-primary:hover,.akz .btn-primary:hover{background:var(--tcm-primary-hover,#10558F);color:#FFFFFF}
+  .akz .lsr-btn-primary,.akz .btn-primary{background:var(--tcm-primary,#1A73E8);color:#FFFFFF;box-shadow:none}
+  .akz .lsr-btn-primary:hover,.akz .btn-primary:hover{background:var(--tcm-primary-hover,#155FC4);color:#FFFFFF}
   .akz .lsr-btn-ghost{border-color:#8E877F;color:#171B1A}
   .akz .lsr-btn-ghost:hover{background:rgba(255,255,255,.32);border-color:#171B1A}
   .akz .akz-chip,.akz .zhx-tag,.akz .zhx-chip--other{background:var(--tcm-surface,#F4F2EF);color:var(--tcm-ink,#171B1A);border-color:var(--tcm-border,#D7D4D0)}
   .akz .zhx-chip:hover,.akz .zhx-chip:focus-visible{border-color:var(--tcm-text-soft,#505453);color:#171B1A}
   .akz #standorte .sc-chip:not(.sc-chip--gelb){background:var(--tcm-surface,#F4F2EF);color:var(--tcm-ink,#171B1A);border-color:var(--tcm-border,#D7D4D0)}
-  .akz #standorte .sc-btn:not(.sc-btn--gelb){background:var(--tcm-primary,#1769B1);color:#FFFFFF}
-  .akz #standorte .sc:hover .sc-btn:not(.sc-btn--gelb){background:var(--tcm-primary-hover,#10558F)}
-  .akz .kf{--kf-neon:var(--tcm-primary,#1769B1);--kf-ink:#171B1A;--kf-mint:var(--tcm-surface,#F4F2EF);--kf-mint-line:var(--tcm-border,#D7D4D0)}
-  .akz .kf .kf-btn--primary{background:var(--tcm-primary,#1769B1);border-color:var(--tcm-primary,#1769B1);color:#FFFFFF}
-  .akz .kf .kf-btn--primary:hover{background:var(--tcm-primary-hover,#10558F);border-color:var(--tcm-primary-hover,#10558F);color:#FFFFFF}
+  .akz #standorte .sc-btn:not(.sc-btn--gelb){background:var(--tcm-primary,#1A73E8);color:#FFFFFF}
+  .akz #standorte .sc:hover .sc-btn:not(.sc-btn--gelb){background:var(--tcm-primary-hover,#155FC4)}
+  .akz .kf{--kf-neon:var(--tcm-primary,#1A73E8);--kf-ink:#171B1A;--kf-mint:var(--tcm-surface,#F4F2EF);--kf-mint-line:var(--tcm-border,#D7D4D0)}
+  .akz .kf .kf-btn--primary{background:var(--tcm-primary,#1A73E8);border-color:var(--tcm-primary,#1A73E8);color:#FFFFFF}
+  .akz .kf .kf-btn--primary:hover{background:var(--tcm-primary-hover,#155FC4);border-color:var(--tcm-primary-hover,#155FC4);color:#FFFFFF}
   /* Shared kontakt-form.css applies dark text with !important to legacy form-submit.
      Match its selector here, scoped to this funnel, to keep white text on charcoal. */
   .akz .kf-huelle :is(.form-submit,form button[type=submit]):not(#w2):not(#w3):not(#w4){
-    background:var(--tcm-primary,#1769B1)!important;border-color:var(--tcm-primary,#1769B1)!important;color:#FFFFFF!important;
+    background:var(--tcm-primary,#1A73E8)!important;border-color:var(--tcm-primary,#1A73E8)!important;color:#FFFFFF!important;
   }
   .akz .kf-huelle :is(.form-submit,form button[type=submit]):not(#w2):not(#w3):not(#w4):hover{
-    background:var(--tcm-primary-hover,#10558F)!important;border-color:var(--tcm-primary-hover,#10558F)!important;color:#FFFFFF!important;
+    background:var(--tcm-primary-hover,#155FC4)!important;border-color:var(--tcm-primary-hover,#155FC4)!important;color:#FFFFFF!important;
   }
   .akz .akz-funnel-section .intake-trust-dot{background:var(--tcm-text-soft,#505453)}
   /* Final CTA is outside .akz in the existing page split: scope to this route via :has(). */
   body:has(> .akz) .cta-band{background:var(--tcm-surface-strong,#E8E6E3)!important}
-  body:has(> .akz) .cta-band .btn-primary{background:var(--tcm-primary,#1769B1);color:#FFFFFF;box-shadow:none}
-  body:has(> .akz) .cta-band .btn-primary:hover{background:var(--tcm-primary-hover,#10558F);color:#FFFFFF}
+  body:has(> .akz) .cta-band .btn-primary{background:var(--tcm-primary,#1A73E8);color:#FFFFFF;box-shadow:none}
+  body:has(> .akz) .cta-band .btn-primary:hover{background:var(--tcm-primary-hover,#155FC4);color:#FFFFFF}
 
   /* Complete grey rollout for the former beige/tinted funnel sections.
      White service and content cards remain white for visual rhythm. */
@@ -462,11 +462,11 @@
   .akz .akz-funnel-section,.akz .zh-why-section,.akz .akz-wissen-section{background:var(--tcm-surface-strong,#E8E6E3)!important}
   .akz .zhx-routing,.akz .zhx-chip--other{border-color:var(--tcm-border,#D7D4D0)}
   /* Desktop header booking CTA on the Zürich hub only. */
-  body:has(> .akz) #mainNav .nav-cta{background:var(--tcm-primary,#1769B1);color:#FFFFFF}
-  body:has(> .akz) #mainNav .nav-cta:hover{background:var(--tcm-primary-hover,#10558F);color:#FFFFFF}
+  body:has(> .akz) #mainNav .nav-cta{background:var(--tcm-primary,#1A73E8);color:#FFFFFF}
+  body:has(> .akz) #mainNav .nav-cta:hover{background:var(--tcm-primary-hover,#155FC4);color:#FFFFFF}
   /* Booking buttons inside inserted shared cards. Keep yellow offers unchanged. */
-  .akz .sc-btn:not(.sc-btn--gelb){background:var(--tcm-primary,#1769B1);color:#FFFFFF}
-  .akz .sc:hover .sc-btn:not(.sc-btn--gelb){background:var(--tcm-primary-hover,#10558F)}
+  .akz .sc-btn:not(.sc-btn--gelb){background:var(--tcm-primary,#1A73E8);color:#FFFFFF}
+  .akz .sc:hover .sc-btn:not(.sc-btn--gelb){background:var(--tcm-primary-hover,#155FC4)}
 
 
   /* Zürich mobile hero: say it once; desktop keeps the original richer lead.
@@ -495,8 +495,8 @@
 
   /* Zürich clinic chooser: its primary booking CTA must stay Korean Blue even
      when legacy global button rules override the regular .btn-primary class. */
-  .zhx-match-booking-cta.zhx-match-booking-cta{background:var(--tcm-primary,#1769B1)!important;color:#fff!important;box-shadow:none}
-  .zhx-match-booking-cta.zhx-match-booking-cta:hover{background:var(--tcm-primary-hover,#10558F)!important;color:#fff!important}
+  .zhx-match-booking-cta.zhx-match-booking-cta{background:var(--tcm-primary,#1A73E8)!important;color:#fff!important;box-shadow:none}
+  .zhx-match-booking-cta.zhx-match-booking-cta:hover{background:var(--tcm-primary-hover,#155FC4)!important;color:#fff!important}
 
   /* Paid-mobile Zürich funnel: compact condition navigation (not the home
      location-card treatment, which reserves 188px and moves the CTA to bottom). */
@@ -565,7 +565,7 @@
       text-decoration:none;
     }
     .akz .zh-cro-quick-locations a:focus-visible{
-      outline:3px solid var(--tcm-primary,#1769B1);outline-offset:2px;
+      outline:3px solid var(--tcm-primary,#1A73E8);outline-offset:2px;
     }
   }
 

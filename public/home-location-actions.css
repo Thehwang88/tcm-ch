@@ -37,13 +37,13 @@
 #home-content #s-standorte .home-loc-card--hwang .home-loc-more{
   display:inline-flex;align-items:center;justify-content:center;
   min-height:44px;max-width:100%;box-sizing:border-box;
-  border:0;border-radius:999px;background:#1769B1;
+  border:0;border-radius:999px;background:#1A73E8;
   color:#fff!important;padding:9px 18px;text-decoration:none!important;
   font-size:clamp(17px,1.65vw,22px);font-weight:750;
   line-height:1.2;white-space:normal;transition:background .15s ease;
 }
 #home-content #s-standorte .home-loc-card--hwang .home-loc-more:hover{
-  background:#105892;text-decoration:none!important;
+  background:#155FC4;text-decoration:none!important;
 }
 #home-content #s-standorte .home-loc-card--hwang .home-loc-status{
   margin:0 0 6px;color:#657782;font-weight:650;font-size:12px;
@@ -63,7 +63,7 @@
   flex-direction:column;align-items:center;justify-content:flex-start;
   gap:6px;padding:9px 5px 5px;box-sizing:border-box;
   border:0;border-radius:11px;background:transparent;
-  color:#1769B1!important;text-decoration:none!important;
+  color:#1A73E8!important;text-decoration:none!important;
   transition:background .16s ease,transform .16s ease;
 }
 #home-content #s-standorte .home-loc-card--hwang .home-loc-action svg{
@@ -74,10 +74,10 @@
   white-space:nowrap;color:#40586A;
 }
 #home-content #s-standorte .home-loc-card--hwang .home-loc-action:hover{
-  background:#E8F2F9;transform:translateY(-2px);color:#105892!important;
+  background:#E8F0FE;transform:translateY(-2px);color:#155FC4!important;
 }
 #home-content #s-standorte .home-loc-card--hwang .home-loc-action--calendar{
-  background:#EAF3FA;
+  background:#E8F0FE;
 }
 #home-content #s-standorte .home-loc-card--hwang .home-loc-hours{
   display:flex;flex-direction:column;align-items:center;
@@ -88,7 +88,7 @@
   font-weight:700;color:#384F60;margin-bottom:3px;
 }
 #home-content #s-standorte .home-loc-card--hwang :is(.home-loc-action,.home-loc-more,.home-loc-visual):focus-visible{
-  outline:3px solid #1769B1;outline-offset:3px;
+  outline:3px solid #1A73E8;outline-offset:3px;
 }
 #home-content #s-standorte .home-loc-card--planned .home-loc-action--calendar{
   background:#EDF1F4;color:#50697A!important;

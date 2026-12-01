@@ -30,7 +30,7 @@
   #page-therapien a.svc-card:focus-visible,
   #page-therapien .therapy-specialists a:focus-visible,
   #page-therapien .therapy-help-button:focus-visible{
-    outline:3px solid #1769B1;outline-offset:3px;
+    outline:3px solid #1A73E8;outline-offset:3px;
   }
   #page-therapien .svc-photo-wrap{
     display:block;position:relative;aspect-ratio:8/5!important;height:auto!important;
@@ -69,12 +69,12 @@
   #page-therapien .svc-cta{
     display:inline-flex;justify-content:flex-start;align-items:center;gap:6px;
     align-self:flex-start;margin-top:auto;padding:10px 0 0!important;
-    border:0!important;color:#1769B1!important;
+    border:0!important;color:#1A73E8!important;
     font-size:14px!important;font-weight:600!important;line-height:1.3;
   }
   #page-therapien .svc-cta svg{
     flex:0 0 14px;width:14px;height:14px;
-    color:#1769B1;transition:transform .18s ease;
+    color:#1A73E8;transition:transform .18s ease;
   }
   #page-therapien .svc-card:hover .svc-cta svg{transform:translateX(2px)}
   #page-therapien .therapy-specialists{
@@ -88,7 +88,7 @@
     display:flex;gap:9px 18px;flex-wrap:wrap;
   }
   #page-therapien .therapy-specialists a{
-    color:#1769B1;text-decoration:underline;text-underline-offset:3px;
+    color:#1A73E8;text-decoration:underline;text-underline-offset:3px;
     text-decoration-color:rgba(23,105,177,.32);font-size:13px;
   }
   #page-therapien .therapy-help{
@@ -107,10 +107,10 @@
   #page-therapien .therapy-help-button{
     display:inline-flex;justify-content:center;align-items:center;
     flex-shrink:0;min-height:48px;padding:12px 23px;border:0;
-    border-radius:999px;background:#1769B1;color:#fff;
+    border-radius:999px;background:#1A73E8;color:#fff;
     font-size:15px;font-weight:700;cursor:pointer;
   }
-  #page-therapien .therapy-help-button:hover{background:#145A9B}
+  #page-therapien .therapy-help-button:hover{background:#155FC4}
   @media(max-width:1050px){
     #page-therapien .svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   }

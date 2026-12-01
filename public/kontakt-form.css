@@ -329,7 +329,7 @@ body.tcm-warm .kf .kf-opts .kf-opt--checkin:has(input:checked){
    Preserve campaign offer semantics and show Cloudflare Turnstile fully. */
 .kf[data-kf],.kf-huelle:has(form){
   --kf-neon:#1A73E8;--kf-ink:#172A37;--kf-mid:#60727F;
-  --kf-line:#E3E9EE;--kf-mint:#EAF3FA;--kf-mint-line:#D1E5F3;
+  --kf-line:#E3E9EE;--kf-mint:#E8F0FE;--kf-mint-line:#D1E5F3;
   width:100%;max-width:540px;box-sizing:border-box;
   padding:clamp(19px,2.8vw,28px)!important;
   background:#fff!important;color:#172A37;
@@ -400,7 +400,7 @@ body.tcm-warm .kf .kf-opts .kf-opt--checkin:has(input:checked){
 }
 .kf[data-kf] .kf-btn--primary:hover,
 .kf-huelle :is(.form-submit,form button[type=submit]):not(#w2):not(#w3):not(#w4):hover{
-  background:#115890!important;border-color:#115890!important;
+  background:#155FC4!important;border-color:#155FC4!important;
 }
 .kf[data-kf] .kf-opts .kf-opt{border-radius:16px;border-width:1px}
 .kf[data-kf] .kf-opts .kf-opt--checkin{background:#E8F0FE!important}
