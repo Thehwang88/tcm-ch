@@ -76,8 +76,8 @@ nav#mainNav{height:var(--header-h,76px);border-bottom:1px solid rgba(2,11,16,.08
   }
   #mainNav .nav-phone-number{display:inline}
   #mainNav .nav-phone svg{width:17px;height:17px;flex:none}
-  #mainNav .nav-phone:hover{color:#1769B1}
-  #mainNav .nav-phone:focus-visible{outline:2px solid #1769B1;outline-offset:2px;border-radius:5px}
+  #mainNav .nav-phone:hover{color:#1A73E8}
+  #mainNav .nav-phone:focus-visible{outline:2px solid #1A73E8;outline-offset:2px;border-radius:5px}
 }
 @media(min-width:901px) and (max-width:1100px){
   #mainNav .nav-phone{gap:6px;font-size:12px}
@@ -161,7 +161,7 @@ nav#mainNav{height:var(--header-h,76px);border-bottom:1px solid rgba(2,11,16,.08
 /* Drawer-CTA: Markengrün, gross, sticky am unteren Rand des Scrollbereichs */
 .drw-group--cta{position:sticky;bottom:0;background:#fff;border-top:1px solid rgba(2,11,16,.08);padding:12px 18px calc(14px + env(safe-area-inset-bottom));margin-top:auto;box-shadow:0 -10px 24px rgba(2,11,16,.05)}
 .drw-cta-primary{background:var(--nav-green)!important;color:var(--nav-ink)!important;min-height:48px;border-radius:100px!important;font-size:15px;font-weight:700;box-shadow:none!important}
-.drw-cta-primary:hover{background:var(--tcm-primary-hover,#10558F)!important;color:#fff!important}
+.drw-cta-primary:hover{background:var(--tcm-primary-hover,#155FC4)!important;color:#fff!important}
 .drw-cta-primary svg{stroke:var(--nav-ink)}
 .drw-cta-secondary{border-radius:100px;min-height:44px}
 .drw-cta-wa{color:var(--nav-green-dark);border-color:rgba(23,27,26,.45)}
@@ -316,12 +316,12 @@ nav#mainNav{z-index:850}
 #mainNav .nav-aud-opt.active::before,
 #siteDrawer .drw-aud-opt.active::before{background:#171B1A!important}
 #siteDrawer .drw-cta-primary{
-  background:#1769B1!important;
-  border-color:#1769B1!important;color:#fff!important;
+  background:#1A73E8!important;
+  border-color:#1A73E8!important;color:#fff!important;
 }
 #siteDrawer .drw-cta-primary:hover{
-  background:#10558F!important;
-  border-color:#10558F!important;color:#fff!important;
+  background:#155FC4!important;
+  border-color:#155FC4!important;color:#fff!important;
 }
 #siteDrawer .drw-cta-primary svg{stroke:#fff!important}
 #siteDrawer .drw-cta-wa{color:#171B1A;border-color:#D7D4D0}

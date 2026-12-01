@@ -20,7 +20,7 @@
 .tcm-booking-content .sgt-form{width:100%!important;max-width:none!important}
 .tcm-booking-content [data-kf],.tcm-booking-content form{max-width:100%!important}
 .tcm-booking-content :is(input,textarea,select,button){font-family:inherit}
-.tcm-booking-content [data-kf] .kf-btn--primary,.tcm-booking-content .form-submit{background:var(--tcm-primary,#1769B1)!important;border-radius:999px!important;color:#fff!important}
+.tcm-booking-content [data-kf] .kf-btn--primary,.tcm-booking-content .form-submit{background:var(--tcm-primary,#1A73E8)!important;border-radius:999px!important;color:#fff!important}
 .tcm-booking-content .akz{padding:0!important;background:#fff!important}
 .tcm-booking-content #zh-funnel{padding:0!important;margin:0!important;background:#fff!important;min-height:0!important}
 .tcm-booking-content #zh-funnel>.wrap{padding:0!important;max-width:none!important;width:100%!important}
@@ -35,8 +35,8 @@
 .tcm-booking-content #home-contact-form .contact-inline-grid>.reveal:first-child{display:none!important}
 .tcm-booking-content #home-contact-form .contact-inline-grid>.reveal{opacity:1!important;transform:none!important;visibility:visible!important}
 .tcm-booking-content #home-contact-form .inline-form-card{padding:0!important}
-.tcm-booking-sheet :is(input,select,textarea,button,a):focus-visible{outline:3px solid #1769B1!important;outline-offset:3px}
-.tcm-booking-sheet .tcm-booking-close:focus-visible{outline:3px solid #1769B1;outline-offset:3px}
+.tcm-booking-sheet :is(input,select,textarea,button,a):focus-visible{outline:3px solid #1A73E8!important;outline-offset:3px}
+.tcm-booking-sheet .tcm-booking-close:focus-visible{outline:3px solid #1A73E8;outline-offset:3px}
 @media(min-width:768px){.tcm-booking-sheet[open]{inset:0;margin:auto;width:min(560px,calc(100vw - 32px))}.tcm-booking-panel{max-height:min(92dvh,920px);border-radius:22px;box-shadow:0 15px 55px rgba(0,0,0,.2)}}
 @media(prefers-reduced-motion:no-preference){.tcm-booking-sheet[open] .tcm-booking-panel{animation:tcm-booking-in .2s ease-out}@keyframes tcm-booking-in{from{transform:translateY(18px);opacity:.9}to{transform:translateY(0);opacity:1}}}
 
@@ -99,14 +99,14 @@
   display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;font-size:13px;color:#566875
 }
 #tcm-booking-sheet .tcm-booking-content--home .kf-home-callback input{
-  accent-color:#1769B1;width:18px;height:18px;flex:0 0 18px;margin:0
+  accent-color:#1A73E8;width:18px;height:18px;flex:0 0 18px;margin:0
 }
 #tcm-booking-sheet .tcm-booking-content--home .kf-home-callback small{
   flex-basis:100%;padding-left:26px;margin-top:-5px;font-size:11px;color:#7D8A94
 }
 #tcm-booking-sheet .tcm-booking-content--home .kf-home-service[hidden]{display:none!important}
 #tcm-booking-sheet .tcm-booking-content--home .kf-btn--primary{
-  background:#1769B1!important;border-radius:999px!important;min-height:50px!important
+  background:#1A73E8!important;border-radius:999px!important;min-height:50px!important
 }
 /* Zürich's native inline form lives in the same dialog, without dragging its
    heading, proof strip, location grid or the full Zürich funnel along. */
