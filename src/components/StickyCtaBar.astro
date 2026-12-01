@@ -249,10 +249,8 @@ const TEL = `tel:+${site.whatsapp}`;
       if (r.top + (window.scrollY || 0) < window.innerHeight * 1.5) { target = el; }
       break;                                                 // nur den ersten sichtbaren pruefen
     }
-    // Mobile home: the real blue hero button is below the initial viewport on
-    // browsers with expanded bottom chrome. Observe that button—not the whole
-    // hero—so the shared sticky booking action is available until it comes into
-    // view, without shrinking the authentic team photo or duplicating CTAs.
+    // Mobile home: use the real blue hero CTA as the visibility anchor.
+    // Its top-to-bottom scroll gate is handled below the shared apply() helper.
     if (location.pathname === '/') {
       var homeHeroButton = document.querySelector('#heroPatient .sr-cta .sr-btn--solid');
       if (homeHeroButton) target = homeHeroButton;
@@ -277,6 +275,31 @@ const TEL = `tel:+${site.whatsapp}`;
       }
       if (bar.classList.contains('is-visible') !== on) bar.classList.toggle('is-visible', on);
     };
+    // Homepage only: do not show a second booking button while visitors are
+    // approaching the actual hero CTA. The sticky bar becomes eligible ONLY
+    // after the blue CTA has scrolled above the viewport (not while it is
+    // initially below the fold on a short screen). Existing form/keyboard
+    // suppression in apply() stays in force.
+    if (location.pathname === '/' && target && target.closest('#heroPatient')) {
+      var homeRaf = 0;
+      var decideHome = function () {
+        baseOn = target.getBoundingClientRect().bottom <= 0;
+        apply();
+      };
+      var scheduleHome = function () {
+        if (!homeRaf) homeRaf = requestAnimationFrame(function () { homeRaf = 0; decideHome(); });
+      };
+      decideHome();
+      window.addEventListener('scroll', scheduleHome, { passive: true });
+      window.addEventListener('resize', scheduleHome);
+      if (window.visualViewport) window.visualViewport.addEventListener('resize', scheduleHome);
+      document.addEventListener('focusin', scheduleHome);
+      document.addEventListener('focusout', function () { setTimeout(scheduleHome, 0); });
+      window.addEventListener('pageshow', scheduleHome);
+      window.addEventListener('load', scheduleHome);
+      window.addEventListener('hashchange', scheduleHome);
+      return;
+    }
     if (homeForm) apply();
     if (!('IntersectionObserver' in window) || !target) { baseOn = true; apply(); return; }
     new IntersectionObserver(function (entries) {
