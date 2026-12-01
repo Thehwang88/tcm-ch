@@ -25,7 +25,7 @@
   font-weight:800;line-height:1.08;letter-spacing:-.052em;text-wrap:balance;
 }
 #home-content #home-contact-form .home-kontakt-intro h2 em{
-  display:block;font-style:normal;color:#1769B1;font-weight:800;
+  display:block;font-style:normal;color:#1A73E8;font-weight:800;
 }
 #home-content #home-contact-form .home-kontakt-lead{
   max-width:43ch;margin:0;font-size:clamp(16px,1.38vw,18px);
@@ -40,7 +40,7 @@
   font-size:13.5px;line-height:1.4;font-weight:700;color:#344E60;
 }
 #home-content #home-contact-form .home-kontakt-benefits li span{
-  display:grid;place-items:center;color:#1769B1;
+  display:grid;place-items:center;color:#1A73E8;
   width:19px;height:19px;border-radius:50%;background:#E4EFF8;font-size:13px;
 }
 #home-content #home-contact-form .home-kontakt-methods{
@@ -50,7 +50,7 @@
   display:inline-flex;align-items:center;justify-content:center;
   gap:9px;min-height:43px;box-sizing:border-box;
   padding:9px 15px;border:1px solid #D4E1E9;border-radius:999px;
-  background:rgba(255,255,255,.75);color:#1769B1!important;
+  background:rgba(255,255,255,.75);color:#1A73E8!important;
   text-decoration:none!important;font-size:13px;font-weight:750;
   transition:background .16s ease,border-color .16s ease;
 }
@@ -61,7 +61,7 @@
   background:#fff;border-color:#A7C4DA;
 }
 #home-content #home-contact-form .home-kontakt-method:focus-visible{
-  outline:3px solid #1769B1;outline-offset:3px;
+  outline:3px solid #1A73E8;outline-offset:3px;
 }
 #home-content #home-contact-form .home-kontakt-form-panel{
   justify-self:end;width:100%;max-width:490px;min-width:0;
