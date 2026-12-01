@@ -267,14 +267,14 @@ export const locationContent: Record<string, LocationContent> = {
     lead: 'Our TCM.ch Bern clinic is open at Marktgasse 50, 3011 Bern, in the Old Town.',
     sub: 'Acupuncture and Traditional Chinese Medicine in central Bern. Request your appointment directly; we reply with an available time.',
     about: [
-      'Our TCM.ch Bern clinic is open at Marktgasse 50, 3011 Bern. We offer acupuncture, Tuina, cupping and Chinese herbal therapy, with an individual assessment before treatment. Send your appointment request through the form or contact us by phone or WhatsApp.',
-      'Opening hours are Monday–Saturday 07:30–19:30 and Sunday 08:00–17:00; appointments are arranged individually. The Google Business Profile is not public yet, so use the address-based map and directions instead.',
+      'Our clinic for acupuncture and traditional Chinese medicine in Bern is at Marktgasse 50, 3011 Bern. We offer acupuncture, Tuina, cupping and Chinese herbal therapy, with an individual assessment before treatment. Send your appointment request through the form or contact us by phone or WhatsApp.',
+      'Opening hours are Monday–Friday 07:30–19:30 and Saturday 07:30–16:30; appointments are arranged individually. The Google Business Profile is not public yet, so use the address-based map and directions instead.',
     ],
     area: 'Our clinic is located at Marktgasse 50 in Bern Old Town, convenient for patients from Bern, Köniz, Ostermundigen, Ittigen, Zollikofen, Muri bei Bern and Worb.',
     faqs: [
       { q: 'Where is the Bern TCM.ch clinic?', a: 'The confirmed address is Marktgasse 50, 3011 Bern, Switzerland. Use the address-based map for directions.' },
       { q: 'Is the Bern clinic open?', a: 'Yes. Our Bern clinic at Marktgasse 50 is operating and you can request appointments directly.' },
-      { q: 'What are the Bern clinic opening hours?', a: 'Monday–Saturday 07:30–19:30 and Sunday 08:00–17:00. Appointments are by arrangement.' },
+      { q: 'What are the Bern clinic opening hours?', a: 'Monday–Friday 07:30–19:30 and Saturday 07:30–16:30. Appointments are by arrangement.' },
       { q: 'How can I book an appointment?', a: 'Submit the form on this page, call us or write on WhatsApp. We will confirm a suitable appointment for Marktgasse 50.' },
       { q: 'How can I check insurance reimbursement?', a: INSURANCE },
     ],
