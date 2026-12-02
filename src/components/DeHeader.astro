@@ -89,7 +89,7 @@ const patientDrawer = `
   </div>
   <div class="drw-group drw-group--cta patient-drawer-actions">
     <div class="drw-cta-grid">
-      <button type="button" class="drw-cta-primary" onclick="drawerClose();setTimeout(function(){var btn=document.getElementById('navCtaBtn');if(btn)btn.click();else window.location.href='/kontakt/';},300)">Termin anfragen</button>
+      <a class="drw-cta-primary" href="/kontakt/#formular" data-nav-appointment>Termin anfragen</a>
       <div class="drw-cta-row">
         <a href="tel:+41775236122" class="drw-cta-secondary" onclick="drawerClose()">Anrufen</a>
         <a href="${patientWa}" target="_blank" rel="noopener" class="drw-cta-secondary drw-cta-wa" onclick="drawerClose()">WhatsApp</a>
