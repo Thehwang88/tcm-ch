@@ -9,6 +9,9 @@
 import header from '../data/header.html?raw';
 interface Props { appointmentHref?: string }
 const { appointmentHref = '/kontakt/#formular' } = Astro.props;
+// Reuse the exact booking dialog already used by the primary hero CTAs.
+const bookingType = ({ '#home-contact-form': 'home', '#zh-funnel': 'zh', '#offer-form': 'sg', '#anfrage-box': 'clinic', '#termin': 'clinic', '#kontakt': 'clinic' } as Record<string,string>)[appointmentHref];
+const bookingAttrs = bookingType ? ` data-booking-sheet="${bookingType}" data-care-cta="header-appointment"` : '';
 import { PRO_NAV, PRO_NAV_OVERVIEW, type NavItem } from '../data/pro/architecture';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -106,7 +109,7 @@ if (source.split('<div class="drw-body">').length !== 2 || source.split(drawerTa
 }
 const html = source.replace('<div class="drw-body">','<div class="drw-body drw-body--legacy">')
   .replace(drawerTail, '  </div>' + patientDrawer + ' </div>\n<div id="drawerOverlay"')
-  .replaceAll('href="/kontakt/#formular" data-nav-appointment', `href="${esc(appointmentHref)}" data-nav-appointment`);
+  .replaceAll('href="/kontakt/#formular" data-nav-appointment', `href="${esc(appointmentHref)}" data-nav-appointment${bookingAttrs}`);
 ---
 <Fragment set:html={html} />
 <!-- Global promotional check-in banner and its booking-sheet popup trigger intentionally removed.

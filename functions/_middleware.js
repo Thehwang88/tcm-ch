@@ -31,5 +31,13 @@ export async function onRequest(context) {
     url.pathname += '/';
     return new Response(null, { status: 308, headers: { Location: url.toString() } });
   }
-  return context.next();
+  const response = await context.next();
+  // Public HTML must revalidate after deployment; otherwise stale header markup
+  // can keep an obsolete appointment destination even when the JS is current.
+  if (response.status === 200 && (context.request.method === 'GET' || context.request.method === 'HEAD') && /text\/html/i.test(response.headers.get('content-type') || '') && !/no-store/i.test(response.headers.get('cache-control') || '')) {
+    const fresh = new Response(response.body, response);
+    fresh.headers.set('Cache-Control', 'no-cache, must-revalidate');
+    return fresh;
+  }
+  return response;
 }

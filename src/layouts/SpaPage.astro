@@ -148,7 +148,7 @@ const htmlAfter = bodyAfter ? upgradeLegacyForms(bodyAfter, kfCtx('leaf-b')).rep
     <ConcernSheet />
     <BookingSheet />
     {winterSnowTarget && <WinterSnow target={winterSnowTarget} />}
-    <script src="/header.js" is:inline defer></script>
+    <script src="/header.js?v=20261202-header" is:inline defer></script>
     <script src="/home.js" is:inline defer></script>
     {/* Fresh therapy-link navigation must begin at the hero; preserves explicit anchors and Back scroll. */}
     {path.startsWith('/therapien/') && <script src="/therapy-hero-entry.js" is:inline defer></script>}

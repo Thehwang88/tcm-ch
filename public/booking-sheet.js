@@ -122,6 +122,8 @@
     // Cards that have not initialised yet still use their normal in-page fallback.
     if(node.hasAttribute('data-kf')&&!node.__kfGoto)return false;
     if(!setLocation(node,btn.getAttribute('data-booking-location')||''))return false;
+    // A header drawer locks body scrolling; release it before showing the dialog.
+    if(btn.closest('#siteDrawer.open') && typeof window.drawerClose==='function') window.drawerClose();
     pending=true;
     var marker=document.createComment('booking-sheet-origin');
     node.parentNode.insertBefore(marker,node);
@@ -156,8 +158,9 @@
     if(scroller)scroller.scrollTop=0;
     var close=dialog.querySelector('[data-booking-close]');
     if(close)close.focus({preventScroll:true});
-    push('booking_sheet_open',{source_page:location.pathname,form_variant:type});
-    if(type==='zh')push('zh_hub_cta_click',{placement:'hero'});
+    var inHeader=btn.hasAttribute('data-nav-appointment');
+    push('booking_sheet_open',{source_page:location.pathname,form_variant:type,placement:inHeader?'header_booking_sheet':'hero_booking_sheet'});
+    if(type==='zh')push('zh_hub_cta_click',{placement:inHeader?'header':'hero'});
     pending=false;
     return true;
   }
