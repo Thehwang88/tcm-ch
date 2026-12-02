@@ -7,6 +7,8 @@
 // «Für Fachpersonen» (Desktop-Mega-Panel + Drawer-Akkordeons) wird aus PRO_NAV generiert
 // (src/data/pro/architecture.ts): Kategorien statt Einzelseiten; geplante Routen = «bald», ohne Link.
 import header from '../data/header.html?raw';
+interface Props { appointmentHref?: string }
+const { appointmentHref = '/kontakt/#formular' } = Astro.props;
 import { PRO_NAV, PRO_NAV_OVERVIEW, type NavItem } from '../data/pro/architecture';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -103,7 +105,8 @@ if (source.split('<div class="drw-body">').length !== 2 || source.split(drawerTa
   throw new Error('DE header: drawer wrapper changed');
 }
 const html = source.replace('<div class="drw-body">','<div class="drw-body drw-body--legacy">')
-  .replace(drawerTail, '  </div>' + patientDrawer + ' </div>\n<div id="drawerOverlay"');
+  .replace(drawerTail, '  </div>' + patientDrawer + ' </div>\n<div id="drawerOverlay"')
+  .replaceAll('href="/kontakt/#formular" data-nav-appointment', `href="${esc(appointmentHref)}" data-nav-appointment`);
 ---
 <Fragment set:html={html} />
 <!-- Global promotional check-in banner and its booking-sheet popup trigger intentionally removed.
