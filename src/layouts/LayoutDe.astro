@@ -111,7 +111,7 @@ const year = 2026;
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} is:inline />}
   </head>
   <body class="tcm-warm">
-    <DeHeader />
+    <DeHeader appointmentHref={path.replace(/\/$/, '') === '/kontakt' ? '#formular' : undefined} />
 
     <main data-no-sticky-cta={stickyCta ? undefined : ''} data-wa-neutral={sensibel ? '' : undefined}>
       <slot />

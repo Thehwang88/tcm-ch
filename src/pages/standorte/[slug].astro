@@ -484,7 +484,7 @@ const weiterlesenHtml = '<section class="section sg-weiterlesen" id="weiterlesen
   '<a href="/koerpersignale/" class="sg-wl-all">Alle Körpersignale <span aria-hidden="true">→</span></a></div></div></section>';
 ---
 {migrated ? (
-  <SpaPage title={title} description={description} path={`/standorte/${slug}`} body="" schema={schema} noindex={!!data.noindex} robots="noindex, follow">
+  <SpaPage title={title} description={description} path={`/standorte/${slug}`} body="" appointmentHref="#anfrage-box" schema={schema} noindex={!!data.noindex} robots="noindex, follow">
     {/* Wie St. Gallen (HeroStandardSG): Hero und Kontakt-/Praxisbereich vor #page-standort, damit dort weder die
         seitenweiten Karten-/Abstandsregeln ([id^="page-"] …) noch die Hero-Geschwisterregel (#sg-premium-hero ~ section) greifen. */}
     {sgPilot ? <HeroSg data={data} /> : <Hero data={data} />}
@@ -536,7 +536,7 @@ const weiterlesenHtml = '<section class="section sg-weiterlesen" id="weiterlesen
     <ClinicConcierge slot="pre-footer" locationName={conciergeName} status={conciergeStatus} />
   </SpaPage>
 ) : (
-  <SpaPage title={title} description={description} path={`/standorte/${slug}`} body={spaBody} schema={schema}>
+  <SpaPage title={title} description={description} path={`/standorte/${slug}`} body={spaBody} appointmentHref={slug === 'st-gallen' ? '#offer-form' : /id="termin"/.test(spaBody) ? '#termin' : /id="kontakt"/.test(spaBody) ? '#kontakt' : undefined} schema={schema}>
     {slug === 'st-gallen' && <style is:global>{`
       /* St. Gallen primary landing page: compact mobile section rhythm only. */
       @media(max-width:767px){

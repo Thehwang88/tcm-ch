@@ -17,6 +17,7 @@ interface Props {
   description: string;
   path: string;
   body: string;       // captured SPA page HTML (with __TURNSTILE_SITEKEY__ tokens)
+  appointmentHref?: string;
   schema?: object;
   /** Optional per-page OG image (absolute URL); defaults to the site image. */
   ogImage?: string;
@@ -138,7 +139,7 @@ const htmlAfter = bodyAfter ? upgradeLegacyForms(bodyAfter, kfCtx('leaf-b')).rep
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} is:inline />}
   </head>
   <body class={`${warmClinicPalette ? "tcm-warm" : ""}${path.startsWith("/standorte/") ? " tcm-location-page" : ""}`.trim()}>
-    <DeHeader />
+    <DeHeader appointmentHref={Astro.props.appointmentHref ?? (path.replace(/\/$/, '') === '/akupunktur-tcm-zuerich' ? '#zh-funnel' : undefined)} />
     <slot />
     <Fragment set:html={html} /><slot name="body-insert" />{htmlAfter && <Fragment set:html={htmlAfter} />}
     {/* Optional end-of-page conversion section, after the page body but before the global footer. */}

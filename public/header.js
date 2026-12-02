@@ -216,51 +216,15 @@ function navMoreToggle(){
   setAudience('patient'); // Default, hält Optik und Panels konsistent
 })();
 
-/* Shared appointment navigation: native contact link is the fail-safe.
-   Prefer the current page's visible, status-aware booking form or card.
-   Never submit a form or change its selected location/appointment type. */
-(function(){
-  function visible(el){
-    return el && !el.closest('[hidden], [inert], dialog:not([open])') &&
-      el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
-  }
-  function localTarget(){
-    var selectors = [
-      '#anfrage-box', '#home-contact-form', '#zh-funnel [data-kf]', '#zh-funnel',
-      '#offer-form', '#formular [data-kf]', '#formular',
-      '#kontakt [data-kf]', '#termin [data-kf]', '[data-kf]',
-      '.inline-form-card', '#kontakt', '#termin-formular', '#termin'
-    ];
-    for(var i=0;i<selectors.length;i++){
-      var nodes=document.querySelectorAll(selectors[i]);
-      for(var j=0;j<nodes.length;j++){
-        var node=nodes[j];
-        if(visible(node) && !node.closest('#mainNav, #siteDrawer, dialog')) return node;
-      }
-    }
-    return null;
-  }
-  document.addEventListener('click',function(e){
-    var link=e.target.closest && e.target.closest('[data-nav-appointment]');
-    if(!link || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    if(link.closest('#siteDrawer.open')) drawerClose();
-    var target=localTarget();
-    if(!target) return; // native /kontakt/#formular navigation
-    try{
-      if(typeof window.kfGoto==='function' && window.kfGoto(target)){
-        e.preventDefault();
-        return;
-      }
-    }catch(err){ /* retain the ordinary scroll fallback */ }
-    try{
-      var nav=document.getElementById('mainNav');
-      var offset=nav ? nav.getBoundingClientRect().height + 12 : 80;
-      var y=Math.max(0,window.scrollY+target.getBoundingClientRect().top-offset);
-      window.scrollTo({top:y,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-      e.preventDefault();
-    }catch(err){ /* native link remains available */ }
-  });
-})();
+/* Appointment destinations are rendered as real links by DeHeader. The
+   existing form's own anchor handler (when available) controls scroll/focus.
+   Only close the drawer before native navigation; never cancel a header click. */
+document.addEventListener('click',function(e){
+  var link=e.target.closest && e.target.closest('[data-nav-appointment]');
+  if(!link || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if(link.closest('#siteDrawer.open')) drawerClose();
+},true);
+
 /* Mobile audit B2: flag wide tables that actually overflow so CSS can show a
    horizontal-scroll hint (fade + chevron). Toggles on load and resize. */
 (function(){

@@ -44,12 +44,16 @@ for (const p of pages) {
 ok(divCards === 0, `keine <div onclick>-Standortkarten (${divCards} gefunden)`);
 ok(aCards > 0 && deadHref.length === 0, `${aCards} <a>-Standortkarten, Ziele existieren${deadHref.length ? ': fehlt ' + deadHref.slice(0, 3).join(', ') : ''}`);
 
-console.log('3. Header-CTA nutzt das Formular der Seite');
-const hj = readFileSync('public/header.js', 'utf8');
-ok(/#home-contact-form, \.inline-form-card/.test(hj), 'header.js: Formular-Erkennung inkl. .inline-form-card');
-for (const p of pages.filter((x) => /zuerich|frauenfeld/.test(x))) {
+console.log('3. Header-CTA: echte Links mit existierendem Ziel auf jeder Standortseite');
+for (const p of [...pages, 'dist/index.html', 'dist/kontakt/index.html', 'dist/therapien/index.html']) {
   const s = readFileSync(p, 'utf8');
-  ok(/inline-form-card|id="home-contact-form"/.test(s), `${p.replace('dist', '').replace('index.html', '')}: Formular vorhanden`);
+  const href = /<a\b[^>]*id="navCtaBtn"[^>]*href="([^"]+)"/.exec(s)?.[1];
+  const label = p.replace('dist', '').replace('index.html', '');
+  const local = href?.startsWith('#');
+  const expected = pages.includes(p) || p === 'dist/index.html' || p === 'dist/kontakt/index.html';
+  ok(!!href && (!expected || local), label + ': echter' + (expected ? ' lokaler' : '') + ' Header-Link');
+  if (local) ok(s.includes('id="' + href.slice(1) + '"'), label + ': Anker ' + href + ' existiert');
+  else if (href) ok(href === '/kontakt/#formular' && existsSync('dist/kontakt/index.html') && readFileSync('dist/kontakt/index.html','utf8').includes('id="formular"'), label + ': Kontakt-Fallback existiert');
 }
 
 console.log(fails ? `\n${fails} Fehler` : '\nStandort-UX-Gate: 0 Fehler');
