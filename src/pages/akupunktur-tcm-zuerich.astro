@@ -10,6 +10,7 @@ import BrandSignature from '../components/BrandSignature.astro';
 import { therapyCardsGridHtml } from '../data/therapy-cards';
 import { cardHref, clinicById } from '../lib/standort-card';
 import { NETZ_THERAPIEN } from '../data/standorte';
+import '../styles/zh-bahnhof-popup.css';
 
 // Zürcher Standort-Optionen im Termin-Formular aus der zentralen Quelle (src/data/zuerich-termin.ts)
 // statt hartcodiert - geplante Standorte (clinic.status) nur mit Vormerk-/Partner-Optionen.
@@ -39,14 +40,24 @@ const zhCards = '<div class="sc-grid sc-grid--3 zh-home-loc-grid">' +
     const clinic = clinicById(id);
     if (clinic.status !== 'operational' || !clinic.bild) throw new Error(`Zürich-Funnel: missing operational clinic image for ${id}`);
     const name = escCard(clinic.name);
+    // Editorial Zürich City pop-up treatment only for Bahnhofstrasse.
+    // Keep the real clinic identity, bookable status, links and tracking unchanged.
+    const isCityPopup = id === 'zuerich-bahnhofstrasse';
+    const popupCardClass = isCityPopup ? ' zh-home-loc-card--popup' : '';
+    const popupBadge = isCityPopup ? '<span class="zh-popup-sticker" aria-hidden="true">POP-UP <span>↗</span></span>' : '';
+    const titleBlock = isCityPopup
+      ? '<div class="zh-popup-kicker">ZÜRICH CITY · TCM.CH</div><h3 class="home-loc-name zh-popup-title"><span class="zh-popup-visually-hidden">Zürich </span><span>Bahnhofstrasse</span></h3><p class="zh-popup-caption">Moderne Akupunktur. Mitten in Zürich.</p>'
+      : `<h3 class="home-loc-name">${pin}<span>${name}</span></h3>`;
+
     const href = escCard(cardHref(clinic, 'de'));
     // Same event name and payload as the prior whole-card link, never a conversion.
     const tracking = `onclick="window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'zh_standort_card_click',standort:'${id}'})"`;
-    return `<article class="home-loc-card home-loc-card--image zh-home-loc-card" aria-label="TCM.ch ${name}">
+    return `<article class="home-loc-card home-loc-card--image zh-home-loc-card${popupCardClass}" aria-label="TCM.ch ${name}">
       <a class="home-loc-visual" href="${href}" aria-label="Mehr Informationen zu ${name}" ${tracking}>
         <img class="home-loc-img" src="${escCard(clinic.bild.src)}" alt="${escCard(clinic.bild.alt)}" width="1200" height="675" loading="lazy" decoding="async">
+        ${popupBadge}
       </a>
-      <div class="home-loc-main"><h3 class="home-loc-name">${pin}<span>${name}</span></h3></div>
+      <div class="home-loc-main">${titleBlock}</div>
       <div class="home-loc-actions">
         <a class="home-loc-cta home-loc-cta--primary" href="#zh-funnel" data-zh-card-location="${name}" ${tracking}>Termin anfragen</a>
         <a class="home-loc-more" href="${href}" ${tracking}>Mehr Infos <span aria-hidden="true">→</span></a>
