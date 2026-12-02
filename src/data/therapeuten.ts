@@ -665,6 +665,7 @@ export const therapeuten: Therapeut[] = [
   {
     slug: 'marlena-anya-pecora',
     name: 'Marlena Anya Pecora',
+    bild: '/images/Marlena-Anya-Pecora.webp',
     titel: 'TCM-Therapeutin',
     untertitel: 'Master in Acupuncture and Oriental Medicine',
     ortLabel: 'Kreuzlingen',
