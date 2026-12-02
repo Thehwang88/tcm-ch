@@ -1,14 +1,14 @@
 /* Zürich hub only — editorial POP-UP experiment for the bookable Bahnhofstrasse
    location. Seoul Bloom Red-inspired accent (not an official partnership).
    All clinic links, forms, analytics and other cards retain their behaviour. */
-.akz #standorte .zh-home-loc-card--popup{
+.akz #standorte .zh-home-loc-card.zh-home-loc-card--popup{
   --zh-popup-red:#C92742;
   --zh-popup-ink:#171B1A;
   background:#FFFCFA;
   border-color:rgba(201,39,66,.42);
   box-shadow:0 8px 28px rgba(91,26,38,.065);
 }
-.akz #standorte .zh-home-loc-card--popup:hover{
+.akz #standorte .zh-home-loc-card.zh-home-loc-card--popup:hover{
   border-color:rgba(201,39,66,.73);
   box-shadow:0 12px 34px rgba(91,26,38,.10);
   transform:translateY(-2px);
