@@ -662,6 +662,44 @@ export const therapeuten: Therapeut[] = [
       description: 'Jaime Aranguren Bardesi, TCM-Therapeut mit Zertifikat OdA AM bei TCM.ch Bern: Akupunktur, Tuina, Schröpfen, Moxibustion. Schwerpunkte Bewegungsapparat, Atembeschwerden, Stress und Schlaf. Deutsch, Englisch, Spanisch.',
     },
   },
+  {
+    slug: 'marlena-anya-pecora',
+    name: 'Marlena Anya Pecora',
+    titel: 'TCM-Therapeutin',
+    untertitel: 'Master in Acupuncture and Oriental Medicine',
+    ortLabel: 'Kreuzlingen',
+    standorte: ['kreuzlingen'],
+    cardFocus: ['Akupunktur & chinesische Arzneimitteltherapie', 'Therapeutische Körperarbeit'],
+    kurzbeschreibung: 'TCM-Therapeutin mit Masterabschluss der Bastyr University und internationaler klinischer Erfahrung in den USA, China und Nepal.',
+    methoden: [
+      'Traditionelle Chinesische Medizin und Akupunktur',
+      'Chinesische Arzneimitteltherapie',
+      'Fünf-Elemente-Akupunktur',
+      'Balance-Methode nach Dr. Tan',
+      'Master-Tung-Akupunktur',
+      'Elektroakupunktur',
+      'Ohr- und Schädelakupunktur',
+      'Kosmetische Akupunktur (Facial Rejuvenation)',
+      'Moxibustion, Schröpfen und Gua Sha',
+      'Tuina und therapeutische Massagetechniken',
+    ],
+    ausbildung: [
+      { titel: 'Master in Acupuncture and Oriental Medicine', institution: 'Bastyr University, Washington, USA', status: 'abgeschlossen' },
+      { titel: 'Bachelor of Science in Natural Sciences', status: 'abgeschlossen' },
+      { titel: 'Ausbildung zur Massagetherapeutin', institution: 'USA', note: 'Ausbildungsbeginn 2005', status: 'abgeschlossen' },
+    ],
+    weitereQualifikationen: ['Zertifizierte Yi Ren Medical Qigong-Kursleiterin'],
+    berufserfahrung: [
+      { rolle: 'Klinische Praktika', organisation: 'Universitätskliniken', ort: 'Shanghai und Chengdu, China' },
+      { rolle: 'Humanitäre medizinische Einsätze', organisation: 'Acupuncture Relief Project', ort: 'Ländliche Regionen Nepals' },
+      { rolle: 'Therapeutische Tätigkeit in verschiedenen Akupunkturpraxen', ort: 'USA' },
+    ],
+    bio: [
+      'Marlenas Interesse an der ganzheitlichen Medizin entstand bereits in ihrer Kindheit. Aufgewachsen in einer Familie mit medizinischem Hintergrund, begeisterte sie sich früh für den menschlichen Körper, Biologie und Gesundheit. 2005 begann sie in den USA eine Ausbildung zur Massagetherapeutin. Anschliessend absolvierte sie ein naturwissenschaftliches Bachelorstudium und ein Masterstudium in Acupuncture and Oriental Medicine an der Bastyr University im US-Bundesstaat Washington.',
+      'Ihre klinischen Erfahrungen sammelte sie unter anderem an Universitätskliniken in Shanghai und Chengdu sowie bei humanitären medizinischen Einsätzen des Acupuncture Relief Project in ländlichen Regionen Nepals. Danach vertiefte sie ihr therapeutisches Wissen in verschiedenen Akupunkturpraxen in den USA.',
+      'In ihrer therapeutischen Arbeit verbindet Marlena die Grundlagen der Chinesischen Medizin mit modernen medizinischen Erkenntnissen und ihrer langjährigen Erfahrung in der therapeutischen Körperarbeit. Im Mittelpunkt stehen die individuellen Bedürfnisse ihrer Patientinnen und Patienten sowie das Zusammenspiel von körperlichem, emotionalem und seelischem Wohlbefinden. Ihr Ziel ist es, Menschen auf ihrem Weg zu mehr Wohlbefinden und Lebensqualität zu begleiten.',
+    ],
+  },
 ];
 
 export const getTherapeut = (slug: string) => therapeuten.find((t) => t.slug === slug);
