@@ -216,13 +216,32 @@ function navMoreToggle(){
   setAudience('patient'); // Default, hält Optik und Panels konsistent
 })();
 
-/* Appointment destinations are rendered as real links by DeHeader. The
-   existing form's own anchor handler (when available) controls scroll/focus.
-   Only close the drawer before native navigation; never cancel a header click. */
+/* Header booking: the existing booking-sheet capture listener opens the real form
+   first. If unavailable (e.g. a waiting list or uninitialised JS), explicitly
+   scroll the rendered local target rather than letting competing legacy
+   anchor handlers intercept the click. Keep the native href as no-JS fallback. */
 document.addEventListener('click',function(e){
-  var link=e.target.closest && e.target.closest('[data-nav-appointment]');
-  if(!link || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  var link=e.target.closest && e.target.closest('[data-nav-appointment], #navCtaBtn');
+  if(!link || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   if(link.closest('#siteDrawer.open')) drawerClose();
+  var href=link.getAttribute('href')||'';
+  var target=href.charAt(0)==='#' ? document.getElementById(href.slice(1)) : null;
+  // Support an already-open tab with older header markup as well.
+  if(!target && (location.pathname==='/' || /^\/standorte\/[^/]+\/?$/.test(location.pathname) || location.pathname==='/akupunktur-tcm-zuerich/')){
+    target=document.querySelector('#anfrage-box, #offer-form, #home-contact-form, #zh-funnel, #warteliste, #termin, #kontakt');
+  }
+  if(!target || !target.getClientRects().length || target.closest('dialog:not([open]),[hidden],[inert]')) return;
+  function align(){
+    var nav=document.getElementById('mainNav');
+    var top=nav?nav.getBoundingClientRect().height+16:84;
+    var y=Math.max(0,window.scrollY+target.getBoundingClientRect().top-top);
+    window.scrollTo({top:y,behavior:'instant'});
+  }
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  // No hashchange: existing form controllers must not override this scroll.
+  align();
+  requestAnimationFrame(align);
 },true);
 
 /* Mobile audit B2: flag wide tables that actually overflow so CSS can show a
