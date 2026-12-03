@@ -125,10 +125,10 @@ export const clinics: Clinic[] = [
   { id: 'zuerich-oerlikon', name: 'Zürich Oerlikon', city: 'Zürich', region: 'Zürich',
     bild: { src: '/images/standort-zuerich-oerlikon-brand.webp', alt: 'TCM.ch Zürich Oerlikon' },
     street: 'Ohmstrasse 14', postalCode: '8050', phone: '+41 77 523 61 22',
-    // Eröffnet: Betrieb durch die Inhaber:in bestätigt (02.11.2026, zuvor 'planned'). Öffnungszeiten nicht bestätigt → keine erfinden.
+    // Eröffnet: Betrieb durch die Inhaber:in bestätigt (02.11.2026, zuvor 'planned'). Öffnungszeiten laut veröffentlichtem Google-Unternehmensprofil (03.12.2026).
     hinweis: 'Ohmstrasse 14 · Zürich Nord',
     gbp: { name: 'TCM.ch Zürich Oerlikon', cid: '7941897367090169557', verified: 'dashboard' },
-    openingHours: ['Mo-Fr 07:30-19:30', 'Sa 07:30-16:30'], geo: { lat: 47.4112, lng: 8.5459 }, status: 'operational',
+    openingHours: ['Mo-Sa 07:30-19:30', 'So 08:00-17:00'], geo: { lat: 47.4112, lng: 8.5459 }, status: 'operational',
     areaServed: ['Zürich', 'Oerlikon', 'Seebach', 'Schwamendingen', 'Affoltern', 'Wallisellen', 'Opfikon', 'Kloten', 'Bassersdorf', 'Rümlang', 'Regensdorf'] },
 
   // TCM.ch Zürich Bahnhofstrasse: Mietvertrag bestätigt, Nutzung durch Medthera freigegeben (02.11.2026). Live, 1. OG.
