@@ -74,7 +74,9 @@
   letter-spacing:.17em;
 }
 .akz #standorte .zh-home-loc-card--popup .home-loc-name.zh-popup-title{
-  display:block;
+  display:flex;
+  align-items:center;
+  gap:9px;
   margin:0;
   color:var(--zh-popup-ink);
   font-family:var(--font-sans,'Figtree',sans-serif);
@@ -84,6 +86,15 @@
   letter-spacing:-.05em;
   text-transform:uppercase;
   overflow-wrap:break-word;
+}
+.akz #standorte .zh-home-loc-card--popup .zh-popup-title .home-loc-pin{
+  flex:0 0 21px;
+  width:21px;
+  height:21px;
+  color:#506579;
+}
+.akz #standorte .zh-home-loc-card--popup .zh-popup-title > span:not(.zh-popup-visually-hidden){
+  min-width:0;
 }
 .akz #standorte .zh-home-loc-card--popup .zh-popup-caption{
   margin:10px 0 0;
