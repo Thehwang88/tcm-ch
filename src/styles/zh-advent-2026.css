@@ -3,16 +3,32 @@
 .akz #zh-advent-2026[hidden]{display:none!important}
 .akz #zh-advent-2026{
   display:block;
-  padding:23px 0;
-  background:#FAF9F7;
-  border-top:1px solid #EAE6E0;
-  border-bottom:1px solid #EAE6E0;
+  position:relative;
+  isolation:isolate;
+  padding:24px 0;
+  background:linear-gradient(112deg,#FCF9F4 0%,#FFF9F7 52%,#FAEFEF 100%);
+  border-top:1px solid #E9DCD8;
+  border-bottom:1px solid #E8DCD8;
+}
+/* A restrained Seoul-red rule and one gold sparkle: seasonal, not a sale banner. */
+.akz #zh-advent-2026::before{
+  content:"";
+  position:absolute;top:0;left:0;
+  width:min(112px,24vw);height:2px;
+  background:linear-gradient(90deg,#B72641,#D5A45D);
+  pointer-events:none;
+}
+.akz #zh-advent-2026::after{
+  content:"✦";
+  position:absolute;right:max(20px,calc((100vw - 1200px)/2));top:10px;
+  color:#BC955C;font-size:19px;line-height:1;opacity:.55;
+  pointer-events:none;
 }
 .akz #zh-advent-2026 .zh-advent-2026__inner{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:28px;
+  gap:24px;
 }
 .akz #zh-advent-2026 .zh-advent-2026__copy{
   flex:1 1 0;
@@ -28,20 +44,20 @@
   color:#A42640;
 }
 .akz #zh-advent-2026 .zh-advent-2026__kicker span{
-  color:#747474;
+  color:#6C6662;
 }
 .akz #zh-advent-2026 h2{
   margin:0 0 5px;
   color:#171B1A;
   font-family:var(--font-sans,'Figtree',sans-serif);
-  font-size:clamp(19px,2.2vw,25px);
+  font-size:clamp(20px,2.2vw,26px);
   font-weight:800;
   line-height:1.14;
   letter-spacing:-.035em;
 }
 .akz #zh-advent-2026 p{
   margin:0;
-  color:#525856;
+  color:#525453;
   font-size:14px;
   line-height:1.5;
   max-width:67ch;
@@ -51,27 +67,35 @@
   display:inline-flex;
   align-items:center;
   justify-content:flex-start;
-  gap:8px;
-  min-height:44px;
-  color:#155FC4; /* 5.76:1 against warm-white surface; accessible small link text. */
+  gap:12px;
+  min-height:46px;
+  padding:9px 17px;
+  border:1px solid #C9D8EC;
+  border-radius:999px;
+  background:rgba(255,255,255,.82);
+  box-shadow:0 3px 12px rgba(36,46,49,.045);
+  color:#155FC4;
   font-family:var(--font-sans,'Figtree',sans-serif);
   font-size:14px;
   font-weight:750;
   line-height:1.35;
   text-decoration:none;
-  border-bottom:1px solid rgba(26,115,232,.35);
+  white-space:normal;
+  transition:border-color .18s ease,background-color .18s ease,box-shadow .18s ease;
 }
 .akz #zh-advent-2026 .zh-advent-2026__cta:hover{
   color:#155FC4;
-  border-bottom-color:#155FC4;
+  border-color:#A8C5E8;
+  background:#FFFFFF;
+  box-shadow:0 5px 14px rgba(36,46,49,.07);
 }
 .akz #zh-advent-2026 .zh-advent-2026__cta:focus-visible{
   outline:2px solid #1A73E8;
-  outline-offset:4px;
-  border-radius:3px;
+  outline-offset:3px;
 }
 @media(max-width:767px){
-  .akz #zh-advent-2026{padding:18px 0 17px}
+  .akz #zh-advent-2026{padding:20px 0 19px}
+  .akz #zh-advent-2026::after{font-size:16px;top:12px;right:19px;opacity:.42}
   .akz #zh-advent-2026 .zh-advent-2026__inner{
     display:block;
   }
@@ -86,8 +110,13 @@
   }
   .akz #zh-advent-2026 .zh-advent-2026__cta{
     display:inline-flex;
-    min-height:42px;
+    min-height:44px;
     font-size:13px;
-    margin-top:7px;
+    margin-top:12px;
+    padding:9px 14px;
   }
+}
+
+@media(prefers-reduced-motion:reduce){
+  .akz #zh-advent-2026 .zh-advent-2026__cta{transition:none!important}
 }
