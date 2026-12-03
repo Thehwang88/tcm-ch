@@ -159,6 +159,18 @@
   background:#155FC4;
   border-color:#155FC4;
 }
+/* Remove the extra underline beneath “Mehr Infos →” on Bahnhofstrasse only.
+   Preserve the live link and its keyboard focus outline. */
+.akz #standorte .zh-home-loc-card--popup .home-loc-more,
+.akz #standorte .zh-home-loc-card--popup .home-loc-more:is(:hover,:focus,:focus-visible,:active,:visited),
+.akz #standorte .zh-home-loc-card--popup .home-loc-more span{
+  text-decoration:none!important;
+  text-decoration-line:none!important;
+  border-bottom:0!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+
 @media(max-width:620px){
   .akz #standorte .zh-home-loc-card--popup .home-loc-main{
     padding-top:20px;
