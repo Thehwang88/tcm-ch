@@ -5,11 +5,11 @@ export const site = {
   email: 'termine@tcm.ch',
   whatsapp: '41775236122',
   // Versionierter Pfad statt ?v=: Social-Plattformen cachen Vorschauen pro URL.
-  ogImage: 'https://tcm.ch/og/tcm-ch-og-2026-10.jpg',
+  ogImage: 'https://tcm.ch/og/tcm-ch-og-blue-flag-2026-12.jpg',
   ogImageWidth: '1200',
   ogImageHeight: '630',
   ogImageType: 'image/jpeg',
-  ogImageAlt: 'TCM.ch Kliniken Logo',
+  ogImageAlt: 'TCM.ch Kliniken – offizielles Logo mit Schweizer Flagge auf Google-Blue-Hintergrund',
   // Cloudflare Turnstile public sitekey (same as the DE SPA forms).
   turnstileSitekey: '0x4AAAAAADf8GZzWnvFzYvmx',
 };
