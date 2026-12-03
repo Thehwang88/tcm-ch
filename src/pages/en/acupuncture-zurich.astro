@@ -5,6 +5,7 @@
 // NO clinic entity, no address, no hours here: practice entities live on the location pages.
 // Facts only from locations.ts / zuerich-termin.ts. Live since 02.11.2026: TCM.ch Bahnhofstrasse (zuerich-bahnhofstrasse) and TCM.ch Oerlikon.
 import Layout from '../../layouts/Layout.astro';
+import WinterSnow from '../../components/WinterSnow.astro';
 import rawDe from '../../data/akupunktur-tcm-zuerich-body.html?raw';
 import BrandSignature from '../../components/BrandSignature.astro';
 import { therapyCards } from '../../data/therapy-cards';
@@ -111,6 +112,7 @@ const mirrorConditions = [['back-pain','Back pain','Acute or persistent pain.'],
 <BrandSignature warm imageSrc="/images/team-zuerich.webp" imageWidth={1536} imageHeight={1024} imagePosition="center center" imagePositionMobile="center 30%" imageAlt="TCM.ch team Zürich" eyebrow="THIS IS TCM.CH" heading="More than a clinic." description="People shaping modern TCM together." ctaHref="/en/locations/" ctaLabel="Get to know TCM.ch"/>
 <section class="cta-band" style="background:#F2F4F2;padding:48px 0"><div class="wrap" style="text-align:center"><h2 style="font-family:var(--font-sans);font-size:clamp(24px,3vw,36px);font-weight:800;color:#020B10;letter-spacing:-.03em;margin:0 0 8px">Find your appointment in Zürich</h2><p style="font-size:15px;color:rgba(2,11,16,.7);margin:0 auto 28px;max-width:52ch">Tell us where you are looking. We find the right clinic or the next available appointment.</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn-primary" href="#zh-funnel" style="display:inline-flex;align-items:center;gap:8px;font-size:15px;padding:14px 32px">Find an appointment</a><a href={telHref} style="display:inline-flex;align-items:center;font-weight:700;font-size:15px;color:#020B10;text-decoration:none;padding:14px 18px">Call directly</a><a href={wa} target="_blank" rel="noopener" style="display:inline-flex;align-items:center;font-weight:700;font-size:15px;color:#020B10;text-decoration:none;padding:14px 18px">WhatsApp</a></div></div></section>
 <ClinicConcierge lang="en" isZurichHub/>
+<WinterSnow target=".lsr-hero.akzh" />
 </Layout>
 <script is:inline>
 (function(){var more=document.getElementById('en-zh-more');if(more)more.addEventListener('click',function(){document.querySelectorAll('#zh-quartiere .zhx-chip-x').forEach(function(c){c.hidden=false;c.classList.remove('zhx-chip-x')});more.hidden=true;more.setAttribute('aria-expanded','true')});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-district]');if(!a)return;var input=document.querySelector('#en-zurich-form [name="anliegen"]');if(input&&!input.value)input.value='Preferred district: '+a.getAttribute('data-district')+'\n';});})();
