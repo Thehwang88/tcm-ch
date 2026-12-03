@@ -46,16 +46,16 @@ const zhCards = '<div class="sc-grid sc-grid--3 zh-home-loc-grid">' +
     const popupCardClass = isCityPopup ? ' zh-home-loc-card--popup' : '';
     const popupBadge = isCityPopup ? '<span class="zh-popup-sticker" aria-hidden="true">POP-UP <span>↗</span></span>' : '';
     const titleBlock = isCityPopup
-      ? '<div class="zh-popup-kicker">ZÜRICH CITY · TCM.CH</div><h3 class="home-loc-name zh-popup-title"><span class="zh-popup-visually-hidden">Zürich </span><span>Bahnhofstrasse</span></h3><p class="zh-popup-caption">Moderne Akupunktur. Mitten in Zürich.</p>'
+      ? '<div class="zh-popup-kicker">ZÜRICH CITY · TCM.CH</div><h3 class="home-loc-name zh-popup-title"><span class="zh-popup-visually-hidden">Zürich </span><span>Bahnhofstrasse</span></h3><p class="zh-popup-caption">Moderne Akupunktur. Mitten in Zürich.</p><p class="zh-popup-address">Bahnhofstrasse 37 · 8001 Zürich</p>'
       : `<h3 class="home-loc-name">${pin}<span>${name}</span></h3>`;
 
     const href = escCard(cardHref(clinic, 'de'));
     // Same event name and payload as the prior whole-card link, never a conversion.
     const tracking = `onclick="window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'zh_standort_card_click',standort:'${id}'})"`;
     return `<article class="home-loc-card home-loc-card--image zh-home-loc-card${popupCardClass}" aria-label="TCM.ch ${name}">
+      ${popupBadge}
       <a class="home-loc-visual" href="${href}" aria-label="Mehr Informationen zu ${name}" ${tracking}>
         <img class="home-loc-img" src="${escCard(clinic.bild.src)}" alt="${escCard(clinic.bild.alt)}" width="1200" height="675" loading="lazy" decoding="async">
-        ${popupBadge}
       </a>
       <div class="home-loc-main">${titleBlock}</div>
       <div class="home-loc-actions">
