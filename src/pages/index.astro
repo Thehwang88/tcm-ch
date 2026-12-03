@@ -442,8 +442,9 @@ const homeHtml = homeHtmlCards.replace(homeHeritageAnchor, homeHeritageHtml + ho
       #heroPatient .tcm-snowflake{
         width:auto;height:auto;border-radius:0;background:none;box-shadow:none;
         font-family:Arial,'Noto Sans Symbols 2',sans-serif;font-weight:400;
-        font-size:calc(var(--snow-size) * 2.5);line-height:1;
-        color:rgba(103,144,169,var(--snow-opacity));
+        font-size:calc(var(--snow-size) * 2.9);line-height:1;
+        color:rgba(56,100,130,var(--snow-opacity));
+        text-shadow:0 1px 2px rgba(23,43,55,.16);
         font-variant-emoji:text;
         user-select:none;
       }
@@ -467,17 +468,17 @@ const homeHtml = homeHtmlCards.replace(homeHeritageAnchor, homeHeritageHtml + ho
 }
       /* Same em-based placement on desktop and mobile, anchored to the M. */
       html.tcm-santa-season #heroPatient .tcm-santa-hat{display:block}
-      /* Desktop-only winter polish: higher contrast across cream copy and grey team photo.
-         Keep 13 original flakes and appearance unchanged on mobile. */
+      /* Consistent, visibly seasonal flakes across cream copy and the team photo.
+         Mobile uses 17 flakes; desktop uses all 22, with reduced-motion support. */
       @media(min-width:1024px){
         #heroPatient .tcm-snowflake{
-          font-size:calc(var(--snow-size) * 2.8);
-          color:rgba(var(--snow-rgb, 103,144,169),var(--snow-opacity-desktop, .48));
+          font-size:calc(var(--snow-size) * 3.0);
+          color:rgba(var(--snow-rgb, 73,109,130),var(--snow-opacity-desktop, .64));
           text-shadow:0 1px 2px rgba(27,43,52,.10);
         }
       }
       @media(max-width:1023px){
-        #heroPatient .tcm-snowflake:nth-child(n+14){display:none!important}
+        #heroPatient .tcm-snowflake:nth-child(n+18){display:none!important}
       }
       @media(prefers-reduced-motion:reduce){#heroPatient .tcm-snow-layer{display:none!important}}
     </style>
@@ -500,18 +501,18 @@ const homeHtml = homeHtmlCards.replace(homeHeritageAnchor, homeHeritageHtml + ho
         var layer=document.createElement('div');
         layer.className='tcm-snow-layer';
         layer.setAttribute('aria-hidden','true');
-        // Fixed parameters: lightweight, reproducible. Four additional desktop-only flakes.
-        for(var i=0;i<17;i++){
+        // Still lightweight and reproducible: 22 desktop flakes, first 17 on mobile.
+        for(var i=0;i<22;i++){
           var flake=document.createElement('i');
           flake.className='tcm-snowflake';
           flake.textContent='❄︎';
           var x=((i*73+17)%97+1);
           flake.style.setProperty('--snow-x',x+'%');
-          flake.style.setProperty('--snow-size',(4+i%3)+'px');
-          flake.style.setProperty('--snow-opacity',(0.22+(i%4)*0.065).toFixed(2));
+          flake.style.setProperty('--snow-size',(5+i%3)+'px');
+          flake.style.setProperty('--snow-opacity',(0.48+(i%4)*0.065).toFixed(2));
           // Steel-blue on the light hero copy; soft white over the grey team photograph.
           flake.style.setProperty('--snow-rgb',x<51?'73,109,130':'255,255,255');
-          flake.style.setProperty('--snow-opacity-desktop',(x<51?0.37+(i%4)*0.055:0.42+(i%4)*0.055).toFixed(2));
+          flake.style.setProperty('--snow-opacity-desktop',(x<51?0.56+(i%4)*0.055:0.60+(i%4)*0.055).toFixed(2));
           flake.style.setProperty('--snow-duration',(15+(i*7)%14)+'s');
           flake.style.setProperty('--snow-delay',(-((i*11)%25))+'s');
           flake.style.setProperty('--snow-drift',((i%2?1:-1)*(12+(i*13)%55))+'px');

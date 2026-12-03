@@ -1,7 +1,7 @@
 ---
 /**
- * Homepage-identical Christmas snowfall on the selected clinic landing pages.
- * Same flakes, size, colors, density, duration, drift, and 13-flake mobile count.
+ * Seasonal Christmas snowfall for clinic heroes and location pages.
+ * Visibly sized flakes on both phone and desktop, with a lightweight 17/22 split.
  * Santa hat remains on the homepage only; date and accessibility gates remain.
  */
 const { target } = Astro.props as { target: string };
@@ -16,8 +16,9 @@ const { target } = Astro.props as { target: string };
     position:absolute;top:-18px;left:var(--snow-x);
     width:auto;height:auto;border-radius:0;background:none;box-shadow:none;
     font-family:Arial,'Noto Sans Symbols 2',sans-serif;font-weight:400;
-    font-size:calc(var(--snow-size) * 2.5);line-height:1;
-    color:rgba(103,144,169,var(--snow-opacity));
+    font-size:calc(var(--snow-size) * 2.9);line-height:1;
+    color:rgba(56,100,130,var(--snow-opacity));
+    text-shadow:0 1px 2px rgba(23,43,55,.16);
     font-variant-emoji:text;user-select:none;pointer-events:none;
     animation:tcm-winter-snow-fall var(--snow-duration) linear infinite;
     animation-delay:var(--snow-delay);animation-play-state:paused;
@@ -30,13 +31,13 @@ const { target } = Astro.props as { target: string };
   }
   @media(min-width:1024px){
     .tcm-winter-snowflake{
-      font-size:calc(var(--snow-size) * 2.8);
-      color:rgba(var(--snow-rgb, 103,144,169),var(--snow-opacity-desktop, .48));
+      font-size:calc(var(--snow-size) * 3.0);
+      color:rgba(var(--snow-rgb, 73,109,130),var(--snow-opacity-desktop, .64));
       text-shadow:0 1px 2px rgba(27,43,52,.10)
     }
   }
   @media(max-width:1023px){
-    .tcm-winter-snowflake:nth-child(n+14){display:none!important}
+    .tcm-winter-snowflake:nth-child(n+18){display:none!important}
   }
   @media(prefers-reduced-motion:reduce){
     .tcm-winter-snow-layer{display:none!important}
@@ -56,17 +57,17 @@ const { target } = Astro.props as { target: string };
   var layer=document.createElement('div');
   layer.className='tcm-winter-snow-layer';
   layer.setAttribute('aria-hidden','true');
-  // Identical to homepage: 17 flakes desktop; CSS displays first 13 on mobile.
-  for(var i=0;i<17;i++){
+  // Match homepage: 22 flakes desktop; CSS displays first 17 on mobile.
+  for(var i=0;i<22;i++){
     var flake=document.createElement('i');
     flake.className='tcm-winter-snowflake';
     flake.textContent='❄︎';
     var x=((i*73+17)%97+1);
     flake.style.setProperty('--snow-x',x+'%');
-    flake.style.setProperty('--snow-size',(4+i%3)+'px');
-    flake.style.setProperty('--snow-opacity',(0.22+(i%4)*0.065).toFixed(2));
+    flake.style.setProperty('--snow-size',(5+i%3)+'px');
+    flake.style.setProperty('--snow-opacity',(0.48+(i%4)*0.065).toFixed(2));
     flake.style.setProperty('--snow-rgb',x<51?'73,109,130':'255,255,255');
-    flake.style.setProperty('--snow-opacity-desktop',(x<51?0.37+(i%4)*0.055:0.42+(i%4)*0.055).toFixed(2));
+    flake.style.setProperty('--snow-opacity-desktop',(x<51?0.56+(i%4)*0.055:0.60+(i%4)*0.055).toFixed(2));
     flake.style.setProperty('--snow-duration',(15+(i*7)%14)+'s');
     flake.style.setProperty('--snow-delay',(-((i*11)%25))+'s');
     flake.style.setProperty('--snow-drift',((i%2?1:-1)*(12+(i*13)%55))+'px');

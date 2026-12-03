@@ -3,6 +3,7 @@
 // (Hero → status → USP → about + NAP panel → therapies → conditions → FAQ → form → nearby → CTA).
 // Facts only from locations.ts / standorte.ts; English copy from data/en/locations-content.ts.
 import Layout from '../../../layouts/Layout.astro';
+import WinterSnow from '../../../components/WinterSnow.astro';
 import ZurichClinicMirror from '../../../components/en/ZurichClinicMirror.astro';
 import HeroSplit from '../../../components/en/HeroSplit.astro';
 import StatusBanner from '../../../components/en/StatusBanner.astro';
@@ -297,4 +298,5 @@ const schema = underReview ? [breadcrumbLd, faqLd] : [clinicLd, breadcrumbLd, fa
     <ClinicConcierge lang="en" locationName={name} status={clinic.status} />
   )}
   </Fragment>}
+  <WinterSnow target=".lsr-hero.hlsg, .ev-hero[data-hero='location']" />
 </Layout>
