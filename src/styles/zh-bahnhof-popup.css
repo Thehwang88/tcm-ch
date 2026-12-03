@@ -1,4 +1,4 @@
-/* Zürich hub only — editorial POP-UP experiment for the bookable Bahnhofstrasse
+/* Zürich hub only — editorial opening highlight for the bookable Bahnhofstrasse
    location. Seoul Bloom Red-inspired accent (not an official partnership).
    All clinic links, forms, analytics and other cards retain their behaviour. */
 .akz #standorte .zh-home-loc-card.zh-home-loc-card--popup{
@@ -35,15 +35,17 @@
   display:inline-flex;
   align-items:center;
   gap:8px;
-  padding:8px 14px;
+  padding:9px 12px;
+  max-width:calc(100% - 30px);
+  box-sizing:border-box;
   border-radius:999px;
   background:var(--zh-popup-red);
   color:#FFF;
   font-family:var(--font-sans,'Figtree',sans-serif);
-  font-size:13px;
+  font-size:clamp(10px,2.7vw,12px);
   font-weight:800;
   line-height:1.2;
-  letter-spacing:.075em;
+  letter-spacing:.065em;
   white-space:nowrap;
   box-shadow:0 5px 15px rgba(82,22,35,.20);
   transform:rotate(-7deg);
@@ -98,6 +100,34 @@
   line-height:1.4;
   letter-spacing:.005em;
 }
+/* Dates are start-of-launch booking opportunities, NOT Monday-only opening hours. */
+.akz #standorte .zh-home-loc-card--popup .zh-popup-opening{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:3px;
+  width:100%;
+  box-sizing:border-box;
+  margin:14px 0 0;
+  padding:12px 14px;
+  border:1px solid rgba(201,39,66,.22);
+  border-radius:11px;
+  background:#FFF2F2;
+  color:#171B1A;
+}
+.akz #standorte .zh-home-loc-card--popup .zh-popup-opening strong{
+  color:#912137;
+  font-size:clamp(13px,1.2vw,15px);
+  font-weight:800;
+  line-height:1.35;
+}
+.akz #standorte .zh-home-loc-card--popup .zh-popup-opening span{
+  font-size:12px;
+  font-weight:600;
+  color:#545351;
+  line-height:1.4;
+}
+
 .akz #standorte .zh-home-loc-card--popup .zh-popup-visually-hidden{
   position:absolute;
   width:1px;

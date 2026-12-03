@@ -40,13 +40,13 @@ const zhCards = '<div class="sc-grid sc-grid--3 zh-home-loc-grid">' +
     const clinic = clinicById(id);
     if (clinic.status !== 'operational' || !clinic.bild) throw new Error(`Zürich-Funnel: missing operational clinic image for ${id}`);
     const name = escCard(clinic.name);
-    // Editorial Zürich City pop-up treatment only for Bahnhofstrasse.
+    // Zürich City opening highlight for Bahnhofstrasse only; not a restricted Monday schedule.
     // Keep the real clinic identity, bookable status, links and tracking unchanged.
     const isCityPopup = id === 'zuerich-bahnhofstrasse';
     const popupCardClass = isCityPopup ? ' zh-home-loc-card--popup' : '';
-    const popupBadge = isCityPopup ? '<span class="zh-popup-sticker" aria-hidden="true">POP-UP <span>↗</span></span>' : '';
+    const popupBadge = isCityPopup ? '<span class="zh-popup-sticker" aria-hidden="true">NEU · ERÖFFNUNGSTERMINE <span>↗</span></span>' : '';
     const titleBlock = isCityPopup
-      ? '<div class="zh-popup-kicker">ZÜRICH CITY · TCM.CH</div><h3 class="home-loc-name zh-popup-title"><span class="zh-popup-visually-hidden">Zürich </span><span>Bahnhofstrasse</span></h3><p class="zh-popup-caption">Moderne Akupunktur. Mitten in Zürich.</p><p class="zh-popup-address">Bahnhofstrasse 37 · 8001 Zürich</p>'
+      ? '<div class="zh-popup-kicker">TCM.CH KLINIKEN · NEUERÖFFNUNG</div><h3 class="home-loc-name zh-popup-title"><span class="zh-popup-visually-hidden">Zürich </span><span>Bahnhofstrasse</span></h3><p class="zh-popup-caption">Moderne Akupunktur. Mitten in Zürich.</p><p class="zh-popup-address">Bahnhofstrasse 37 · 8001 Zürich</p><div class="zh-popup-opening"><strong>7. &amp; 14. Dezember – Termine anfragen</strong><span>Weitere Termine auf Anfrage</span></div>'
       : `<h3 class="home-loc-name">${pin}<span>${name}</span></h3>`;
 
     const href = escCard(cardHref(clinic, 'de'));
