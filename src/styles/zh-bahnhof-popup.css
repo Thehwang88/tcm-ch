@@ -2,6 +2,8 @@
    location. Seoul Bloom Red-inspired accent (not an official partnership).
    All clinic links, forms, analytics and other cards retain their behaviour. */
 .akz #standorte .zh-home-loc-card.zh-home-loc-card--popup{
+  position:relative;
+  isolation:isolate;
   --zh-popup-red:#C92742;
   --zh-popup-ink:#171B1A;
   background:#FFFCFA;
@@ -25,11 +27,11 @@
   pointer-events:none;
   background:linear-gradient(180deg,rgba(23,27,26,.10),transparent 45%);
 }
-.akz #standorte .zh-home-loc-card--popup .zh-popup-sticker{
+.akz #standorte .zh-home-loc-card--popup > .zh-popup-sticker{
   position:absolute;
   top:16px;
   right:15px;
-  z-index:2;
+  z-index:5;
   display:inline-flex;
   align-items:center;
   gap:8px;
@@ -88,6 +90,14 @@
   font-weight:500;
   line-height:1.4;
 }
+.akz #standorte .zh-home-loc-card--popup .zh-popup-address{
+  margin:8px 0 0;
+  color:#535958;
+  font-size:12px;
+  font-weight:650;
+  line-height:1.4;
+  letter-spacing:.005em;
+}
 .akz #standorte .zh-home-loc-card--popup .zh-popup-visually-hidden{
   position:absolute;
   width:1px;
@@ -116,7 +126,7 @@
   .akz #standorte .zh-home-loc-card--popup .home-loc-name.zh-popup-title{
     font-size:clamp(24px,6.8vw,32px);
   }
-  .akz #standorte .zh-home-loc-card--popup .zh-popup-sticker{
+  .akz #standorte .zh-home-loc-card--popup > .zh-popup-sticker{
     top:14px;
     right:14px;
   }
