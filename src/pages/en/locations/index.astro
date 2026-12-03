@@ -1,6 +1,7 @@
 ---
 // /en/locations/ — EN V2 location directory (mirrors DE /standorte/ hub: Mint hero + photo, status-aware cards).
 import Layout from '../../../layouts/Layout.astro';
+import WinterSnow from '../../../components/WinterSnow.astro';
 import { publicClinics as clinics, enLocationPath, mapsDirectionsUrl } from '../../../data/locations';
 
 const path = '/en/locations/';
@@ -95,7 +96,8 @@ const contact = "<div class=\"reveal\"> <div class=\"section-label\">Find the ri
 <section class="section std-overview" aria-labelledby="std-overview-heading"><div class="wrap"><div class="std-overview-intro"><h1 class="std-overview-heading" id="std-overview-heading">Our TCM.ch <em>locations.</em></h1><p class="std-overview-lead">Choose a clinic or let us suggest the right appointment.</p><a class="std-overview-primary" href="#standorte-anfrage">Find an appointment →</a></div><div id="standorte-page-grid" class="std-grid"><Fragment set:html={liste}/></div></div></section>
 <section class="section contact-section-inline" id="standorte-anfrage" style="background:var(--surface)"><div class="wrap"><div class="contact-inline-grid"><Fragment set:html={contact}/><div><div class="inline-form-card kf kf--ruhig kf-huelle"><div class="kf-kopf"><h3 class="kf-h inline-form-title">Request the right treatment</h3><p class="kf-kopf-sub">Free and without obligation. We will reply personally with a proposal.</p></div><AppointmentForm id="en-locations-form" source={path} heading="" intro=""/></div></div></div></div></section>
 <section class="cta-band"><div class="wrap"><h2>Not sure which clinic suits you?</h2><p>Our concierge can help you find the right TCM.ch clinic, free of charge.</p><div class="cta-band-btns"><a href="https://wa.me/41775236122" class="btn-white" target="_blank" rel="noopener">Get advice on WhatsApp</a></div></div></section>
-</div></Layout>
+</div><WinterSnow target=".std-overview-intro" />
+</Layout>
 <style is:global>
 #page-standorte #en-locations-form{border:0;box-shadow:none;background:transparent;padding:0;margin:0;max-width:none}
 #page-standorte #en-locations-form .ev-hp{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
