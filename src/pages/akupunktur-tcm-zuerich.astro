@@ -11,6 +11,7 @@ import { therapyCardsGridHtml } from '../data/therapy-cards';
 import { cardHref, clinicById } from '../lib/standort-card';
 import { NETZ_THERAPIEN } from '../data/standorte';
 import '../styles/zh-bahnhof-popup.css';
+import '../styles/zh-advent-2026.css';
 
 // Zürcher Standort-Optionen im Termin-Formular aus der zentralen Quelle (src/data/zuerich-termin.ts)
 // statt hartcodiert - geplante Standorte (clinic.status) nur mit Vormerk-/Partner-Optionen.
@@ -81,11 +82,55 @@ const zhCards = '<div class="sc-grid sc-grid--3 zh-home-loc-grid">' +
     });
   })();</script>`;
 
+// The December offer is not a new discount: this routes patients to the
+// EXISTING free 30-minute check-in option, and keeps all three Zurich clinics.
+// It is hidden by default and revealed only during December 2026 in Zurich time.
+// No duplicated forms, no global offers and no additional layout on other pages.
+const ZH_ADVENT_ANCHOR = '  </section>\n\n<section class="section" id="standorte">';
+if (rawBody.split(ZH_ADVENT_ANCHOR).length !== 2) {
+  throw new Error('Zürich Advent: unique post-hero insertion point missing');
+}
+const ZH_ADVENT_HTML = `  </section>
+
+<section class="zh-advent-2026" id="zh-advent-2026" aria-label="Zürcher Adventswochen 2026" hidden>
+  <div class="wrap zh-advent-2026__inner">
+    <div class="zh-advent-2026__copy">
+      <div class="zh-advent-2026__kicker">ZÜRCHER ADVENTSWOCHEN <span>· BIS 31.12.</span></div>
+      <h2>30 Minuten gratis kennenlernen.</h2>
+      <p>Unverbindliches Gespräch ohne Behandlung. Wir helfen dir, den passenden Standort und Termin in Zürich zu finden.</p>
+    </div>
+    <a class="zh-advent-2026__cta" href="#zh-funnel" data-zh-advent-checkin>Gratis Kennenlerntermin anfragen <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+<script>
+(function(){
+  var banner=document.getElementById('zh-advent-2026');
+  if(!banner)return;
+  // Zurich local calendar date: no stale offer after 31 December 2026.
+  var parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  var d={};parts.forEach(function(p){if(p.type!=='literal')d[p.type]=Number(p.value);});
+  if(d.year!==2026||d.month!==12||d.day<1||d.day>31)return;
+  banner.hidden=false;
+  var link=banner.querySelector('[data-zh-advent-checkin]');
+  if(link)link.addEventListener('click',function(){
+    // Preselect the existing free check-in in the Zürich funnel. Native click
+    // triggers the form's existing radio/change handling, if installed.
+    var checkin=document.getElementById('zh-ta-checkin');
+    if(checkin&&!checkin.disabled&&!checkin.checked)checkin.click();
+    window.dataLayer=window.dataLayer||[];
+    window.dataLayer.push({event:'zh_hub_cta_click',placement:'advent_2026'});
+  });
+})();
+</script>
+
+<section class="section" id="standorte">`;
+
 const body = (ZH_HAS_LEGACY_SELECT ? rawBody.replace(
   ZH_ALT,
   `<select class="form-select" name="standort" id="zh-standort"><option value="">Egal - bitte empfehlen</option>${zhStandortOptionsHtml()}</select>`,
 ) : rawBody).replace(ZH_KARTEN, therapyCardsGridHtml(ZH_TOP8))
-  .replace(ZH_STANDORTE, zhCards);
+  .replace(ZH_STANDORTE, zhCards)
+  .replace(ZH_ADVENT_ANCHOR, ZH_ADVENT_HTML);
 
 // Brand Signature direkt vor dem End-CTA (nach FAQ): Standortfinder, Quartiere und Funnel bleiben ungestört.
 const END_CTA = '<section class="cta-band" style="background:#F2F4F2;padding:48px 0">';
