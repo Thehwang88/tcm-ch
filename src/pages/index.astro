@@ -442,9 +442,9 @@ const homeHtml = homeHtmlCards.replace(homeHeritageAnchor, homeHeritageHtml + ho
       #heroPatient .tcm-snowflake{
         width:auto;height:auto;border-radius:0;background:none;box-shadow:none;
         font-family:Arial,'Noto Sans Symbols 2',sans-serif;font-weight:400;
-        font-size:calc(var(--snow-size) * 2.9);line-height:1;
+        font-size:calc(var(--snow-size) * 2.75);line-height:1;
         color:rgba(56,100,130,var(--snow-opacity));
-        text-shadow:0 1px 2px rgba(23,43,55,.16);
+        text-shadow:0 1px 2px rgba(23,43,55,.12);
         font-variant-emoji:text;
         user-select:none;
       }
@@ -472,7 +472,7 @@ const homeHtml = homeHtmlCards.replace(homeHeritageAnchor, homeHeritageHtml + ho
          Mobile uses 17 flakes; desktop uses all 22, with reduced-motion support. */
       @media(min-width:1024px){
         #heroPatient .tcm-snowflake{
-          font-size:calc(var(--snow-size) * 3.0);
+          font-size:calc(var(--snow-size) * 2.85);
           color:rgba(var(--snow-rgb, 73,109,130),var(--snow-opacity-desktop, .64));
           text-shadow:0 1px 2px rgba(27,43,52,.10);
         }
@@ -508,11 +508,11 @@ const homeHtml = homeHtmlCards.replace(homeHeritageAnchor, homeHeritageHtml + ho
           flake.textContent='❄︎';
           var x=((i*73+17)%97+1);
           flake.style.setProperty('--snow-x',x+'%');
-          flake.style.setProperty('--snow-size',(5+i%3)+'px');
-          flake.style.setProperty('--snow-opacity',(0.48+(i%4)*0.065).toFixed(2));
+          flake.style.setProperty('--snow-size',(4.7+i%3)+'px');
+          flake.style.setProperty('--snow-opacity',(0.40+(i%4)*0.055).toFixed(2));
           // Steel-blue on the light hero copy; soft white over the grey team photograph.
           flake.style.setProperty('--snow-rgb',x<51?'73,109,130':'255,255,255');
-          flake.style.setProperty('--snow-opacity-desktop',(x<51?0.56+(i%4)*0.055:0.60+(i%4)*0.055).toFixed(2));
+          flake.style.setProperty('--snow-opacity-desktop',(x<51?0.46+(i%4)*0.050:0.50+(i%4)*0.050).toFixed(2));
           flake.style.setProperty('--snow-duration',(15+(i*7)%14)+'s');
           flake.style.setProperty('--snow-delay',(-((i*11)%25))+'s');
           flake.style.setProperty('--snow-drift',((i%2?1:-1)*(12+(i*13)%55))+'px');
