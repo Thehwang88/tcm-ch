@@ -1,122 +1,162 @@
-/* Seasonal Zürich hub strip — deliberately small; no new card/grid/hero.
-   No global styles or booking/form changes. Auto-hidden from 1 Jan 2027. */
+/* Zürich Adventswochen 2026 — clean premium seasonal card.
+   Scoped to the Zürich hub; no new actions or changes to booking logic. */
 .akz #zh-advent-2026[hidden]{display:none!important}
 .akz #zh-advent-2026{
-  display:block;
-  position:relative;
-  isolation:isolate;
-  padding:24px 0;
-  background:linear-gradient(112deg,#FCF9F4 0%,#FFF9F7 52%,#FAEFEF 100%);
-  border-top:1px solid #E9DCD8;
-  border-bottom:1px solid #E8DCD8;
-}
-/* A restrained Seoul-red rule and one gold sparkle: seasonal, not a sale banner. */
-.akz #zh-advent-2026::before{
-  content:"";
-  position:absolute;top:0;left:0;
-  width:min(112px,24vw);height:2px;
-  background:linear-gradient(90deg,#B72641,#D5A45D);
-  pointer-events:none;
-}
-.akz #zh-advent-2026::after{
-  content:"✦";
-  position:absolute;right:max(20px,calc((100vw - 1200px)/2));top:10px;
-  color:#BC955C;font-size:19px;line-height:1;opacity:.55;
-  pointer-events:none;
+  padding:20px 0 22px;
+  background:#F5F3F0;
 }
 .akz #zh-advent-2026 .zh-advent-2026__inner{
+  position:relative;
+  isolation:isolate;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:24px;
+  gap:30px;
+  box-sizing:border-box;
+  padding:23px 29px;
+  background:linear-gradient(112deg,#FFFCF7 0%,#FFF9F6 66%,#FAF1EF 100%);
+  border:1px solid #E9DCD5;
+  border-radius:20px;
+  box-shadow:0 8px 26px rgba(51,39,33,.045);
+  overflow:hidden;
+}
+.akz #zh-advent-2026 .zh-advent-2026__inner::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(90deg,#AA2540 0%,#CC8A68 32%,#D6B17B 58%,transparent 88%);
+  pointer-events:none;
+}
+.akz #zh-advent-2026 .zh-advent-2026__inner::after{
+  content:"✦";
+  position:absolute;
+  top:17px;right:19px;
+  color:#BC945A;
+  opacity:.45;
+  font-size:17px;
+  line-height:1;
+  pointer-events:none;
 }
 .akz #zh-advent-2026 .zh-advent-2026__copy{
-  flex:1 1 0;
+  position:relative;
+  z-index:1;
+  flex:1 1 auto;
   min-width:0;
 }
 .akz #zh-advent-2026 .zh-advent-2026__kicker{
-  margin:0 0 7px;
+  display:inline-flex;
+  flex-wrap:wrap;
+  align-items:center;
+  column-gap:5px;
+  margin:0 0 11px;
+  padding:6px 11px;
+  border:1px solid rgba(157,36,62,.14);
+  border-radius:999px;
+  background:#98263E;
+  color:#FFF;
   font-family:var(--font-sans,'Figtree',sans-serif);
+  font-size:10px;
   font-weight:800;
-  letter-spacing:.115em;
-  font-size:10.5px;
-  line-height:1.4;
-  color:#A42640;
+  letter-spacing:.08em;
+  line-height:1.25;
+}
+.akz #zh-advent-2026 .zh-advent-2026__kicker::before{
+  content:"✦";
+  color:#E9CA97;
+  font-size:10px;
+  line-height:1;
 }
 .akz #zh-advent-2026 .zh-advent-2026__kicker span{
-  color:#6C6662;
+  color:#F5DBDF;
 }
 .akz #zh-advent-2026 h2{
-  margin:0 0 5px;
+  margin:0 0 7px;
   color:#171B1A;
   font-family:var(--font-sans,'Figtree',sans-serif);
-  font-size:clamp(20px,2.2vw,26px);
+  font-size:clamp(21px,2.2vw,27px);
   font-weight:800;
-  line-height:1.14;
+  line-height:1.13;
   letter-spacing:-.035em;
 }
 .akz #zh-advent-2026 p{
+  max-width:65ch;
   margin:0;
-  color:#525453;
+  color:#535554;
   font-size:14px;
-  line-height:1.5;
-  max-width:67ch;
+  line-height:1.48;
 }
 .akz #zh-advent-2026 .zh-advent-2026__cta{
-  flex:0 0 auto;
+  position:relative;
+  z-index:1;
   display:inline-flex;
+  flex:0 1 auto;
   align-items:center;
-  justify-content:flex-start;
-  gap:12px;
-  min-height:46px;
-  padding:9px 17px;
-  border:1px solid #C9D8EC;
+  justify-content:center;
+  gap:10px;
+  min-height:48px;
+  box-sizing:border-box;
+  padding:11px 18px;
+  border:1px solid #B7CDED;
   border-radius:999px;
-  background:rgba(255,255,255,.82);
-  box-shadow:0 3px 12px rgba(36,46,49,.045);
+  background:#FFF;
+  box-shadow:0 2px 8px rgba(25,45,65,.04);
   color:#155FC4;
   font-family:var(--font-sans,'Figtree',sans-serif);
   font-size:14px;
   font-weight:750;
-  line-height:1.35;
-  text-decoration:none;
+  line-height:1.25;
+  text-decoration:none!important;
   white-space:normal;
-  transition:border-color .18s ease,background-color .18s ease,box-shadow .18s ease;
+  text-align:center;
+  transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease;
 }
 .akz #zh-advent-2026 .zh-advent-2026__cta:hover{
-  color:#155FC4;
-  border-color:#A8C5E8;
-  background:#FFFFFF;
-  box-shadow:0 5px 14px rgba(36,46,49,.07);
+  border-color:#88B0E1;
+  box-shadow:0 5px 15px rgba(25,45,65,.075);
+  transform:translateY(-1px);
 }
 .akz #zh-advent-2026 .zh-advent-2026__cta:focus-visible{
   outline:2px solid #1A73E8;
   outline-offset:3px;
 }
+.akz #zh-advent-2026 .zh-advent-2026__cta span{
+  font-size:17px;
+  line-height:1;
+}
 @media(max-width:767px){
-  .akz #zh-advent-2026{padding:20px 0 19px}
-  .akz #zh-advent-2026::after{font-size:16px;top:12px;right:19px;opacity:.42}
+  .akz #zh-advent-2026{padding:14px 0 17px}
   .akz #zh-advent-2026 .zh-advent-2026__inner{
     display:block;
+    padding:21px 20px 18px;
+    border-radius:17px;
+  }
+  .akz #zh-advent-2026 .zh-advent-2026__inner::after{
+    top:18px;right:17px;font-size:13px;opacity:.35;
   }
   .akz #zh-advent-2026 .zh-advent-2026__kicker{
-    font-size:10px;margin-bottom:6px
+    font-size:9.5px;
+    letter-spacing:.055em;
+    margin-bottom:11px;
+    padding:6px 9px;
   }
-  .akz #zh-advent-2026 h2{
-    font-size:20px;line-height:1.18;
-  }
-  .akz #zh-advent-2026 p{
-    font-size:13px;line-height:1.45;
-  }
+  .akz #zh-advent-2026 h2{font-size:21px;line-height:1.18;margin-bottom:8px}
+  .akz #zh-advent-2026 p{font-size:13.5px;line-height:1.47}
   .akz #zh-advent-2026 .zh-advent-2026__cta{
-    display:inline-flex;
-    min-height:44px;
+    min-height:46px;
+    margin-top:16px;
+    padding:10px 15px;
     font-size:13px;
-    margin-top:12px;
-    padding:9px 14px;
+    max-width:100%;
   }
 }
-
+@media(max-width:359px){
+  .akz #zh-advent-2026 .zh-advent-2026__inner{padding:19px 15px 17px}
+  .akz #zh-advent-2026 .zh-advent-2026__kicker{font-size:9px}
+  .akz #zh-advent-2026 h2{font-size:20px}
+  .akz #zh-advent-2026 .zh-advent-2026__cta{font-size:12px}
+}
 @media(prefers-reduced-motion:reduce){
   .akz #zh-advent-2026 .zh-advent-2026__cta{transition:none!important}
 }
