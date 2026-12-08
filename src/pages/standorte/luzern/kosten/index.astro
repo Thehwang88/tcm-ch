@@ -1,7 +1,7 @@
 ---
 // /standorte/luzern/kosten/ - Kosten-/Krankenkassen-Spoke zu /standorte/luzern/.
 // Muster: /akupunktur-st-gallen-kosten/, Preise identisch, Stadtbezug angepasst,
-// ohne OneDoc-Widget (Luzern eröffnet erst 2027).
+// ohne OneDoc-Widget (Luzern ist für 2027/2028 in Prüfung).
 export const prerender = true;
 import SpaPage from '../../../../layouts/SpaPage.astro';
 import body from '../../../../data/luzern-kosten-body.html?raw';
@@ -9,7 +9,7 @@ import body from '../../../../data/luzern-kosten-body.html?raw';
 const url = 'https://tcm.ch/standorte/luzern/kosten/';
 const title = 'Akupunktur Kosten Luzern – Preise & Krankenkasse | TCM.ch';
 const description =
-  'Was kostet Akupunktur in Luzern? Rund CHF 130 bis 160 pro Sitzung, Tarif 590. Zusatzversicherung übernimmt meist 80 bis 100%. Deckung kostenlos prüfen.';
+  'Was kostet Akupunktur in Luzern? CHF 130 bis 160 pro Sitzung als Orientierung, Tarif 590 und Zusatzversicherung. Standort für 2027/2028 in Prüfung.';
 
 const faqs = [
   {
@@ -29,8 +29,8 @@ const faqs = [
     a: 'Nein. Du kannst direkt einen Termin anfragen, eine ärztliche Überweisung ist für die Behandlung nicht nötig. Wenn wir im Erstgespräch merken, dass dein Anliegen zuerst ärztlich abgeklärt gehört, sagen wir dir das ehrlich und verweisen dich weiter.',
   },
   {
-    q: 'Gelten die Preise ab Eröffnung 2027?',
-    a: 'Die Tarife sind an allen unseren Standorten gleich und richten sich nach Tarif 590. Für Luzern rechnen wir mit demselben Rahmen. Sollte sich der Tarif bis zur Eröffnung ändern, steht die aktuelle Zahl hier, bevor du einen Termin bekommst.',
+    q: 'Gelten die Preise bei einer möglichen Eröffnung 2027/2028?',
+    a: 'Die Preise unserer bestehenden Standorte dienen als Orientierung nach Tarif 590. Die definitiven Preise für Luzern veröffentlichen wir erst, wenn die Eröffnung feststeht.',
   },
 ];
 
@@ -45,7 +45,7 @@ const schema = [
     url,
     inLanguage: 'de-CH',
     datePublished: '2026-08-17',
-    dateModified: '2026-08-17',
+    dateModified: '2026-12-08',
     lastReviewed: '2026-08-17',
     about: { '@type': 'MedicalProcedure', name: 'Akupunktur' },
     author: { '@type': 'Person', name: 'Simon Stüve', jobTitle: 'TCM-Therapeut', identifier: 'ZSR B838861', affiliation: { '@type': 'MedicalClinic', name: 'TCM.ch' } },
