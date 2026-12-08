@@ -7,7 +7,7 @@
 // /standorte/...), und "tuina" generisch bleibt bei /therapien/tuina/.
 // Pre-Opening-Variante: Warteliste statt Buchungs-CTA, kein MedicalBusiness-Schema
 // (es gibt noch keine Adresse), informationaler gewichtet, damit die Seite bis zur
-// Eröffnung 2027 Substanz hat.
+// möglichen Eröffnung 2027/2028 Substanz hat.
 import SpaPage from '../../layouts/SpaPage.astro';
 import InsuranceBanner from '../../components/InsuranceBanner.astro';
 import MassageWartelisteForm from '../../components/MassageWartelisteForm.astro';
@@ -19,10 +19,10 @@ const [heroPart, restPart] = bodyRaw.split('<!--BANNER-->');
 
 const url = 'https://tcm.ch/massage-luzern/';
 const title = 'Massage Luzern – Medizinische Massage & Tuina | TCM.ch';
-const description = "Massage Luzern: medizinische Massage, Tuina, Schröpfen und Gua Sha ab Eröffnung 2027. EMR-/ASCA-anerkannt und über die Zusatzversicherung abrechenbar. Jetzt auf die Warteliste.";
+const description = "Massage Luzern: Informationen zu medizinischer Massage, Tuina, Schröpfen, Gua Sha und Zusatzversicherung. Standort für 2027/2028 in Prüfung. Unverbindlich vormerken.";
 
 const faqs = [
-  { q: "Wann kann ich in Luzern einen Termin buchen?", a: "Fix buchen kannst du noch nicht. Wir eröffnen 2027, ein genaues Datum steht noch nicht fest, weil die Räume gerade gesucht werden. Trag dich auf die Warteliste ein, dann melden wir uns, sobald die Terminvergabe startet, und du kommst vor der offiziellen Freigabe dran. Brauchst du früher eine Behandlung, sind unsere bestehenden Standorte offen." },
+  { q: "Wann kann ich in Luzern einen Termin buchen?", a: "Fix buchen kannst du noch nicht. Ein Standort in Luzern ist für 2027/2028 in Prüfung. Trag dich unverbindlich auf die Warteliste ein; wir melden uns, sobald die Eröffnung und Terminvergabe feststehen. Brauchst du früher eine Behandlung, sind unsere bestehenden Standorte offen." },
   { q: "Was kostet eine Massage bei euch?", a: "Eine medizinische Massage oder eine Tuina-Behandlung dauert 45 bis 60 Minuten und kostet rund 130 bis 160 Franken. Kürzere Behandlungen wie Schröpfen oder Gua Sha liegen bei 30 bis 40 Minuten und rund 90 bis 120 Franken. Abgerechnet wird nach dem anerkannten Tarif 590 nach tatsächlicher Dauer. Die Tarife sind an allen Standorten gleich, für Luzern rechnen wir mit demselben Rahmen." },
   { q: "Zahlt die Krankenkasse eine Massage?", a: "Bei medizinisch indizierten Behandlungen durch EMR- und ASCA-anerkannte Therapeut:innen beteiligt sich die Zusatzversicherung für Komplementärmedizin, je nach Modell 50 bis 90 Prozent, bei guten Policen mehr. Die Grundversicherung übernimmt keine Massagen, und reine Entspannungsmassagen zahlst du selbst. Eine ärztliche Verordnung ist nicht nötig." },
   { q: "Was ist der Unterschied zu einer Wellnessmassage?", a: "Der Ausgangspunkt. Im Wellnessbereich steht Erholung im Vordergrund, die Behandlung läuft flächig und gleichmässig ab. Bei uns beginnt jede Sitzung mit einer kurzen Befunderhebung, danach wird gezielt an den Strukturen gearbeitet, die Beschwerden machen. Das ist auf ein Ziel hin geplant statt auf ein Wohlgefühl im Moment, und nur diese Variante ist über die Zusatzversicherung abrechenbar." },
@@ -47,7 +47,7 @@ const schema = [
   <Fragment set:html={heroPart} />
   <InsuranceBanner variant="inline" location="Luzern" />
   <Fragment set:html={restPart} />
-  <MassageWartelisteForm stadt="Luzern" jahr="2027" quelle="warteliste-luzern-massage" />
+  <MassageWartelisteForm stadt="Luzern" jahr="2027/2028" quelle="warteliste-luzern-massage" />
   <WhatsAppContact name="Brenda" image="/images/brenda-portrait.webp" imageAlt="Brenda, Massage-Team TCM.ch" />
   <InsuranceBanner variant="sticky" />
   </div>
