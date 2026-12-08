@@ -23,10 +23,10 @@ const { stadt, jahr, quelle } = Astro.props;
       <div class="mw-text">
         <div class="section-label">Warteliste</div>
         <h2 class="section-title">Als Erste:r einen Termin in <em>{stadt}</em>.</h2>
-        <p class="section-sub">Wir eröffnen {jahr}. Trag deine E-Mail ein, dann melden wir uns, sobald die Terminvergabe startet. Du wählst deinen Platz vor der offiziellen Freigabe.</p>
+        <p class="section-sub">{stadt === 'Luzern' ? `Ein Standort ist für ${jahr} in Prüfung. Trag deine E-Mail ein; wir melden uns, sobald Eröffnung und Terminvergabe feststehen.` : `Wir eröffnen ${jahr}. Trag deine E-Mail ein, dann melden wir uns, sobald die Terminvergabe startet. Du wählst deinen Platz vor der offiziellen Freigabe.`}</p>
         <ul class="mw-list">
           <li>Du hörst als Erstes vom Eröffnungstermin</li>
-          <li>Terminwahl vor der offiziellen Freigabe</li>
+          <li>{stadt === 'Luzern' ? 'Informationen zur möglichen Eröffnung' : 'Terminwahl vor der offiziellen Freigabe'}</li>
           <li>Keine Anzahlung, keine Verpflichtung</li>
         </ul>
         <p class="mw-alt">Du brauchst früher eine Behandlung? Frag an einem unserer bestehenden Standorte an. <a href="/standorte/">Alle Standorte ansehen</a>.</p>
