@@ -146,7 +146,7 @@ const faqLd = {
   '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'en',
   mainEntity: content.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
-const schema = underReview ? [breadcrumbLd, faqLd] : [clinicLd, breadcrumbLd, faqLd];
+const schema = underReview || (id === 'luzern' && planned && !street) ? [breadcrumbLd, faqLd] : [clinicLd, breadcrumbLd, faqLd];
 ---
 <Layout title={title} description={description} path={path} schema={schema} location={id} noindex={!!de?.noindex} robots="noindex, follow" zurichMirror={zhMirror}>
   {zhMirror ? <ZurichClinicMirror clinic={clinic} /> : <Fragment>

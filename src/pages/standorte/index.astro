@@ -60,7 +60,7 @@ const additionalRow = (id: typeof additionalIds[number]) => {
   const c=clinicById(id);
   const href=cardHref(c), external=/^https?:\/\//.test(href);
   const label=esc(cardName(c));
-  const descriptor = id==='luzern' ? 'Eröffnung 2027 · Warteliste'
+  const descriptor = id==='luzern' ? 'In Prüfung 2027/2028 · Warteliste'
     : id==='bottighofen' ? 'Partnerklinik TCM Pelican'
     : c.betreiber ? 'Praxis Hwang · Partnerpraxis' : 'Weiterer Behandlungsstandort';
   const action=id==='luzern'?'Vormerken':'Mehr Infos';
