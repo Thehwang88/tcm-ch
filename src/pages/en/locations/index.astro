@@ -71,7 +71,7 @@ const additionalRow = (id: typeof additionalIds[number]) => {
   const c=clinicById(id);
   const href=enLocationPath(c.id), external=false;
   const label=esc(cardName(c));
-  const descriptor = id==='luzern' ? 'Opening 2027 · Waitlist'
+  const descriptor = id==='luzern' ? 'Possible opening 2027/2028 · Waitlist'
     : id==='bottighofen' ? 'Partner clinic TCM Pelican'
     : c.betreiber ? 'Praxis Hwang · Partner practice' : 'Additional treatment location';
   const action=id==='luzern'?'Register interest':'More info';
