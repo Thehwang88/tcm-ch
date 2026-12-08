@@ -103,7 +103,7 @@ const clickNth = (page, sel, n) => page.evaluate((s, i) => { const el = document
   ok(await page.$$eval('#s-behandlungen .svc-card', els => els.length===8), 'T3 eight treatment cards');
   ok(await page.$$eval('#s-standorte .home-loc-card', els => els.length===6), 'T3 six city cards');
   ok(await page.$eval('#heroPatient .tcm-santa-hat', el=>el.getAttribute('src')==='/images/seasonal/santa-hat-realistic.webp'), 'T3 shared Santa hat asset');
-  ok(await page.evaluate(() => {const d=new Date(),n=(d.getMonth()+1)*100+d.getDate();return n<1112||n>1226||document.querySelectorAll('#heroPatient .tcm-winter-snowflake').length===17;}), 'T3 seasonal snow layer');
+  ok(await page.evaluate(() => {const d=new Date(),n=(d.getMonth()+1)*100+d.getDate();const flakes=[...document.querySelectorAll('#heroPatient .tcm-winter-snowflake')];const disabled=n<1112||n>1226||matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.connection?.saveData;return disabled?flakes.length===0:flakes.length===22&&flakes.filter(el=>getComputedStyle(el).display!=='none').length===17;}), 'T3 seasonal snow layer: 22 DOM flakes, 17 visible on mobile, gated outside season');
   ok(await clickNoNav(page, '.scb-bar a.scb-primary'), 'T3 sticky primary exists');
   const ev = await events(page);
   ok(ev.length === 1 && ev[0].cta_type === 'booking' && ev[0].cta_target === '/en/contact/', `T3 sticky /en/contact/ → booking, got ${JSON.stringify(ev)}`);
@@ -311,6 +311,48 @@ for(const slug of ['zuerich-bahnhofstrasse','zuerich-oerlikon','zuerich-hoengg']
    ok(await p.$$eval('main .reveal',els=>els.every(e=>getComputedStyle(e).pointerEvents!=='none')),route+' reveal cards accept pointer input');
    await p.close();
  }
+
+
+ // Luzern pre-launch: exercise built HTML, existing waitlist contracts, and reciprocal language links.
+ // All API calls and external resources remain intercepted by the offline test server above.
+ const luzernRoutes = ['/standorte/luzern/','/standorte/luzern/kosten/','/massage-luzern/','/en/locations/luzern/','/wissen/tcm-luzern-erfahrungen-ablauf/'];
+ for(const route of luzernRoutes){
+   const p=await open(route,{width:390,height:844});
+   const seo=await p.evaluate(()=>{
+     const alternates=Object.fromEntries([...document.querySelectorAll('link[rel="alternate"][hreflang]')].map(e=>[e.hreflang,e.href]));
+     const jsonLd=[...document.querySelectorAll('script[type="application/ld+json"]')].flatMap(e=>{try{const v=JSON.parse(e.textContent);return Array.isArray(v)?v:[v]}catch{return []}});
+     const localClinic=jsonLd.flatMap(e=>e['@graph']||[e]).some(e=>[e['@type']].flat().includes('MedicalClinic')&&/luzern|lucerne/i.test([e.name,e.url,e['@id']].join(' ')));
+     return {canonical:document.querySelector('link[rel="canonical"]')?.href,robots:document.querySelector('meta[name="robots"]')?.content||'',h1:document.querySelector('h1')?.textContent,alternates,localClinic,overflow:document.documentElement.scrollWidth-innerWidth,copy:document.body.innerText};
+   });
+   ok(seo.canonical==='https://tcm.ch'+route, 'Luzern self-canonical '+route);
+   ok(!/noindex/i.test(seo.robots),'Luzern indexable '+route);
+   ok(/luzern|lucerne/i.test(seo.h1||''),'Luzern local H1 '+route);
+   ok(seo.copy.includes('2027/2028'),'Luzern opening status visible '+route);
+   if(route==='/standorte/luzern/'||route==='/en/locations/luzern/'){
+     ok(seo.alternates['de-CH']==='https://tcm.ch/standorte/luzern/'&&seo.alternates.en==='https://tcm.ch/en/locations/luzern/'&&seo.alternates['x-default']==='https://tcm.ch/standorte/luzern/','Luzern reciprocal hreflang '+route);
+     ok(!seo.localClinic,'Luzern no unconfirmed MedicalClinic JSON-LD '+route);
+   }
+   await p.close();
+ }
+ for(const [route,form,source] of [['/standorte/luzern/','[data-lu-waitlist]','warteliste-luzern'],['/massage-luzern/','[data-mw-waitlist]','warteliste-luzern-massage']]){
+   for(const mode of ['ok','reject']){
+     apiMode=mode;
+     const p=await open(route,{width:390,height:844});
+     await p.evaluate(()=>{window.tcmTsToken=()=>({el:document.querySelector('.cf-turnstile'),token:'offline-stub'});});
+     const requests=[];
+     p.on('request',r=>{if(r.url().includes('/api/anfrage')){try{requests.push(JSON.parse(r.postData()))}catch{}}});
+     ok(await p.$eval(form,f=>f.closest('#warteliste')!==null),'Luzern waitlist anchor '+route);
+     await p.$eval(form+' input[name="email"]',e=>{e.value='offline-test@example.invalid';});
+     await p.$eval(form,f=>f.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true})));
+     await p.waitForFunction((sel,mode)=>mode==='ok'?!document.querySelector(sel):!!document.querySelector(sel+' [role="alert"]:not([hidden])'),{timeout:5000},form,mode);
+     const ev=await p.evaluate(()=> (window.dataLayer||[]).filter(e=>e&&e.event==='formular_senden'&&e.form_type==='warteliste'));
+     ok(requests.length===1&&requests[0].standort==='Luzern'&&requests[0].quelle===source,'Luzern waitlist request routing '+route+' '+mode);
+     ok(mode==='ok'?ev.length===1&&ev[0].quelle===source:ev.length===0,'Luzern waitlist event only after success '+route+' '+mode);
+     ok(!JSON.stringify(ev).includes('offline-test@example.invalid'),'Luzern waitlist no email in analytics '+route+' '+mode);
+     await p.close();
+   }
+ }
+ apiMode='ok';
 
 await browser.close(); srv.close();
 for (const f of fails) console.log('FAIL  ' + f);
