@@ -150,12 +150,12 @@ export const clinics: Clinic[] = [
     areaServed: ['Basel', 'Riehen', 'Bettingen', 'Birsfelden', 'Allschwil', 'Münchenstein', 'Reinach', 'Weil am Rhein', 'Lörrach', 'Grenzach-Wyhlen', 'Saint-Louis', 'Hégenheim'] },
 
   { id: 'luzern', name: 'Luzern', city: 'Luzern', region: 'Central Switzerland',
-    // Concept visual, not a photo of completed Luzern premises (opening planned for 2027).
+    // Concept visual, not a photo of completed Luzern premises (possible opening in 2027/2028).
     bild: { src: '/images/luzern-clinic-visualization-800.webp', alt: 'Visualisierung einer möglichen TCM.ch Klinik in Luzern – keine bestehenden Praxisräume' },
     street: null, postalCode: null, phone: '+41 77 523 61 22',
     hinweis: 'Zentralschweiz · Warteliste offen',
-    openingHours: [], geo: { lat: 47.0502, lng: 8.3093 }, status: 'planned', openingNote: 'Opening in 2027',
-    vorab: [{ value: 'Luzern – Vormerkung, Eröffnung 2027', label: 'Luzern (Eröffnung 2027)', labelEn: 'Lucerne (opening 2027)', art: 'vormerkung' }],
+    openingHours: [], geo: { lat: 47.0502, lng: 8.3093 }, status: 'planned', openingNote: 'Possible opening in 2027/2028',
+    vorab: [{ value: 'Luzern – Vormerkung, Eröffnung 2027', label: 'Luzern (in Prüfung 2027/2028)', labelEn: 'Lucerne (possible opening 2027/2028)', art: 'vormerkung' }],
     areaServed: ['Luzern', 'Kriens', 'Emmen', 'Emmenbrücke', 'Horw', 'Ebikon', 'Littau', 'Meggen'] },
 
   { id: 'bern', name: 'Bern', city: 'Bern', region: 'Bern-Mittelland',
