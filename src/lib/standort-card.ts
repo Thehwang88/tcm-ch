@@ -92,7 +92,7 @@ export function standortCardHtml(clinicOrId: Clinic | string, o: CardOpts = {}):
   if (st === 'live' || st === 'partner') { const z = zeitenChip(c, lang); if (z) chips.push({ t: z }); }
   // Inhaber 05.11.2026: kein Partner-Chip (Betreiberin steht in der Hinweiszeile); karte.chip nur für Sonderfälle (Bottighofen).
   if (c.karte?.chip) chips.push({ t: lang === 'en' ? ({ Partnerklinik: 'Partner clinic' } as Record<string, string>)[c.karte.chip] ?? c.karte.chip : c.karte.chip });
-  if (st === '2027') chips.push({ t: /2027/.test(c.openingNote ?? '') || c.karte?.status === '2027' && c.status === 'operational' ? t.e2027 : t.vorbereitung });
+  if (st === '2027') chips.push({ t: c.id === 'luzern' && c.status !== 'operational' ? t.vorbereitung : /2027/.test(c.openingNote ?? '') || c.karte?.status === '2027' && c.status === 'operational' ? t.e2027 : t.vorbereitung });
   if (st === 'live' || st === 'partner') chips.push({ t: t.kk });
   if (ci) chips.push({ t: t.checkinChip, gelb: true });
   // Button
