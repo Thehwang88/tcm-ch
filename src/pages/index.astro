@@ -94,8 +94,8 @@ const homeClinicCardHtml = (id: string) => {
     :`<span class="home-loc-upcoming-visual" aria-hidden="true"><span>TCM.CH</span><strong>${escHome(meta.name)}</strong></span>`;
   const badge=/Visualisierung/i.test(imageAlt)?'<span class="home-loc-visual-note">Visualisierung</span>':'';
   const tracking=hub?' onclick="window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:\'homepage_zurich_hub_click\',source_page:\'homepage\',section:\'locations\',destination:\'/akupunktur-tcm-zuerich/\',action_type:\'hub\'})"':'';
-  const address=hub?'Drei Praxen in Zürich zur Auswahl':c.street&&c.postalCode?`${c.street}, ${c.postalCode} ${c.city}`:'Zentralschweiz · Eröffnung 2027';
-  const hours=planned?'Eröffnung 2027 · Warteliste':c.openingHours.length?c.openingHours.map(x=>escHome(x.replace(/-/g,'–'))).join('<br>'):'Öffnungszeiten auf Anfrage';
+  const address=hub?'Drei Praxen in Zürich zur Auswahl':c.street&&c.postalCode?`${c.street}, ${c.postalCode} ${c.city}`:(id==='luzern'?'Zentralschweiz · In Prüfung 2027/2028':'Zentralschweiz · Eröffnung 2027');
+  const hours=planned?(id==='luzern'?'In Prüfung 2027/2028 · Warteliste':'Eröffnung 2027 · Warteliste'):c.openingHours.length?c.openingHours.map(x=>escHome(x.replace(/-/g,'–'))).join('<br>'):'Öffnungszeiten auf Anfrage';
   const phone=c.phone.replace(/[^+\d]/g,''),waNumber=c.phone.replace(/\D/g,'');
   const waText=planned?`Hallo TCM.ch, ich interessiere mich für die Warteliste in ${meta.name}.`:`Hallo TCM.ch, ich interessiere mich für einen Termin in ${meta.name}. Könnt ihr mir helfen?`;
   const waHref=`https://wa.me/${waNumber}?text=${encodeURIComponent(waText)}`;
@@ -108,7 +108,7 @@ const homeClinicCardHtml = (id: string) => {
     <a class="home-loc-visual" href="${escHome(href)}" aria-label="Mehr Informationen zu TCM.ch ${escHome(meta.name)}"${tracking}>${visual}${badge}</a>
     <div class="home-loc-main">
       <h3 class="home-loc-name"><a class="home-loc-more" href="${escHome(href)}"${tracking}>${escHome(meta.name)}</a></h3>
-      ${planned?'<span class="home-loc-status">Eröffnung 2027</span>':''}
+      ${planned?`<span class="home-loc-status">${id==='luzern'?'In Prüfung 2027/2028':'Eröffnung 2027'}</span>`:''}
       <p class="home-loc-address">${escHome(address)}</p>
       <div class="home-loc-actions" role="group" aria-label="Aktionen für ${escHome(meta.name)}">
         ${action('phone',`tel:${phone}`,`TCM.ch ${meta.name} anrufen`)}
