@@ -248,14 +248,14 @@ export const locationContent: Record<string, LocationContent> = {
   },
 
   luzern: {
-    lead: 'A TCM.ch clinic for Lucerne and Central Switzerland is in preparation.',
+    lead: 'A possible TCM.ch clinic for Lucerne and Central Switzerland is under consideration for 2027/2028.',
     sub: 'Not open yet. Register your interest now and we contact you as soon as appointments are possible.',
     about: [
       'TCM.ch is preparing a location in Lucerne. Address, team and opening hours are published here once they are confirmed; we do not announce anything before that. In the meantime you can register your interest for Lucerne or request an appointment at one of our open clinics.',
     ],
     area: 'The planned clinic is intended for Lucerne and the surrounding municipalities: Kriens, Emmen, Emmenbrücke, Horw, Ebikon, Littau and Meggen.',
     faqs: [
-      { q: 'When does the Lucerne clinic open?', a: 'The opening is planned for 2027. We publish the address and the exact date once they are confirmed.' },
+      { q: 'When does the Lucerne clinic open?', a: 'A possible opening in 2027/2028 is under consideration. No address or opening date has been confirmed. We will publish details once confirmed.' },
       { q: 'Can I already get treatment somewhere?', a: 'Yes. Send us your request and we suggest the nearest open TCM.ch clinic, or put you on the list for Lucerne.' },
       { q: 'How can I check insurance reimbursement?', a: INSURANCE },
     ],
