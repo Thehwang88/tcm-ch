@@ -955,6 +955,7 @@ for (const [slug, s] of Object.entries(standorte)) {
     s.sgVoll = true;
     // Karte/Route aus dem verifizierten Google-Profil (locations.ts gbp); ohne Profil bleibt das Adress-Embed aus den Daten oben.
     if (c.gbp && s.nap.strasse) { s.nap.mapEmbed = mapsEmbedUrl(c) ?? s.nap.mapEmbed; s.nap.mapsPlace = mapsPlaceUrl(c) ?? undefined; s.nap.mapsDirections = mapsDirectionsUrl(c) ?? undefined; }
+    else if (c.gbpShareUrl && s.nap.strasse) { s.nap.mapsPlace = mapsPlaceUrl(c) ?? undefined; }
   }
 }
 
