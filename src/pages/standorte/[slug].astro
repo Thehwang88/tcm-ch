@@ -131,6 +131,8 @@ if (migrated) {
   // Geplante Standorte: Status auch in den strukturierten Daten, keine Verfügbarkeits-Claims.
   if (data.planned) medClinic.description = `TCM-Praxis in Vorbereitung an der ${data.nap.strasse}, ${data.nap.ort}. Anfragen für den geplanten Start sind bereits möglich.`;
   if (data.nap.geo) medClinic.geo = { '@type': 'GeoCoordinates', latitude: data.nap.geo.lat, longitude: data.nap.geo.lng };
+  // Owner-supplied exact GBP URL; do not assert a numeric Maps CID or rating.
+  if (clinic?.gbpShareUrl && !data.planned && !data.betreiber) medClinic.sameAs = [clinic.gbpShareUrl];
   if (clinic?.openingHours?.length) medClinic.openingHours = clinic.openingHours;
   if (clinic?.areaServed?.length) medClinic.areaServed = clinic.areaServed.map((a) => ({ '@type': 'City', name: a }));
   // Partnerpraxis: Schema beschreibt die reale Entität der Betreiberin (Name, URL, Praxistelefon) statt
