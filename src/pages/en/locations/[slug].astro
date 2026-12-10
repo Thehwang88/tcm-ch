@@ -124,6 +124,7 @@ const clinicLd: Record<string, unknown> = {
   ...(hero && !hero.symbolic ? { image: new URL(hero.src, site.url).href } : {}),
 };
 if (openingHours.length) clinicLd.openingHours = openingHours;
+if (clinic.gbpShareUrl && !planned && !partner) clinicLd.sameAs = [clinic.gbpShareUrl];
 const deName = clinic.schemaName ?? de?.seo?.schemaName ?? (de ? `TCM.ch ${de.stadt}` : undefined);
 if (!partner && deName) { clinicLd['@id'] = `https://tcm.ch/standorte/${id}/`; clinicLd.name = deName; }
 if (partner) {
