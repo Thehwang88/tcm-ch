@@ -214,7 +214,7 @@ export const standorte: Record<string, Standort> = {
       imageAlt: 'Visualisierung: original TCM.ch Logo auf einer Wand – kein tatsächliches Foto der Praxis Bern',
       locationHook: 'Marktgasse 50 · 3011 Bern · Berner Altstadt',
     },
-    aufEinenBlick: '<section class="section" style="padding:32px 0;background:var(--bg)"><div class="wrap reveal"><div class="section-label">TCM Bern auf einen Blick</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px"><div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px 20px"><strong>Unsere Praxis</strong><p>Marktgasse 50, 3011 Bern · Berner Altstadt</p></div><div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px 20px"><strong>Behandlungen</strong><p>Akupunktur, Tuina, Schröpfen und chinesische Kräutertherapie</p></div><div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px 20px"><strong>Öffnungszeiten</strong><p>Mo–Fr 07:30–19:30 · Sa 07:30–16:30 · Termine nach Vereinbarung</p></div></div><div style="margin-top:16px"><a class="btn-primary" href="#termin">Termin anfragen <span aria-hidden="true">→</span></a></div></div></section>',
+    aufEinenBlick: '<section class="section" style="padding:32px 0;background:var(--bg)"><div class="wrap reveal"><div class="section-label">TCM Bern auf einen Blick</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px"><div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px 20px"><strong>Unsere Praxis</strong><p>Marktgasse 50, 3011 Bern · Berner Altstadt</p></div><div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px 20px"><strong>Behandlungen</strong><p>Akupunktur, Tuina, Schröpfen und chinesische Kräutertherapie</p></div><div style="background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px 20px"><strong>Öffnungszeiten</strong><p>Mo–Sa 07:30–19:30 · So 08:00–17:00 · Termine nach Vereinbarung</p></div></div><div style="margin-top:16px"><a class="btn-primary" href="#termin">Termin anfragen <span aria-hidden="true">→</span></a></div></div></section>',
     nap: {
       strasse: 'Marktgasse 50',
       plz: '3011',
@@ -226,8 +226,8 @@ export const standorte: Record<string, Standort> = {
       mapsDirections: 'https://www.google.com/maps/dir/?api=1&destination=Marktgasse%2050%2C%203011%20Bern%2C%20Schweiz',
       // Operative Öffnungszeiten wie in der kanonischen Klinikdatei locations.ts.
       oeffnungszeiten: [
-        { tag: 'Mo–Fr', zeit: '7:30–19:30 Uhr' },
-        { tag: 'Sa', zeit: '7:30–16:30 Uhr' },
+        { tag: 'Mo–Sa', zeit: '7:30–19:30 Uhr' },
+        { tag: 'So', zeit: '8:00–17:00 Uhr' },
       ],
     },
     intro: {
@@ -246,7 +246,7 @@ export const standorte: Record<string, Standort> = {
     faqs: [
       { q: 'Wo liegt die TCM.ch Praxis Bern?', a: 'Die bestätigte Standortadresse ist Marktgasse 50, 3011 Bern in der Altstadt. Auf der Karte und über den Routenlink kannst du die genaue Adresse finden.' },
       { q: 'Kann ich in Bern schon einen Termin anfragen?', a: 'Ja. Unsere TCM.ch Praxis an der Marktgasse 50, 3011 Bern ist geöffnet und Termine können direkt angefragt werden.' },
-      { q: 'Wann ist TCM.ch Bern geöffnet?', a: 'Montag bis Freitag 07:30–19:30 Uhr, Samstag 07:30–16:30 Uhr. Termine nach Vereinbarung; nenne uns einfach deine Wunschtage und deine bevorzugte Uhrzeit.' },
+      { q: 'Wann ist TCM.ch Bern geöffnet?', a: 'Montag bis Samstag 07:30–19:30 Uhr, Sonntag 08:00–17:00 Uhr. Termine nach Vereinbarung; nenne uns einfach deine Wunschtage und deine bevorzugte Uhrzeit.' },
       { q: 'Wie frage ich in Bern unverbindlich einen Termin an?', a: 'Schick uns deine Anfrage direkt über das Formular auf dieser Seite, per Telefon oder WhatsApp. Wir melden uns mit einem passenden Terminvorschlag für Marktgasse 50.' },
       { q: 'Übernimmt die Krankenkasse TCM-Behandlungen in Bern?', a: 'Das hängt von deiner Zusatzversicherung und der Anerkennung der behandelnden Fachperson ab. Vor dem ersten Termin helfen wir dir dabei, die Deckung abzuklären.' },
     ],

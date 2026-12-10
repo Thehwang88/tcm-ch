@@ -167,8 +167,8 @@ export const clinics: Clinic[] = [
     hinweis: 'Marktgasse 50 · Berner Altstadt',
     // Inhaber hat den Profil-Link am 09.12.2026 bereitgestellt; Redirect nennt TCM.ch Bern (kgmid /g/11_0ywwk7s). CID/Reviews nicht unabhängig bestätigt.
     gbpShareUrl: 'https://share.google/1gY4v3FT4dMlSCJjQ',
-    // Inhaber wünscht dieselben Öffnungszeiten wie Basel (voriger Auftrag und Betriebsbestätigung).
-    openingHours: ['Mo-Fr 07:30-19:30', 'Sa 07:30-16:30'], geo: { lat: 46.948, lng: 7.4474 }, status: 'operational',
+    // Inhaber wünscht dieselben Öffnungszeiten wie im Google-Profil / St. Gallen (10.12.2026).
+    openingHours: ['Mo-Sa 07:30-19:30', 'Su 08:00-17:00'], geo: { lat: 46.948, lng: 7.4474 }, status: 'operational',
     areaServed: ['Bern', 'Köniz', 'Ostermundigen', 'Ittigen', 'Zollikofen', 'Muri bei Bern', 'Worb'] },
 
   { id: 'st-gallen', name: 'St. Gallen', city: 'St. Gallen', region: 'Eastern Switzerland',
