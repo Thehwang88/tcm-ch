@@ -56,6 +56,8 @@ export interface Clinic {
    *  (dezimal); name = Firmenname exakt wie auf Google. verified: 'dashboard' = Profil im eigenen GBP-Konto bestätigt,
    *  'public' = nur öffentlicher Eintrag (Partner). Fehlt gbp: Karten/Routen nur über die Adresse (kein Profil bestätigt). */
   gbp?: { name: string; cid: string; verified: 'dashboard' | 'public' };
+  /** Owner-supplied Google Business Profile share URL; no independently verified numeric CID. */
+  gbpShareUrl?: string;
   vorab?: { value: string; label: string; labelEn?: string;
     /** Bedeutung der Option im Kontaktformular (Auswahl, Button, Bestätigung, Mail, Server-Validierung):
      *  'behandlung' = sofort verfügbare Praxis (z. B. Partnerpraxis), 'vormerkung' = Termininteresse nach Eröffnung,
@@ -163,7 +165,8 @@ export const clinics: Clinic[] = [
     // Inhaber bestätigt: Bern Marktgasse 50 ist geöffnet und operativ (17.11.2026).
     street: 'Marktgasse 50', postalCode: '3011', phone: '+41 77 523 61 22',
     hinweis: 'Marktgasse 50 · Berner Altstadt',
-    // GBP noch nicht öffentlich: keine erfundene CID, keine Bewertungslinks.
+    // Inhaber hat den Profil-Link am 09.12.2026 bereitgestellt; Redirect nennt TCM.ch Bern (kgmid /g/11_0ywwk7s). CID/Reviews nicht unabhängig bestätigt.
+    gbpShareUrl: 'https://share.google/1gY4v3FT4dMlSCJjQ',
     // Inhaber wünscht dieselben Öffnungszeiten wie Basel (voriger Auftrag und Betriebsbestätigung).
     openingHours: ['Mo-Fr 07:30-19:30', 'Sa 07:30-16:30'], geo: { lat: 46.948, lng: 7.4474 }, status: 'operational',
     areaServed: ['Bern', 'Köniz', 'Ostermundigen', 'Ittigen', 'Zollikofen', 'Muri bei Bern', 'Worb'] },
@@ -237,8 +240,8 @@ export const locationImages: Record<string, { src: string; alt: string }> = {
 
 // ── Google Maps-Ziele (Audit 08.11.2026): ein Ort für Embed, «In Google Maps öffnen» und Route, DE/EN/mobil identisch. ──
 export const clinicAddress = (c: Clinic) => (c.street ? `${c.street}, ${c.postalCode} ${c.city}` : null);
-/** Place-Link auf das verifizierte Unternehmensprofil (cid), sonst null. */
-export const mapsPlaceUrl = (c: Clinic) => (c.gbp ? `https://www.google.com/maps?cid=${c.gbp.cid}` : null);
+/** Place-Link auf das verifizierte Unternehmensprofil (cid) oder den vom Inhaber bereitgestellten Profil-Link. */
+export const mapsPlaceUrl = (c: Clinic) => (c.gbp ? `https://www.google.com/maps?cid=${c.gbp.cid}` : c.gbpShareUrl ?? null);
 /** Karten-Embed: Unternehmensprofil (cid), sonst reine Adresse. */
 export const mapsEmbedUrl = (c: Clinic) => {
   if (c.gbp) return `https://www.google.com/maps?cid=${c.gbp.cid}&output=embed`;
