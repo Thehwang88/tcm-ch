@@ -11,7 +11,13 @@ const html = readFileSync(filename, 'utf8');
 
 const hero = (html.match(/<section class="lsr-hero std-location-hero[\s\S]*?<\/section>/) || [''])[0];
 
+const gbp = 'https://share.google/1gY4v3FT4dMlSCJjQ';
+const en = readFileSync('dist/en/locations/bern/index.html', 'utf8');
+const hasGbp = (page) => page.includes('href="' + gbp + '"') && page.includes('"sameAs":["' + gbp + '"]');
 const checks = [
+  ['owner-supplied GBP linked in DE and EN page and schema', hasGbp(html) && hasGbp(en)],
+  ['existing DE address-based embed retained', html.includes('https://www.google.com/maps?q=Marktgasse%2050%2C%203011%20Bern%2C%20Schweiz')],
+  ['address-based directions retained', html.includes('destination=Marktgasse%2050%2C%203011%20Bern%2C%20Schweiz')],
   ['shared premium clinic hero (as Basel)', /class="lsr-hero std-location-hero(?:\s|")/.test(html)],
   ['shared hero video (as Basel): responsive sources + poster', /<video\b[^>]*preload="none"[^>]*poster="\/videos\/hero-praxis\/hwang-praxis-poster-1280\.webp"/.test(hero)
     && hero.includes('hwang-praxis-640.mp4') && hero.includes('hwang-praxis-1280.webm')],
