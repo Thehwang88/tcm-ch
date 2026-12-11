@@ -182,12 +182,13 @@ export const locationContent: Record<string, LocationContent> = {
     sub: 'First consultation, TCM assessment and a clear treatment plan. Requests are welcome in English or German.',
     about: [
       'TCM.ch Oerlikon is at Ohmstrasse 14, 8050 Zürich, near Oerlikon station. We treat with acupuncture, cupping, Tuina massage, Chinese herbal medicine and further TCM methods; which of them make sense for you is decided at the first consultation.',
-      'Opening hours are published once confirmed; until then we offer appointments on request. Our other Zürich locations are on <a href="/en/locations/zuerich-bahnhofstrasse/">Bahnhofstrasse</a> and in <a href="/en/locations/zuerich-hoengg/">Höngg</a>.',
+      'Opening hours are Monday–Saturday 07:30–19:30 and Sunday 08:00–17:00. Appointments are by arrangement. Our other Zürich locations are on <a href="/en/locations/zuerich-bahnhofstrasse/">Bahnhofstrasse</a> and in <a href="/en/locations/zuerich-hoengg/">Höngg</a>.',
     ],
     area: 'The clinic is close for Oerlikon, Seebach, Schwamendingen, Affoltern and districts 11/12, and quick to reach from the Glattal: Wallisellen, Opfikon, Kloten, Bassersdorf, Rümlang and Regensdorf.',
     faqs: [
       { q: 'Where do I find TCM in Oerlikon?', a: 'TCM.ch Oerlikon is at Ohmstrasse 14, 8050 Zürich, near Oerlikon station, within easy reach of Neu-Oerlikon, Seebach, Affoltern, Schwamendingen and Glattpark.' },
       BOOK_FAQ('Zürich Oerlikon'),
+      { q: 'What are the Oerlikon clinic opening hours?', a: 'Monday–Saturday 07:30–19:30 and Sunday 08:00–17:00. Appointments are by arrangement.' },
       { q: 'Does health insurance cover the treatment in Oerlikon?', a: INSURANCE },
       { q: 'How do we plan follow-up visits?', a: SESSIONS },
     ],

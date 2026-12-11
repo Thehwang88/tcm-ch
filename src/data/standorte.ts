@@ -883,7 +883,7 @@ export const standorte: Record<string, Standort> = {
     "seo": {
       "title": "TCM Oerlikon – Akupunktur in Zürich Oerlikon | TCM.ch",
       "description": "TCM.ch Oerlikon an der Ohmstrasse 14, 8050 Zürich: Akupunktur, Tuina und TCM für Oerlikon und Zürich Nord. EMR-/ASCA-anerkannt, Termin direkt anfragen.",
-      "h1": "TCM.ch <em>Oerlikon</em> – TCM &amp; Akupunktur",
+      "h1": "TCM.ch <em>Oerlikon</em> – Akupunktur &amp; TCM in Zürich Nord",
       "schemaName": "TCM.ch Zürich Oerlikon"
     },
     "hero": {
@@ -920,7 +920,7 @@ export const standorte: Record<string, Standort> = {
       { "q": "Wo finde ich TCM in Oerlikon?", "a": "TCM.ch Oerlikon ist an der Ohmstrasse 14, 8050 Zürich, beim Bahnhof Oerlikon. Die Praxis ist gut erreichbar aus Neu-Oerlikon, Seebach, Affoltern, Schwamendingen und dem Glattpark." },
       { "q": "Welche Behandlungen bietet TCM.ch Oerlikon an?", "a": "Das Angebot steht oben bei den Therapien, von Akupunktur und Schröpfen über Tuina bis zur chinesischen Kräutertherapie. Welche Methode in deinem Fall passt, klären wir im Erstgespräch." },
       { "q": "Wie bekomme ich in Oerlikon einen Termin?", "a": "Schick uns über das Formular deine Wunschtage oder schreib per WhatsApp; wir melden uns persönlich mit einem Terminvorschlag an der Ohmstrasse 14. Passt es dir zeitlich besser, schlagen wir dir auch einen Termin an der Bahnhofstrasse oder in Höngg vor." },
-      { "q": "Wann ist die Praxis in Oerlikon geöffnet?", "a": "Feste Öffnungszeiten für Oerlikon veröffentlichen wir, sobald sie bestätigt sind. Termine vergeben wir nach Anfrage: Sag uns Wunschtage und Tageszeit, wir melden uns mit einem Vorschlag." },
+      { "q": "Wann ist die Praxis in Oerlikon geöffnet?", "a": "Montag bis Samstag 07:30–19:30 Uhr, Sonntag 08:00–17:00 Uhr. Termine nach Vereinbarung: Sag uns Wunschtage und Tageszeit, wir melden uns mit einem Vorschlag." },
       { "q": "Zahlt die Krankenkasse die Behandlung in Oerlikon?", "a": "Akupunktur und TCM bei EMR- oder ASCA-registrierten Therapeut:innen laufen über die Zusatzversicherung für Komplementärmedizin, nicht über die Grundversicherung. Anteil und Jahresmaximum stehen in deiner Police; wir prüfen deine Deckung kostenlos, bevor Kosten entstehen." },
       { "q": "Welche Beschwerden behandelt ihr in Oerlikon am häufigsten?", "a": "Rücken- und Nackenschmerzen, Ischias, Migräne, Schlafprobleme, Stress, Zyklusbeschwerden und Kinderwunsch-Begleitung. Auf den Beschwerdeseiten steht, was die TCM dabei realistisch leisten kann und wo ihre Grenzen liegen." }
     ],
