@@ -90,6 +90,13 @@ const staticEntries: LocalizationEntry[] = [
     clinical: false, note: 'Citywide Zürich funnel (hub & spoke), counterpart of /akupunktur-tcm-zuerich/. No clinic entity, no address.',
   },
   {
+    id: 'page:goldkueste', type: 'hub', intent: 'conversion', de: '/akupunktur-goldkueste/', en: '/en/acupuncture-gold-coast-zurich/',
+    editorial: 'Approved', publication: 'Unpublished',
+    sources: ['src/pages/akupunktur-goldkueste.astro', 'src/components/GoldkuesteFunnel.astro'],
+    images: [], links: { parent: 'hub:locations', related: ['page:zurich', 'page:insurance', 'page:contact'] },
+    clinical: false, note: 'Regional guide and non-binding location-interest survey. No physical clinic or confirmed opening; both languages share the same component.',
+  },
+  {
     id: 'hub:locations', type: 'hub', intent: 'navigation', de: '/standorte/', en: '/en/locations/',
     ...st('hub:locations'), sources: ['src/pages/standorte/index.astro', 'src/data/locations.ts'],
     images: Object.values(locationImages).map((i) => i.src), links: { parent: 'page:home' }, clinical: false,
