@@ -366,8 +366,8 @@ for(const route of ['/akupunktur-goldkueste/','/en/acupuncture-gold-coast-zurich
     const choose=async (mode)=>p.$eval('#gc-intent input[value="'+mode+'"]',el=>el.click());
     const state=()=>p.evaluate(()=>({future:!document.getElementById('gc-intent').hidden,booking:!document.getElementById('gc-booking-panel').hidden,wait:!document.getElementById('gc-wait-panel').hidden}));
     const label=route+' '+viewport.width;
-    ok(await p.$eval('#gc-place option[data-kind="future"]',els=>els.length===13),'Gold Coast 12 areas plus flexible '+label);
-    ok(await p.$eval('#gc-place option[data-kind="clinic"]',els=>els.length===3),'Gold Coast three existing clinics '+label);
+    ok(await p.$eval('#gc-place',el=>el.querySelectorAll('option[data-kind="future"]').length===13),'Gold Coast 12 areas plus flexible '+label);
+    ok(await p.$eval('#gc-place',el=>el.querySelectorAll('option[data-kind="clinic"]').length===3),'Gold Coast three existing clinics '+label);
     ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Gold Coast no horizontal overflow '+label);
     await pick('Zürich Oerlikon');
     let s=await state();
