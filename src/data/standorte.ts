@@ -110,7 +110,7 @@ const ZH_BAHNHOFSTRASSE_NACH_VERTRAG: Standort = {
     "stadt": "Zürich Bahnhofstrasse",
     "seo": {
       "title": "TCM & Akupunktur Zürich Bahnhofstrasse | TCM.ch",
-      "description": "TCM.ch Zürich Bahnhofstrasse: Akupunktur und TCM an der Bahnhofstrasse 37, 1. OG, im Zentrum von Zürich (8001). Zusatzversicherung je nach Police, Termin anfragen.",
+      "description": "Akupunktur und TCM in Zürich City: Bahnhofstrasse 37, 1. OG, Kreis 1. Hier findest du die Anfahrt und kannst einen Termin anfragen.",
       "h1": "TCM.ch <em>Zürich Bahnhofstrasse</em> – TCM &amp; Akupunktur",
       "schemaName": "TCM.ch Zürich Bahnhofstrasse"
     },
@@ -395,8 +395,8 @@ export const standorte: Record<string, Standort> = {
     "slug": "frauenfeld",
     "stadt": "Frauenfeld",
     "seo": {
-      "title": "TCM & Akupunktur Frauenfeld – Praxis Hwang, Rheinstrasse 25 | TCM.ch",
-      "description": "TCM & Akupunktur in Frauenfeld, Rheinstrasse 25: Akupunktur, Tuina, Schröpfen und Kräutertherapie in der Praxis Hwang, Partnerpraxis im TCM.ch Netzwerk. EMR-registrierte Therapeut:innen, Zusatzversicherung je nach Police, Termin über TCM.ch.",
+      "title": "TCM & Akupunktur Frauenfeld | Praxis Hwang | TCM.ch",
+      "description": "Akupunktur und Tuina in Frauenfeld bei Praxis Hwang, unserer Partnerpraxis an der Rheinstrasse 25. Termin über TCM.ch anfragen.",
       "h1": "TCM & Akupunktur in <em>Frauenfeld</em>",
       "schemaName": "Praxis Hwang Frauenfeld"
     },
@@ -732,8 +732,8 @@ export const standorte: Record<string, Standort> = {
     "slug": "winterthur-marktgasse",
     "stadt": "Winterthur Marktgasse",
     "seo": {
-      "title": "Akupunktur Winterthur: TCM-Praxis Marktgasse 78, Altstadt | TCM.ch",
-      "description": "Akupunktur & TCM in Winterthur, Marktgasse 78 mitten in der Altstadt: Akupunktur, Tuina, Schröpfen und chinesische Kräutertherapie. EMR-/ASCA-registriert, Zusatzversicherung je nach Police. Termin direkt anfragen.",
+      "title": "Akupunktur Winterthur | TCM an der Marktgasse 78 | TCM.ch",
+      "description": "Akupunktur und TCM in der Winterthurer Altstadt, Marktgasse 78. Hier findest du die Anfahrt, Öffnungszeiten und das Formular für deine Terminanfrage.",
       "h1": "Akupunktur & TCM in <em>Winterthur – Marktgasse</em>",
       "schemaName": "TCM Winterthur – TCM.ch"
     },
