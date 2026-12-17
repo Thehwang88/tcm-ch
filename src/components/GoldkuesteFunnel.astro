@@ -2,11 +2,13 @@
 import { site } from '../data/site';
 import { clinicById, cardHref } from '../lib/standort-card';
 import { enLocationPath } from '../data/locations';
+import { therapyCards } from '../data/therapy-cards';
 interface Props { lang: 'de' | 'en' }
 const { lang } = Astro.props;
 const en = lang === 'en';
 const t = (de: string, english: string) => en ? english : de;
 const hub = en ? '/en/acupuncture-zurich/' : '/akupunktur-tcm-zuerich/';
+const booking = hub + '#zh-funnel';
 const dir = en ? '/en/locations/' : '/standorte/';
 const areas = [
   {name:'Küsnacht', id:'kuesnacht', de:'Wohnst oder arbeitest du in Küsnacht? Für wiederkehrende Akupunkturtermine sind kurze Wege wichtig. Sag uns, ob du einen Standort im Ort bevorzugst oder heute nach Zürich fahren möchtest.', en:'Live or work in Küsnacht? Convenient travel matters for repeat acupuncture visits. Tell us whether you would prefer a clinic in town or are able to travel into Zürich now.'},
@@ -45,10 +47,33 @@ const sitekey = branch && branch !== 'main' ? '1x00000000000000000000AA' : site.
       <div>
         <nav class="gc-crumb" aria-label={t('Brotkrümelnavigation','Breadcrumb')}><a href={en ? '/en/' : '/'}>TCM.ch</a> / <a href={dir}>{t('Standorte','Locations')}</a> / {t('Goldküste','Gold Coast')}</nav>
         <span class="gc-kicker">{t('Zürcher Goldküste · Region in Prüfung','Zürich Gold Coast · Region under consideration')}</span>
-        <h1>{t('Akupunktur & TCM an der Zürcher Goldküste','Acupuncture & TCM on the Zürich Gold Coast')}</h1>
+        <h1>{t('Akupunktur & TCM an der','Acupuncture & TCM on the')} <em>{t('Zürcher Goldküste','Zürich Gold Coast')}</em></h1>
         <p class="gc-lead">{t('Du suchst Akupunktur oder Traditionelle Chinesische Medizin in Küsnacht, Zollikon oder am rechten Zürichseeufer? Wir prüfen einen neuen Standort in der Region. Bis dahin sind unsere bestehenden Zürcher Praxen für dich da.','Looking for acupuncture or Traditional Chinese Medicine in Küsnacht, Zollikon or along the eastern shore of Lake Zürich? We are exploring a new regional clinic. In the meantime, our existing Zürich practices are here for you.')}</p>
-        <div class="gc-actions"><a class="gc-btn" href={hub}>{t('Jetzt Termin in Zürich anfragen','Request an appointment in Zürich')}</a><a class="gc-btn gc-outline" href="#goldkueste-interesse">{t('Interesse an der Goldküste anmelden','Register Gold Coast interest')}</a></div>
+        <div class="gc-actions"><a class="gc-btn" href={booking}>{t('Jetzt Termin in Zürich anfragen','Request an appointment in Zürich')}</a><a class="gc-btn gc-outline" href="#goldkueste-interesse">{t('Interesse an der Goldküste anmelden','Register Gold Coast interest')}</a></div>
         <p class="gc-note">{t('Noch keine Praxis in der Region eröffnet. Adresse und Eröffnungsdatum sind offen.','No clinic has opened in the region yet. The address and opening date remain undecided.')}</p>
+        <ul class="gc-proof"><li><span aria-hidden="true">✓</span> {t('EMR-/ASCA-registrierte Therapeut:innen im bestehenden Netzwerk','EMR/ASCA-registered practitioners in our existing network')}</li><li><span aria-hidden="true">✓</span> {t('Zusatzversicherung je nach Police','Supplementary insurance, subject to policy')}</li></ul>
+      </div>
+      <figure class="gc-hero-media">
+        <img src="/images/team-zuerich.webp" alt={t('Das bestehende TCM.ch Team in Zürich','The existing TCM.ch team in Zürich')} width="1536" height="1024" fetchpriority="high" decoding="async" />
+        <figcaption>{t('Einblick in unser bestehendes Zürcher Netzwerk – kein Goldküste-Standort.','Our existing Zürich network – not a Gold Coast clinic.')}</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="gc-section gc-wrap" aria-labelledby="gc-existing-title">
+    <span class="gc-kicker">{t('Bereits für dich da','Available now')}</span><h2 id="gc-existing-title">{t('Unsere bestehenden Praxen in Zürich','Our existing Zürich practices')}</h2>
+    <p>{t('Für eine Behandlung musst du nicht auf die Goldküste warten. Vergleiche die Standorte und frage deinen Termin an.','You do not need to wait for a Gold Coast clinic to receive treatment. Compare the locations and request your appointment.')}</p>
+    <div class="gc-grid">{clinics.map(c => <article class="gc-card">
+      {c.bild && <a class="gc-media-link" href={en ? enLocationPath(c.id) : cardHref(c,'de')}><img src={c.bild.src} alt={t(c.bild.alt,'Existing Zürich practice: '+c.name)} width="1200" height="675" loading="lazy" decoding="async" /></a>}
+      <div class="gc-cardbody"><h3>{c.name}</h3><p>{c.street}, {c.postalCode} Zürich{c.id === 'zuerich-hoengg' && t(' · Partnerpraxis',' · Partner practice')}</p><div class="gc-card-actions"><a class="gc-btn" href={en ? enLocationPath(c.id) : cardHref(c,'de')}>{t('Praxis & Termine','Clinic & appointments')} →</a></div></div>
+    </article>)}</div>
+  </section>
+  <section class="gc-section gc-soft">
+    <div class="gc-wrap gc-interest-grid">
+      <div class="gc-interest-copy">
+        <span class="gc-kicker">{t('Möglicher neuer Standort','Possible new clinic')}</span>
+        <h2>{t('TCM näher bei dir.','TCM closer to you.')}</h2>
+        <p>{t('Ob Küsnacht, Zollikon, Zollikerberg oder Seefeld: Deine Ortspräferenz hilft uns, die Erreichbarkeit einer künftigen Praxis besser einzuschätzen.','Whether Küsnacht, Zollikon, Zollikerberg or Seefeld, your location preference helps us assess where a future clinic would be convenient.')}</p>
+        <ul class="gc-proof"><li><span aria-hidden="true">✓</span> {t('Ortswunsch in wenigen Sekunden angeben','Share your preferred location in seconds')}</li><li><span aria-hidden="true">✓</span> {t('Keine Zahlung oder Verpflichtung','No payment or commitment')}</li><li><span aria-hidden="true">✓</span> {t('Heute schon Termine in Zürich möglich','Appointments in Zürich available today')}</li></ul>
       </div>
       <div class="gc-formcard" id="goldkueste-interesse">
         <span class="gc-kicker">{t('Unverbindlich · Keine Buchung','No obligation · Not a booking')}</span>
@@ -70,30 +95,30 @@ const sitekey = branch && branch !== 'main' ? '1x00000000000000000000AA' : site.
       </div>
     </div>
   </section>
-  <section class="gc-section gc-wrap">
-    <span class="gc-kicker">{t('Bereits für dich da','Available now')}</span><h2>{t('Unsere bestehenden Praxen in Zürich','Our existing Zürich practices')}</h2>
-    <p>{t('Für eine Behandlung musst du nicht auf die Goldküste warten. Vergleiche die Standorte und frage deinen Termin an.','You do not need to wait for a Gold Coast clinic to receive treatment. Compare the locations and request your appointment.')}</p>
-    <div class="gc-grid">{clinics.map(c => <article class="gc-card">
-      {c.bild && <img src={c.bild.src} alt={t(c.bild.alt,'Existing Zürich practice: '+c.name)} width="1200" height="675" loading="lazy" decoding="async" />}
-      <div class="gc-cardbody"><h3>{c.name}</h3><p>{c.street}, {c.postalCode} Zürich{c.id === 'zuerich-hoengg' && t(' · Partnerpraxis',' · Partner practice')}</p><a href={en ? enLocationPath(c.id) : cardHref(c,'de')}>{t('Praxis & Termine','Clinic & appointments')} →</a></div>
-    </article>)}</div>
-  </section>
+
   <section class="gc-section gc-soft"><div class="gc-wrap">
     <span class="gc-kicker">{t('Einzugsgebiet · Keine bestehenden Filialen','Catchment area · Not existing branches')}</span><h2>{t('Akupunktur für Küsnacht, Zollikon und die Goldküste','Acupuncture for Küsnacht, Zollikon and the Gold Coast')}</h2>
     <p>{t('Die folgenden Orte sind Teil unserer Standortprüfung, nicht Adressen geöffneter TCM.ch Praxen.','These areas are part of our location assessment, not addresses of open TCM.ch clinics.')}</p>
-    <div class="gc-grid">{areas.map(a => <article class="gc-card gc-cardbody" id={a.id}><h3>{t('TCM & Akupunktur für ','TCM & acupuncture for ')}{a.name}</h3><p>{en ? a.en : a.de}</p><a href="#goldkueste-interesse">{t('Ortswunsch angeben','Share your preference')} →</a></article>)}</div>
+    <div class="gc-grid">{areas.map(a => <article class="gc-card gc-cardbody" id={a.id}><h3>{t('TCM & Akupunktur für ','TCM & acupuncture for ')}{a.name}</h3><p>{en ? a.en : a.de}</p><a href="#goldkueste-interesse" data-gc-place={choices.includes(a.name) ? a.name : undefined}>{t('Ortswunsch angeben','Share your preference')} →</a></article>)}</div>
     <div class="gc-callout"><h3>{t('Zürich Seefeld & Stadelhofen','Zürich Seefeld & Stadelhofen')}</h3><p>{t('Suchst du eine Praxis im Zürcher Kreis 8 oder rund um Stadelhofen? Unser Zürich-Praxisfinder zeigt die heute verfügbaren Standorte. Auch Seefeld ist Teil der Prüfung für einen zusätzlichen Standort.','Looking for care in Zürich District 8 or around Stadelhofen? Our Zürich clinic finder shows the locations available today. Seefeld is also being considered for an additional clinic.')}</p><a href={hub}>{t('Zürich-Praxen vergleichen','Compare Zürich clinics')} →</a></div>
   </div></section>
-  <section class="gc-section gc-wrap"><span class="gc-kicker">{t('Behandlungsmethoden','Treatment methods')}</span><h2>{t('Traditionelle Chinesische Medizin: unsere Methoden','Traditional Chinese Medicine: our methods')}</h2><p>{t('An unseren bestehenden Praxen klären wir, welche Behandlung für dich sinnvoll sein könnte. Das Angebot einer möglichen neuen Praxis hängt vom künftigen Team ab.','At our existing clinics, we assess which treatment may be suitable for you. Services at a possible new clinic will depend on its future team.')}</p><div class="gc-grid">{methods.map(m => <article class="gc-card gc-cardbody"><h3><a href={en ? '/en/therapies/'+m[3]+'/' : '/therapien/'+m[2]+'/'}>{t(m[0],m[1])}</a></h3><p>{t(m[4],m[5])}</p></article>)}</div></section>
+  <section class="gc-section gc-wrap"><span class="gc-kicker">{t('Behandlungsmethoden','Treatment methods')}</span><h2>{t('Traditionelle Chinesische Medizin: unsere Methoden','Traditional Chinese Medicine: our methods')}</h2><p>{t('An unseren bestehenden Praxen klären wir, welche Behandlung für dich sinnvoll sein könnte. Das Angebot einer möglichen neuen Praxis hängt vom künftigen Team ab.','At our existing clinics, we assess which treatment may be suitable for you. Services at a possible new clinic will depend on its future team.')}</p><div class="gc-grid gc-therapy-grid">{methods.filter(m => m[2] !== 'elektroakupunktur' && m[2] !== 'moxibustion').map(m => {const image=therapyCards[m[2]];const href=en ? '/en/therapies/'+m[3]+'/' : '/therapien/'+m[2]+'/';return <article class="gc-card"><a class="gc-media-link" href={href} aria-label={t(m[0],m[1])}><img src={image.img} width={image.w} height={image.h} style={'object-position:'+image.objectPos} alt={t(m[0],m[1])} loading="lazy" decoding="async" /></a><div class="gc-cardbody"><h3><a href={href}>{t(m[0],m[1])}</a></h3><p>{t(m[4],m[5])}</p></div></article>})}</div><p class="gc-more-methods">{t('Weitere Methoden:','More methods:')} <a href={en ? '/en/therapies/electroacupuncture/' : '/therapien/elektroakupunktur/'}>{t('Elektroakupunktur','Electroacupuncture')}</a> · <a href={en ? '/en/therapies/moxibustion/' : '/therapien/moxibustion/'}>{t('Moxibustion','Moxibustion')}</a></p></section>
   <section class="gc-section gc-soft"><div class="gc-wrap"><h2>{t('Bei welchen Beschwerden kommt TCM infrage?','When might TCM be considered?')}</h2><p>{t('Informiere dich über die Möglichkeiten und Grenzen ergänzender Behandlung. Akute oder ungeklärte Beschwerden gehören zuerst medizinisch abgeklärt.','Learn about the potential uses and limitations of complementary care. Acute or unexplained symptoms should first be medically assessed.')}</p><div class="gc-chips">{conditions.map(c => <a href={en ? '/en/conditions/'+c[3]+'/' : '/beschwerden/'+c[2]+'/'}>{t(c[0],c[1])} →</a>)}</div><h3>{t('Kosten & Zusatzversicherung','Costs & supplementary insurance')}</h3><p>{t('Die mögliche Erstattung hängt von Methode, behandelnder Person und deiner Police ab.','Potential reimbursement depends on the method, practitioner and your policy.')} <a href={en ? '/en/health-insurance-acupuncture/' : '/krankenkassen/'}>{t('Informationen zur Krankenkasse','Insurance information')} →</a></p></div></section>
-  <section class="gc-section gc-wrap"><h2>{t('Häufige Fragen zur Goldküste','Gold Coast frequently asked questions')}</h2>{faqs.map(([q,a]) => <details class="gc-faq"><summary>{q}</summary><p>{a}</p></details>)}</section>
-  <section class="gc-section gc-soft"><div class="gc-wrap"><h2>{t('Heute behandeln lassen oder Interesse anmelden?','Request care today or register interest?')}</h2><div class="gc-actions"><a class="gc-btn" href={hub}>{t('Termin in Zürich anfragen','Request care in Zürich')}</a><a class="gc-btn gc-outline" href="#goldkueste-interesse">{t('Ortswunsch angeben','Share your location preference')}</a></div></div></section>
+  <section class="gc-section gc-wrap"><span class="gc-kicker">{t('So geht es weiter','What happens next')}</span><h2>{t('Dein Weg zur passenden Praxis','Your path to the right clinic')}</h2><div class="gc-grid">{[
+      [t('1. Standort wählen','1. Choose your location'),t('Vergleiche die bestehenden Zürcher Praxen oder gib deinen Wunsch für die Goldküste an.','Compare our existing Zürich practices or share your Gold Coast preference.')],
+      [t('2. Kontakt aufnehmen','2. Get in touch'),t('Bei einer Terminanfrage meldet sich unser Team mit einem Vorschlag. Eine Vormerkung ist keine Buchung.','For appointment requests, our team will reply with a proposal. Registering interest is not a booking.')],
+      [t('3. Behandlung besprechen','3. Discuss treatment'),t('Bei einem bestätigten Termin klären wir deine Situation, mögliche Methoden und Kosten.','At a confirmed appointment we discuss your circumstances, possible methods and costs.')]
+    ].map(([title,body])=><article class="gc-card gc-cardbody"><h3>{title}</h3><p>{body}</p></article>)}</div></section>
+  <section class="gc-section gc-soft"><div class="gc-wrap"><h2>{t('Häufige Fragen zur Goldküste','Gold Coast frequently asked questions')}</h2>{faqs.map(([q,a]) => <details class="gc-faq"><summary>{q}</summary><p>{a}</p></details>)}</div></section>
+  <section class="gc-section gc-soft"><div class="gc-wrap"><h2>{t('Heute behandeln lassen oder Interesse anmelden?','Request care today or register interest?')}</h2><div class="gc-actions"><a class="gc-btn" href={booking}>{t('Termin in Zürich anfragen','Request care in Zürich')}</a><a class="gc-btn gc-outline" href="#goldkueste-interesse">{t('Ortswunsch angeben','Share your location preference')}</a></div></div></section>
 </div>
 <style>
 .gc{color:#18212c;background:#fff;font-family:var(--font-sans,inherit);line-height:1.6}
 .gc-wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
 .gc-hero{background:#e8f0fe;padding:104px 0 48px}
-.gc-hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:start}
+.gc-hero-grid,.gc-interest-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.gc-hero-media{margin:0;overflow:hidden;border-radius:20px;background:#fff;border:1px solid #d8e4f4}.gc-hero-media img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}.gc-hero-media figcaption{font-size:12px;color:#505b69;padding:9px 14px}.gc h1 em{font-style:normal;color:var(--blue,#1a73e8)}
+.gc-proof{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px;font-size:14px}.gc-proof span{color:#155fc4;font-weight:800;margin-right:6px}.gc-media-link{display:block}.gc-card-actions{display:flex}.gc-card-actions .gc-btn{width:100%;font-size:14px}.gc-therapy-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.gc-therapy-grid img{aspect-ratio:4/3}.gc-more-methods{margin-top:16px!important}
 .gc-crumb{font-size:13px;margin-bottom:24px}.gc a:not(.gc-btn){color:#155fc4;text-decoration:underline;text-underline-offset:3px}
 .gc-kicker{font-size:12px;text-transform:uppercase;font-weight:800;letter-spacing:.07em;color:#155fc4}
 .gc h1{font-size:clamp(34px,5vw,58px);line-height:1.1;letter-spacing:-.035em;margin:12px 0 18px;color:#18212c;font-weight:800}
@@ -108,13 +133,14 @@ const sitekey = branch && branch !== 'main' ? '1x00000000000000000000AA' : site.
 .gc-formcard form{display:grid;gap:10px}.gc-formcard label{font-size:14px;font-weight:650}.gc-formcard input[type=email],.gc-formcard select{width:100%;min-width:0;border:1px solid #aab8ca;border-radius:9px;background:#fff;color:#18212c;padding:12px;font:inherit}.gc-consent{display:flex;gap:9px;align-items:flex-start}.gc-consent input{margin-top:5px;flex:none}.gc-trap{position:absolute;left:-9999px;width:1px;height:1px}.gc-result{padding:12px;border:1px solid #aab8ca;border-radius:8px}.gc-btn:disabled{opacity:.65;cursor:wait}
 .gc-section{padding-top:48px;padding-bottom:48px}.gc-soft{background:#f5f8fd}.gc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}.gc-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.gc-cardbody{padding:20px}.gc-cardbody p{font-size:15px}.gc-callout{border-left:3px solid #1a73e8;margin-top:25px;padding:12px 20px;background:white}.gc-chips{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 28px}.gc-chips a{padding:8px 14px;background:white;border:1px solid #d8e4f4;border-radius:24px}.gc-faq{border-bottom:1px solid #d8e4f4;padding:16px 0}.gc-faq summary{cursor:pointer;font-weight:700}.gc-faq p{margin:12px 0 0}
 .gc :focus-visible{outline:3px solid #155fc4;outline-offset:3px}
-@media(max-width:820px){.gc-hero-grid{grid-template-columns:1fr;gap:22px}.gc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gc-hero{padding-top:88px}.gc-section{padding-block:36px}}
-@media(max-width:520px){.gc-wrap{width:calc(100% - 32px)}.gc-grid{grid-template-columns:1fr}.gc-formcard{padding:18px}.gc-actions .gc-btn{width:100%}.gc-lead{font-size:16px}}
+@media(max-width:820px){.gc-hero-grid,.gc-interest-grid{grid-template-columns:1fr;gap:22px}.gc-hero-media img{aspect-ratio:3/2}.gc-interest-copy .gc-proof{margin-bottom:0}.gc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gc-hero{padding-top:88px}.gc-section{padding-block:36px}}
+@media(max-width:520px){.gc-wrap{width:calc(100% - 32px)}.gc-grid{grid-template-columns:1fr}.gc-therapy-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gc-therapy-grid .gc-cardbody{padding:12px}.gc-therapy-grid h3{font-size:16px}.gc-therapy-grid p{font-size:13px}.gc-formcard{padding:18px}.gc-actions .gc-btn{width:100%}.gc-lead{font-size:16px}}
 </style>
 <script is:inline>
 (function(){
   var form=document.getElementById('gc-interest');if(!form)return;
   var en=form.dataset.lang==='en',btn=form.querySelector('button'),result=form.querySelector('.gc-result');
+  document.querySelectorAll('[data-gc-place]').forEach(function(link){link.addEventListener('click',function(){var select=form.querySelector('[name="place"]');if(select)select.value=link.dataset.gcPlace})});
   var say=function(de,english){result.textContent=en?english:de;result.hidden=false};
   form.addEventListener('submit',async function(e){
     e.preventDefault();if(btn.disabled||!form.reportValidity())return;
