@@ -88,7 +88,7 @@ const sitekey = branch && branch !== 'main' ? '1x00000000000000000000AA' : site.
           <label class="gc-consent"><input type="checkbox" required name="consent" /> <span>{t('Ich möchte per E-Mail über einen möglichen Standort in der Region informiert werden.','I agree to be contacted by email about a possible clinic in the region.')}</span></label>
           <div class="cf-turnstile" data-sitekey={sitekey} data-appearance="interaction-only" data-size="flexible"></div>
           <button class="gc-btn" type="submit">{t('Interesse anmelden','Register interest')}</button>
-          <p class="gc-note">{t('Keine Gesundheitsangaben nötig. Keine Terminreservierung.','No health details needed. No appointment reservation.')} <a href={en ? '/datenschutz/' : '/datenschutz/'}>{t('Datenschutz','Privacy policy (DE)')}</a></p>
+          <p class="gc-note">{t('Keine Gesundheitsangaben nötig. Keine Terminreservierung.','No health details needed. No appointment reservation.')} <a href="/datenschutz/">{t('Datenschutz','Privacy policy (DE)')}</a></p>
           <p class="gc-result" role="status" aria-live="polite" hidden></p>
           <noscript><p>{t('Bitte aktiviere JavaScript oder kontaktiere uns per E-Mail:','Please enable JavaScript or email us:')} <a href="mailto:termine@tcm.ch">termine@tcm.ch</a></p></noscript>
         </form>
@@ -96,7 +96,7 @@ const sitekey = branch && branch !== 'main' ? '1x00000000000000000000AA' : site.
     </div>
   </section>
 
-  <section class="gc-section gc-soft"><div class="gc-wrap">
+  <section class="gc-section"><div class="gc-wrap">
     <span class="gc-kicker">{t('Einzugsgebiet · Keine bestehenden Filialen','Catchment area · Not existing branches')}</span><h2>{t('Akupunktur für Küsnacht, Zollikon und die Goldküste','Acupuncture for Küsnacht, Zollikon and the Gold Coast')}</h2>
     <p>{t('Die folgenden Orte sind Teil unserer Standortprüfung, nicht Adressen geöffneter TCM.ch Praxen.','These areas are part of our location assessment, not addresses of open TCM.ch clinics.')}</p>
     <div class="gc-grid">{areas.map(a => <article class="gc-card gc-cardbody" id={a.id}><h3>{t('TCM & Akupunktur für ','TCM & acupuncture for ')}{a.name}</h3><p>{en ? a.en : a.de}</p><a href="#goldkueste-interesse" data-gc-place={choices.includes(a.name) ? a.name : undefined}>{t('Ortswunsch angeben','Share your preference')} →</a></article>)}</div>
@@ -118,7 +118,7 @@ const sitekey = branch && branch !== 'main' ? '1x00000000000000000000AA' : site.
 .gc-hero{background:#e8f0fe;padding:104px 0 48px}
 .gc-hero-grid,.gc-interest-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
 .gc-hero-media{margin:0;overflow:hidden;border-radius:20px;background:#fff;border:1px solid #d8e4f4}.gc-hero-media img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}.gc-hero-media figcaption{font-size:12px;color:#505b69;padding:9px 14px}.gc h1 em{font-style:normal;color:var(--blue,#1a73e8)}
-.gc-proof{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px;font-size:14px}.gc-proof span{color:#155fc4;font-weight:800;margin-right:6px}.gc-media-link{display:block}.gc-card-actions{display:flex}.gc-card-actions .gc-btn{width:100%;font-size:14px}.gc-therapy-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.gc-therapy-grid img{aspect-ratio:4/3}.gc-more-methods{margin-top:16px!important}
+.gc-proof{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px;font-size:14px}.gc-proof span{color:#155fc4;font-weight:800;margin-right:6px}.gc-media-link{display:block}.gc-card-actions{display:flex}.gc-card-actions .gc-btn{width:100%;font-size:14px}.gc-grid.gc-therapy-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.gc-therapy-grid .gc-card img{aspect-ratio:4/3}.gc-more-methods{margin-top:16px!important}
 .gc-crumb{font-size:13px;margin-bottom:24px}.gc a:not(.gc-btn){color:#155fc4;text-decoration:underline;text-underline-offset:3px}
 .gc-kicker{font-size:12px;text-transform:uppercase;font-weight:800;letter-spacing:.07em;color:#155fc4}
 .gc h1{font-size:clamp(34px,5vw,58px);line-height:1.1;letter-spacing:-.035em;margin:12px 0 18px;color:#18212c;font-weight:800}
@@ -133,7 +133,7 @@ const sitekey = branch && branch !== 'main' ? '1x00000000000000000000AA' : site.
 .gc-formcard form{display:grid;gap:10px}.gc-formcard label{font-size:14px;font-weight:650}.gc-formcard input[type=email],.gc-formcard select{width:100%;min-width:0;border:1px solid #aab8ca;border-radius:9px;background:#fff;color:#18212c;padding:12px;font:inherit}.gc-consent{display:flex;gap:9px;align-items:flex-start}.gc-consent input{margin-top:5px;flex:none}.gc-trap{position:absolute;left:-9999px;width:1px;height:1px}.gc-result{padding:12px;border:1px solid #aab8ca;border-radius:8px}.gc-btn:disabled{opacity:.65;cursor:wait}
 .gc-section{padding-top:48px;padding-bottom:48px}.gc-soft{background:#f5f8fd}.gc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}.gc-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.gc-cardbody{padding:20px}.gc-cardbody p{font-size:15px}.gc-callout{border-left:3px solid #1a73e8;margin-top:25px;padding:12px 20px;background:white}.gc-chips{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 28px}.gc-chips a{padding:8px 14px;background:white;border:1px solid #d8e4f4;border-radius:24px}.gc-faq{border-bottom:1px solid #d8e4f4;padding:16px 0}.gc-faq summary{cursor:pointer;font-weight:700}.gc-faq p{margin:12px 0 0}
 .gc :focus-visible{outline:3px solid #155fc4;outline-offset:3px}
-@media(max-width:820px){.gc-hero-grid,.gc-interest-grid{grid-template-columns:1fr;gap:22px}.gc-hero-media img{aspect-ratio:3/2}.gc-interest-copy .gc-proof{margin-bottom:0}.gc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gc-hero{padding-top:88px}.gc-section{padding-block:36px}}
+@media(max-width:820px){.gc-hero-grid,.gc-interest-grid{grid-template-columns:1fr;gap:22px}.gc-hero-media img{aspect-ratio:3/2}.gc-interest-copy .gc-proof{margin-bottom:0}.gc-grid,.gc-grid.gc-therapy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gc-hero{padding-top:88px}.gc-section{padding-block:36px}}
 @media(max-width:520px){.gc-wrap{width:calc(100% - 32px)}.gc-grid{grid-template-columns:1fr}.gc-therapy-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gc-therapy-grid .gc-cardbody{padding:12px}.gc-therapy-grid h3{font-size:16px}.gc-therapy-grid p{font-size:13px}.gc-formcard{padding:18px}.gc-actions .gc-btn{width:100%}.gc-lead{font-size:16px}}
 </style>
 <script is:inline>
