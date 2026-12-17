@@ -292,7 +292,7 @@
         if (rCheckin) {
           friendlyCheckin = document.createElement('option');
           friendlyCheckin.value = 'checkin';
-          friendlyCheckin.textContent = 'Gratis 30 Min. Kennenlernen';
+          friendlyCheckin.textContent = 'Gratis 30 Min. Erstgespräch (ohne Behandlung)';
           friendlySelect.appendChild(friendlyCheckin);
         }
         if (rBeh) {

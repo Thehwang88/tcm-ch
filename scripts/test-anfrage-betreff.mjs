@@ -49,9 +49,9 @@ async function flow({ url, inst, terminart, standort, width = 390 }) {
 
 const SCEN = [
   ['SG oben · Ersttermin', { url: '/standorte/st-gallen/', inst: 'sg-hero', terminart: 'behandlung' }, 'Neue Anfrage · St. Gallen · Ersttermin mit Behandlung · 90 Min.', '90 Minuten', 'kostenpflichtig, Abrechnung nach Tarif'],
-  ['SG oben · Check-in', { url: '/standorte/st-gallen/', inst: 'sg-hero', terminart: 'checkin' }, 'Neue Anfrage · St. Gallen · Gratis-Ersttermin inkl. erster Akupunktur · 30 Min.', '30 Minuten', 'kostenlos, inkl. erster Akupunktur'],
+  ['SG oben · Check-in', { url: '/standorte/st-gallen/', inst: 'sg-hero', terminart: 'checkin' }, 'Neue Anfrage · St. Gallen · Gratis-Ersttermin (ohne Behandlung) · 30 Min.', '30 Minuten', 'kostenlos, ohne Behandlung'],
   ['Homepage + SG · Ersttermin', { url: '/', inst: 'home', standort: 'St. Gallen', terminart: 'behandlung' }, 'Neue Anfrage · St. Gallen · Ersttermin mit Behandlung · 90 Min.', '90 Minuten', 'kostenpflichtig, Abrechnung nach Tarif'],
-  ['Homepage + SG · Check-in', { url: '/', inst: 'home', standort: 'St. Gallen', terminart: 'checkin' }, 'Neue Anfrage · St. Gallen · Gratis-Ersttermin inkl. erster Akupunktur · 30 Min.', '30 Minuten', 'kostenlos, inkl. erster Akupunktur'],
+  ['Homepage + SG · Check-in', { url: '/', inst: 'home', standort: 'St. Gallen', terminart: 'checkin' }, 'Neue Anfrage · St. Gallen · Gratis-Ersttermin (ohne Behandlung) · 30 Min.', '30 Minuten', 'kostenlos, ohne Behandlung'],
   ['Basel (ohne Check-in) · Ersttermin', { url: '/standorte/basel/', inst: 'standort', terminart: 'behandlung' }, 'Neue Anfrage · Basel · Ersttermin mit Behandlung · 90 Min.', '90 Minuten', 'kostenpflichtig, Abrechnung nach Tarif'],
   ['Homepage + Luzern · Vormerkung', { url: '/', inst: 'home', standort: 'Luzern – Vormerkung, Eröffnung 2027' }, 'Neue Anfrage · Luzern · Vormerkung', null, null],
   ['Homepage + Andere · Routing', { url: '/', inst: 'home', standort: 'Andere / in meiner Nähe' }, 'Neue Anfrage · Andere / in meiner Nähe · Anfrage passende Praxis', null, null],

@@ -72,13 +72,13 @@ export async function onRequestPost({ request, env }) {
       if (!_emailOk(d.email)) return J({ error: 'invalid_email' }, 422);
       // Interne Termindisposition: Carlos reserviert für SG-Erstbehandlungen 90 Minuten.
       // Patientenformular (90 Minuten), alle anderen Standorte und Gratis-Check-in (30 Minuten) bleiben unverändert.
-      // St. Gallen (20.11.2026): der Gratis-Termin enthält eine erste Akupunktur. Nur dieser Standort (Team-Mail und
+      // St. Gallen (20.11.2026): eigene Bezeichnung «Gratis-Ersttermin»; seit 17.12.2026 ohne Behandlung (nur Erstgespräch). Nur dieser Standort (Team-Mail und
       // Patientenbestätigung, patient-confirmation.mjs); Angebots-ID TCM_CHECKIN, Klassifikation und andere Standorte unverändert.
       const mailTermin = ziel.id === 'st-gallen' && neu.terminart === 'behandlung'
         ? { ...neu, dauerMin: 90, anzeige: neu.label + ' · 90 Minuten' }
         : ziel.id === 'st-gallen' && neu.terminart === 'checkin'
-        ? { ...neu, label: 'Gratis-Ersttermin inkl. erster Akupunktur', anzeige: 'Gratis-Ersttermin, 30 Min., inkl. erster Akupunktur',
-            beschreibung: 'Gratis-Ersttermin, 30 Min., inkl. erster Akupunktur: Erstgespräch, TCM-Check und erste Akupunktur, ohne Verpflichtung', kosten: 'kostenlos, inkl. erster Akupunktur' }
+        ? { ...neu, label: 'Gratis-Ersttermin (ohne Behandlung)', anzeige: 'Gratis-Ersttermin, 30 Min., ohne Behandlung',
+            beschreibung: 'Gratis-Ersttermin, 30 Min.: nur Erstgespräch, ohne Behandlung, ohne Verpflichtung', kosten: 'kostenlos, ohne Behandlung' }
         : neu;
       offer = { art: neu.art, terminart: mailTermin.beschreibung, angebot: mailTermin.label + ' – ' + ort, betreff: neu.betreff,
         label: mailTermin.label, anzeige: mailTermin.anzeige || neu.label, dauerMin: mailTermin.dauerMin, kosten: mailTermin.kosten, mailBetreff: terminBetreff(mailTermin, ziel) };

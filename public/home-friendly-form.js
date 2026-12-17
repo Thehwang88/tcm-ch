@@ -29,7 +29,7 @@
       '<label class="kf-label" for="kf-home-service">Dienstleistung <span class="kf-star" aria-hidden="true">*</span></label>' +
       '<select class="kf-input kf-select" id="kf-home-service" data-kf-service required aria-describedby="kf-home-service-err">' +
       '<option value="">Dienstleistung auswählen</option>' +
-      '<option value="checkin">Gratis 30 Min. Kennenlernen</option>' +
+      '<option value="checkin">Gratis 30 Min. Erstgespräch (ohne Behandlung)</option>' +
       '<option value="behandlung">Akupunktur / TCM-Behandlung</option>' +
       '<option value="massage">Massage</option>' +
       '<option value="beratung">Ich bin unsicher – bitte beraten</option>' +
