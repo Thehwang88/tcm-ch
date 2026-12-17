@@ -35,6 +35,8 @@
       var label = (a.getAttribute('aria-label') || a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
       if (href.indexOf('tel:') === 0) push({ event: 'cta_click', cta_type: 'phone', location: loc, label: label });
       else if (href.indexOf('wa.me') !== -1) push({ event: 'cta_click', cta_type: 'whatsapp', location: loc, label: label });
+      // The Gold Coast selector contains two mutually exclusive paths. Interest/location-choice clicks are not booking intent.
+      else if (path === '/en/acupuncture-gold-coast-zurich/' && (a.dataset.gcMode === 'wait' || (href === '#goldkueste-interesse' && a.dataset.gcMode !== 'now'))) return;
       else if (isBookingTarget(href)) push({ event: 'cta_click', cta_type: 'booking', cta_target: href.indexOf('#') === 0 ? href : '/en/contact/', location: loc, label: label });
     }, true);
     document.addEventListener('en-form', function (e) { push(e.detail); });

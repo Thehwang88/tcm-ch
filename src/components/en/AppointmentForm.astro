@@ -3,8 +3,8 @@
 // status-aware location options as the DE forms (/api/anfrage, Turnstile, standort-optionen.ts).
 import { site } from '../../data/site';
 import { publicClinics as clinics } from '../../data/locations';
-interface Props { id?: string; preselect?: string; source: string; heading?: string; intro?: string; therapy?: string; options?: { value: string; label: string }[]; anyLabel?: string }
-const { id = 'en-appointment-form', preselect = '', source, heading = 'Request an appointment', intro, therapy, options: optionsProp, anyLabel = 'No preference' } = Astro.props;
+interface Props { id?: string; preselect?: string; source: string; heading?: string; intro?: string; therapy?: string; options?: { value: string; label: string }[]; anyLabel?: string; sitekey?: string; sourceDetail?: string }
+const { id = 'en-appointment-form', preselect = '', source, heading = 'Request an appointment', intro, therapy, options: optionsProp, anyLabel = 'No preference', sitekey = site.turnstileSitekey, sourceDetail } = Astro.props;
 // Status-aware options from the single clinic source: operational → clinic name (same value as the DE forms);
 // planned/review → the vorab options (DE value for team routing, English label). No vorab → no option.
 const options = optionsProp ?? [
@@ -16,6 +16,7 @@ const uid = id.replace(/[^a-z0-9-]/gi, '');
 <form class="ev-form" id={uid} data-source={source} data-preselect={preselect} novalidate>
   {heading && <h2 class="ev-h2" style="font-size:clamp(24px,2.4vw,30px);margin-bottom:8px">{heading}</h2>}
   {intro && <p class="ev-sub" style="margin-bottom:22px">{intro}</p>}
+  {sourceDetail !== undefined && <input type="hidden" name="quelle_detail" value={sourceDetail} />}
   <div class="ev-hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
   <div class="ev-form__row">
     <div class="ev-field"><label for={`${uid}-name`}>Name <span class="ev-req">*</span></label>
@@ -34,7 +35,7 @@ const uid = id.replace(/[^a-z0-9-]/gi, '');
   </div>
   <div class="ev-field"><label for={`${uid}-msg`}>Message <span class="ev-req">*</span></label>
     <textarea id={`${uid}-msg`} name="anliegen" required placeholder={therapy ? `e.g. interest in ${therapy}, preferred times, any questions` : 'e.g. recurring neck pain, preferred times, any questions'}></textarea></div>
-  <div class="cf-turnstile" data-sitekey={site.turnstileSitekey} style="margin-bottom:14px"></div>
+  <div class="cf-turnstile" data-sitekey={sitekey} style="margin-bottom:14px"></div>
   <button class="ev-btn ev-btn--solid" type="submit"><span class="ev-btn__label">Send request</span></button>
   <div class="ev-form__status" role="status" aria-live="polite" hidden></div>
   <p class="ev-form__fine">Your data is treated confidentially and not shared. See our <a href="/datenschutz/" hreflang="de">privacy policy (German)</a>.</p>
@@ -81,6 +82,8 @@ const uid = id.replace(/[^a-z0-9-]/gi, '');
         quelle: form.dataset.source,
         turnstileToken: token,
       };
+      var detail = form.querySelector('[name="quelle_detail"]');
+      if (detail && detail.value) payload.quelle_detail = detail.value;
       form.classList.add('is-sending');
       if (label) { label.dataset.orig = label.textContent; label.textContent = 'Sending…'; }
       try {
@@ -104,7 +107,7 @@ const uid = id.replace(/[^a-z0-9-]/gi, '');
       } finally {
         form.classList.remove('is-sending');
         if (label && label.dataset.orig) label.textContent = label.dataset.orig;
-        if (window.turnstile) { try { window.turnstile.reset(); } catch (_) {} }
+        if (window.turnstile) { try { window.turnstile.reset(form.querySelector('.cf-turnstile')); } catch (_) {} }
       }
     });
   })();
