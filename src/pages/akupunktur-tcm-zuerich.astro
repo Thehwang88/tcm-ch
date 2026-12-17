@@ -189,7 +189,7 @@ const schema = [
 <SpaPage title={title} description={description} path="/akupunktur-tcm-zuerich" body={body.slice(0, endCtaAt)} bodyAfter={body.slice(endCtaAt)} schema={schema}>
   <!-- Mobile Sticky-CTA (bestehende Komponente; erscheint erst nach dem Hero) -->
   <StickyCta prefill="Hallo, ich suche eine TCM-Praxis in Zürich." formTarget="#zh-funnel" heroSelector=".lsr-hero" />
-  <ClinicConcierge slot="pre-footer" isZurichHub />
+  <div slot="pre-footer"><section class="section"><div class="wrap"><p class="section-sub">Du suchst eine Praxis in Küsnacht, Zollikon oder am rechten Zürichseeufer? <a href="/akupunktur-goldkueste/">Goldküste: bestehende Praxen und mögliche neue Standorte</a>.</p></div></section><ClinicConcierge isZurichHub /></div>
   <BrandSignature
     slot="body-insert"
     warm

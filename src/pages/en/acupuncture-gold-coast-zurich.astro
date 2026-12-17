@@ -1,0 +1,11 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import GoldkuesteFunnel from '../../components/GoldkuesteFunnel.astro';
+export const prerender = true;
+const path = '/en/acupuncture-gold-coast-zurich/';
+const url = 'https://tcm.ch'+path;
+const schema = [{'@context':'https://schema.org','@type':'CollectionPage','@id':url+'#webpage',url,name:'Acupuncture & TCM on the Zürich Gold Coast',inLanguage:'en',publisher:{'@id':'https://tcm.ch/#org'},spatialCoverage:{'@type':'Place',name:'Zürich Gold Coast'}},{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'TCM.ch',item:'https://tcm.ch/en/'},{'@type':'ListItem',position:2,name:'Locations',item:'https://tcm.ch/en/locations/'},{'@type':'ListItem',position:3,name:'Gold Coast',item:url}]}];
+---
+<Layout title="Acupuncture & TCM Zürich Gold Coast – Küsnacht & Zollikon | TCM.ch" description="Acupuncture and Chinese medicine for Küsnacht, Zollikon and the Zürich Gold Coast. Explore current Zürich clinics or register interest in a possible new location." path={path} schema={schema} stickyCta={false} deHref="/akupunktur-goldkueste/">
+  <GoldkuesteFunnel lang="en" />
+</Layout>
