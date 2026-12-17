@@ -354,6 +354,47 @@ for(const slug of ['zuerich-bahnhofstrasse','zuerich-oerlikon','zuerich-hoengg']
  }
  apiMode='ok';
 
+// Gold Coast: one visible regional contact path, separate canonical booking and interest payloads.
+for(const route of ['/akupunktur-goldkueste/','/en/acupuncture-gold-coast-zurich/']){
+  const en=route.startsWith('/en/');
+  for(const viewport of [{width:390,height:844},{width:1440,height:900}]){
+    apiMode='ok';
+    const p=await open(route,viewport);
+    const requests=[];
+    p.on('request',r=>{if(r.url().includes('/api/anfrage')&&r.method()==='POST'){try{requests.push(JSON.parse(r.postData()))}catch{}}});
+    const pick=async (place)=>p.$eval('#gc-place',(el,value)=>{el.value=value;el.dispatchEvent(new Event('change',{bubbles:true}));},place);
+    const choose=async (mode)=>p.$eval('#gc-intent input[value="'+mode+'"]',el=>el.click());
+    const state=()=>p.evaluate(()=>({future:!document.getElementById('gc-intent').hidden,booking:!document.getElementById('gc-booking-panel').hidden,wait:!document.getElementById('gc-wait-panel').hidden}));
+    const label=route+' '+viewport.width;
+    ok(await p.$eval('#gc-place option[data-kind="future"]',els=>els.length===13),'Gold Coast 12 areas plus flexible '+label);
+    ok(await p.$eval('#gc-place option[data-kind="clinic"]',els=>els.length===3),'Gold Coast three existing clinics '+label);
+    ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Gold Coast no horizontal overflow '+label);
+    await pick('Zürich Oerlikon');
+    let s=await state();
+    ok(!s.future&&s.booking&&!s.wait,'Gold Coast direct clinic booking only '+label);
+    ok(await p.$eval('#gc-booking-panel [name="standort"]',el=>el.value==='Zürich Oerlikon'||el.selectedOptions[0]?.dataset.id==='zuerich-oerlikon'),'Gold Coast existing clinic correctly preselected '+label);
+    await pick('Küsnacht');
+    s=await state();
+    ok(s.future&&!s.booking&&!s.wait,'Gold Coast future location asks for intent '+label);
+    await choose('now');
+    s=await state();
+    ok(s.booking&&!s.wait,'Gold Coast future location now routes to existing clinic '+label);
+    ok(await p.$eval('#gc-booking-panel [name="quelle_detail"]',el=>el.value.includes('Küsnacht')),'Gold Coast preserves preferred municipality for appointment email '+label);
+    await choose('wait');
+    s=await state();
+    ok(!s.booking&&s.wait,'Gold Coast future waitlist only '+label);
+    await p.$eval('#gc-email',el=>{el.value='offline-test@example.invalid'});
+    await p.$eval('#gc-interest [name="consent"]',el=>{el.checked=true});
+    await p.$eval('#gc-interest',el=>el.requestSubmit());
+    await p.waitForFunction(()=>!document.querySelector('#gc-interest .gc-result').hidden,{timeout:10000});
+    ok(requests.length===1&&requests[0].standort==='Goldküste – Küsnacht'&&requests[0].quelle==='warteliste-goldkueste'&&requests[0].quelle_detail==='Küsnacht','Gold Coast waitlist routes exact municipality '+label);
+    const ev=await p.evaluate(()=> (window.dataLayer||[]).filter(e=>e&&['formular_senden','form_submit','form_submit_success'].includes(e.event)));
+    ok(ev.length===0,'Gold Coast waitlist does not create appointment conversion '+label);
+    await p.close();
+  }
+}
+apiMode='ok';
+
 await browser.close(); srv.close();
 for (const f of fails) console.log('FAIL  ' + f);
 console.log(`en-analytics: ${passes} passed, ${fails.length} failed`);
