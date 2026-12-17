@@ -3,12 +3,14 @@ import { site } from '../data/site';
 import { clinicById, cardHref } from '../lib/standort-card';
 import { enLocationPath } from '../data/locations';
 import { therapyCards } from '../data/therapy-cards';
+import { renderKontaktForm } from '../lib/kontakt-form';
+import AppointmentForm from './en/AppointmentForm.astro';
 interface Props { lang: 'de' | 'en' }
 const { lang } = Astro.props;
 const en = lang === 'en';
 const t = (de: string, english: string) => en ? english : de;
 const hub = en ? '/en/acupuncture-zurich/' : '/akupunktur-tcm-zuerich/';
-const booking = hub + '#zh-funnel';
+const booking = '#goldkueste-kontakt';
 const dir = en ? '/en/locations/' : '/standorte/';
 const areas = [
   {name:'Küsnacht', id:'kuesnacht', de:'Wohnst oder arbeitest du in Küsnacht? Für wiederkehrende Akupunkturtermine sind kurze Wege wichtig. Sag uns, ob du einen Standort im Ort bevorzugst oder heute nach Zürich fahren möchtest.', en:'Live or work in Küsnacht? Convenient travel matters for repeat acupuncture visits. Tell us whether you would prefer a clinic in town or are able to travel into Zürich now.'},
@@ -40,6 +42,8 @@ const faqs = [
 ];
 const branch = typeof process !== 'undefined' ? process.env.CF_PAGES_BRANCH : '';
 const sitekey = branch && branch !== 'main' ? '1x00000000000000000000AA' : site.turnstileSitekey;
+const bookingOptions = clinics.map(c=>({value:c.name,label:c.name}));
+const deBookingCard = !en ? renderKontaktForm({instance:'goldkueste-termin',formId:'goldkueste-termin',quelle:'/akupunktur-goldkueste/',formular:'Goldküste – bestehende Zürcher Praxen',allowedStandortIds:clinics.map(c=>c.id),preselectStandort:'zuerich-bahnhofstrasse',sitekey,conv:'formular_senden',checkinZuerst:true,headingTag:'h3'}) : '';
 ---
 <div class="gc">
   <section class="gc-hero">
@@ -67,7 +71,21 @@ const sitekey = branch && branch !== 'main' ? '1x00000000000000000000AA' : site.
       <div class="gc-cardbody"><h3>{c.name}</h3><p>{c.street}, {c.postalCode} Zürich{c.id === 'zuerich-hoengg' && t(' · Partnerpraxis',' · Partner practice')}</p><div class="gc-card-actions"><a class="gc-btn" href={en ? enLocationPath(c.id) : cardHref(c,'de')}>{t('Praxis & Termine','Clinic & appointments')} →</a></div></div>
     </article>)}</div>
   </section>
-  <section class="gc-section gc-soft">
+  <section class="gc-section gc-soft" id="goldkueste-kontakt">
+    <div class="gc-wrap gc-interest-grid">
+      <div class="gc-interest-copy">
+        <span class="gc-kicker">{t('Terminanfrage · Bestehende Praxen','Appointment enquiry · Existing clinics')}</span>
+        <h2>{t('Jetzt deinen Termin in Zürich anfragen.','Request your appointment in Zürich now.')}</h2>
+        <p>{t('Wähle Bahnhofstrasse, Oerlikon oder Höngg. Unser Team meldet sich persönlich mit einem Terminvorschlag. An der Goldküste ist noch keine Praxis eröffnet.','Choose Bahnhofstrasse, Oerlikon or Höngg. Our team will contact you with an appointment proposal. There is no open Gold Coast clinic yet.')}</p>
+        <ul class="gc-proof"><li><span aria-hidden="true">✓</span> {t('Persönliche Terminkoordination','Personal appointment coordination')}</li><li><span aria-hidden="true">✓</span> {t('Zusatzversicherung je nach Police','Supplementary insurance, subject to policy')}</li></ul>
+        <p class="gc-note">{t('Lieber auf eine Praxis an der Goldküste warten?','Prefer to wait for a Gold Coast clinic?')} <a href="#goldkueste-interesse">{t('Interesse unverbindlich anmelden','Register interest without obligation')}</a>.</p>
+      </div>
+      <div class="gc-booking-card">
+        {en ? <div class="gc-formcard"><AppointmentForm id="en-goldkueste-appointment" source="/en/acupuncture-gold-coast-zurich/" options={bookingOptions} preselect="Zürich Bahnhofstrasse" anyLabel="Help me choose" sitekey={sitekey} /></div> : <Fragment set:html={deBookingCard} />}
+      </div>
+    </div>
+  </section>
+  <section class="gc-section">
     <div class="gc-wrap gc-interest-grid">
       <div class="gc-interest-copy">
         <span class="gc-kicker">{t('Möglicher neuer Standort','Possible new clinic')}</span>
@@ -116,7 +134,8 @@ const sitekey = branch && branch !== 'main' ? '1x00000000000000000000AA' : site.
 .gc{color:#18212c;background:#fff;font-family:var(--font-sans,inherit);line-height:1.6}
 .gc-wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
 .gc-hero{background:#e8f0fe;padding:104px 0 48px}
-.gc-hero-grid,.gc-interest-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.gc-hero-grid,.gc-interest-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;align-items:center}
+#goldkueste-kontakt{scroll-margin-top:95px}.gc-booking-card{min-width:0}.gc-booking-card :global(.inline-form-card){margin:0;max-width:none}.gc-booking-card :global(.ev-form){width:100%}
 .gc-hero-media{margin:0;overflow:hidden;border-radius:20px;background:#fff;border:1px solid #d8e4f4}.gc-hero-media img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}.gc-hero-media figcaption{font-size:12px;color:#505b69;padding:9px 14px}.gc h1 em{font-style:normal;color:var(--blue,#1a73e8)}
 .gc-proof{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px;font-size:14px}.gc-proof span{color:#155fc4;font-weight:800;margin-right:6px}.gc-media-link{display:block}.gc-card-actions{display:flex}.gc-card-actions .gc-btn{width:100%;font-size:14px}.gc-grid.gc-therapy-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.gc-therapy-grid .gc-card img{aspect-ratio:4/3}.gc-more-methods{margin-top:16px!important}
 .gc-crumb{font-size:13px;margin-bottom:24px}.gc a:not(.gc-btn){color:#155fc4;text-decoration:underline;text-underline-offset:3px}
@@ -145,6 +164,7 @@ const sitekey = branch && branch !== 'main' ? '1x00000000000000000000AA' : site.
   form.addEventListener('submit',async function(e){
     e.preventDefault();if(btn.disabled||!form.reportValidity())return;
     var fd=new FormData(form),place=String(fd.get('place')||''),email=String(fd.get('email')||'').trim();
+    if(String(fd.get('website')||'').trim())return;
     var token=String(fd.get('cf-turnstile-response')||'');
     if(!token){say('Bitte bestätige die Sicherheitsabfrage.','Please complete the security check.');return}
     btn.disabled=true;result.hidden=true;
