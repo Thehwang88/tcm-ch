@@ -440,7 +440,7 @@ export const wissenArtikel24: Wissen[] = [
 <li>Bei Blutverdünnern, Gerinnungsstörungen oder Hautproblemen im Behandlungsgebiet ist zuerst zu klären, ob Schröpfen überhaupt infrage kommt.</li>
 <li>Bist du unsicher, ist eine Besprechung sinnvoller als eine Wahl nach Intensität.</li>
 </ul>
-<p>Zu Kosten und Zusatzversicherung: <a href="/krankenkassen/akupunktur/">Krankenkasse und TCM</a>.</p>
+<p>Zu Kosten und Zusatzversicherung: <a href="/krankenkassen/akupunktur/">Krankenkasse und TCM</a>. Für die <a href="/krankenkassen/massage/">Kostenübernahme bei medizinischer Massage</a> lohnt sich eine separate Abklärung.</p>
 <h2>Häufige Fragen</h2>
 <h3>Ist Schröpfmassage dasselbe wie Massage?</h3>
 <p>Nein. Sie ist eine Form des Schröpfens mit bewegten Gläsern. Mit einer klassischen oder medizinischen Massage hat sie die Fläche gemeinsam, nicht die Technik.</p>
