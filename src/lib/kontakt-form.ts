@@ -14,6 +14,8 @@ export interface KontaktFormOpts {
   standortId?: string;
   /** Globale Formulare: Vorauswahl (Option-Value, Name oder ID). */
   preselectStandort?: string;
+  /** Optional regional form: restrict the canonical global options to these clinic IDs. */
+  allowedStandortIds?: readonly string[];
   quelle?: string; formular?: string; quelleDetail?: string; seite?: string; anfrageTyp?: string; typ?: string;
   /** Prefill des Anliegen-Felds (bleibt editierbar). */
   anliegen?: string;
@@ -184,11 +186,13 @@ export function renderKontaktForm(o: KontaktFormOpts): string {
   const MAIN_LOCATION_IDS = ['zuerich-bahnhofstrasse', 'zuerich-oerlikon', 'zuerich-hoengg', 'winterthur-marktgasse', 'st-gallen', 'basel', 'bern'];
   const SECONDARY_LOCATION_IDS = ['frauenfeld', 'kreuzlingen', 'bottighofen', 'wil', 'rorschach'];
   const globalOpts = fixed ? [] : globalOptions();
-  const visibleOpts = [...MAIN_LOCATION_IDS, ...SECONDARY_LOCATION_IDS, 'andere']
+  const allVisibleOpts = [...MAIN_LOCATION_IDS, ...SECONDARY_LOCATION_IDS, 'andere']
     .flatMap((id) => globalOpts.filter((x: any) => x.id === id));
-  if (!fixed && (visibleOpts.length !== globalOpts.length - globalOpts.filter((x: any) => x.id === 'luzern').length
-      || visibleOpts.some((x: any) => x.id === 'luzern')))
+  if (!fixed && (allVisibleOpts.length !== globalOpts.length - globalOpts.filter((x: any) => x.id === 'luzern').length
+      || allVisibleOpts.some((x: any) => x.id === 'luzern')))
     throw new Error('kontakt-form: main/secondary destination lists out of sync with canonical goals');
+  const visibleOpts = o.allowedStandortIds ? allVisibleOpts.filter(x => o.allowedStandortIds!.includes(x.id)) : allVisibleOpts;
+  if (!fixed && o.allowedStandortIds && o.allowedStandortIds.some(id => !visibleOpts.some(x => x.id === id))) throw new Error('kontakt-form: invalid regional destination');
   const selectedIdx = fixed ? -1 : pickZiel(visibleOpts, o.preselectStandort);
   const optionMarkup = (x: any, selected: boolean) =>
     `<option value="${esc(x.value)}" data-id="${x.id}" data-art="${x.art}"${x.standard ? ' data-default="1"' : ''} data-tel="${esc(x.tel)}"${x.checkin ? ' data-checkin="1"' : ''}${x.onedoc ? ` data-onedoc="${esc(x.onedoc)}"` : ''}${x.hinweis ? ` data-hinweis="${esc(x.hinweis)}"` : ''}${selected ? ' selected' : ''}>${esc(x.label)}</option>`;
@@ -202,7 +206,7 @@ export function renderKontaktForm(o: KontaktFormOpts): string {
     `<select class="kf-input kf-select kf-location-select" id="${p}-standort" name="standort" required aria-describedby="${p}-standort-err">` +
     '<option value="">Standort auswählen</option>' +
     '<optgroup label="Unsere Kliniken">' + groupedOptions(MAIN_LOCATION_IDS) + '</optgroup>' +
-    '<optgroup label="Weitere Standorte &amp; Partnerpraxen">' + groupedOptions(SECONDARY_LOCATION_IDS) + '</optgroup>' +
+    (groupedOptions(SECONDARY_LOCATION_IDS) ? '<optgroup label="Weitere Standorte &amp; Partnerpraxen">' + groupedOptions(SECONDARY_LOCATION_IDS) + '</optgroup>' : '') +
     groupedOptions(['andere']) +
     '</select>' +
     `<p class="kf-fhint" data-kf-ziel-hinweis hidden></p><p class="kf-ferr" id="${p}-standort-err" hidden></p></div>`;
