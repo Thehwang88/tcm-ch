@@ -58,8 +58,25 @@ if (!process.argv.includes('--api-only')) {
     assert.match(html, /zug_interesse_senden/);
     assert.match(html, /name="gemeinde"/);
     assert.match(html, /CollectionPage/);
+    assert.ok(html.includes('/images/luzern-clinic-visualization.webp'));
+    assert.match(html, path.startsWith('en/') ? /Illustration – not a photograph of an existing clinic in Zug/ : /Visualisierung – keine Aufnahme einer bestehenden Praxis in Zug/);
     assert.doesNotMatch(html, /<meta[^>]+name="robots"[^>]+content="[^"]*noindex/i);
     assert.match(html, path.startsWith('en/') ? /No TCM\.ch clinic is open in Zug yet/ : /Noch keine geöffnete TCM\.ch Praxis in Zug/);
+  }
+  for (const [hub, target, status] of [
+    ['standorte', '/akupunktur-tcm-zug/', 'In Vorbereitung'],
+    ['en/locations', '/en/acupuncture-zug/', 'In preparation']
+  ]) {
+    const html = readFileSync('dist/' + hub + '/index.html', 'utf8');
+    const disclosure = html.match(/<details\b[^>]*id="standorte-weitere"[^>]*>[\s\S]*?<\/details>/)?.[0];
+    assert.ok(disclosure, hub + ' additional locations disclosure missing');
+    assert.doesNotMatch(disclosure.split('>')[0], /\sopen(?:\s|=|$)/);
+    const links = [...disclosure.matchAll(/<a\b[^>]*class="std-partner-row"[^>]*>[\s\S]*?<\/a>/g)].map(m => m[0]);
+    const zug = links.filter(link => link.includes('href="' + target + '"'));
+    assert.equal(zug.length, 1, hub + ' must have exactly one Zug planning row');
+    assert.ok(zug[0].includes(status));
+    assert.doesNotMatch(zug[0], /data-pick|openContactForm|#standorte-anfrage|tel:/);
+    assert.doesNotMatch(html.replace(disclosure, ''), /<article\b[^>]*class="stdc stdc--clinic"[^>]*aria-label="[^"]*\bZug\b/);
   }
   const sitemap = readdirSync('dist').filter(x => /^sitemap.*\.xml$/.test(x)).map(x => readFileSync('dist/' + x, 'utf8')).join('');
   for (const path of paths) assert.ok(sitemap.includes('https://tcm.ch/' + path + '/'), path + ' missing from sitemap');

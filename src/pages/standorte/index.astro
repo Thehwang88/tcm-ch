@@ -9,7 +9,8 @@ import { mapsDirectionsUrl } from '../../data/locations';
 // All booking / contact form logic and analytics events remain untouched.
 const esc = (s: string) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const mainIds = ['zuerich-bahnhofstrasse','zuerich-oerlikon','zuerich-hoengg','st-gallen','winterthur-marktgasse','basel','bern'] as const;
-const additionalIds = ['frauenfeld','kreuzlingen','bottighofen','wil','rorschach','luzern'] as const;
+// Includes a planning-only editorial row (Zug); not part of the clinic/booking registry.
+const additionalIds = ['frauenfeld','kreuzlingen','bottighofen','wil','rorschach','luzern','zug'] as const;
 const displayName: Record<string,string> = { 'winterthur-marktgasse': 'Winterthur Marktgasse' };
 const icons = {
   phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6.5-6.5 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 3.6 1.6h3a2 2 0 0 1 2 1.7l.7 2.8a2 2 0 0 1-.5 2.1L7.9 9a16 16 0 0 0 6 6l.9-.9a2 2 0 0 1 2.1-.5l2.8.7A2 2 0 0 1 22 16.9Z"/>',
@@ -57,6 +58,11 @@ const mainCard = (id: typeof mainIds[number]) => {
 };
 // Do not imply that partner clinics are TCM.ch-owned, or that planned Luzern accepts treatment bookings.
 const additionalRow = (id: typeof additionalIds[number]) => {
+  // Zug is an editorial prelaunch funnel, not an operational or confirmed partner clinic.
+  if(id==='zug') return `<a class="std-partner-row" href="/akupunktur-tcm-zug/">
+    <span class="std-partner-row-copy"><strong>Zug</strong><span>In Vorbereitung · Interesse anmelden</span></span>
+    <span class="std-partner-row-action">Mehr Infos <span aria-hidden="true">→</span></span>
+  </a>`;
   const c=clinicById(id);
   const href=cardHref(c), external=/^https?:\/\//.test(href);
   const label=esc(cardName(c));

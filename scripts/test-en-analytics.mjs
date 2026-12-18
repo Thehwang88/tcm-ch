@@ -231,7 +231,8 @@ for(const viewport of [{width:390,height:844},{width:1440,height:900}]){
  const p=await open('/en/locations/',viewport);
  ok(await p.evaluate(()=>getComputedStyle(document.documentElement).visibility==='visible'&&getComputedStyle(document.querySelector('main h1')).visibility==='visible'),'EN locations visible '+viewport.width);
  ok(await p.$$eval('.stdc--clinic',els=>els.length===7),'EN locations seven featured cards');
- ok(await p.$$eval('.std-partner-row',els=>els.length===6),'EN locations six additional rows');
+ ok(await p.$$eval('#standorte-weitere .std-partner-row',els=>els.length===7),'EN locations seven additional rows including planning-only Zug');
+ ok(await p.$eval('#standorte-weitere a[href="/en/acupuncture-zug/"]',el=>el.textContent.includes('In preparation')&&!el.hasAttribute('data-pick')),'EN Zug planning link is inside additional locations and is not a booking CTA');
  ok(await p.$eval('#standorte-weitere',el=>!el.open),'EN additional locations collapsed');
  ok(await clickNoNav(p,'.stdc-primary[data-pick="Zürich Oerlikon"]'),'EN locations booking CTA');
  ok(await p.$eval('#en-locations-form [name="standort"]',el=>el.value)==='Zürich Oerlikon','EN locations correct preselection');

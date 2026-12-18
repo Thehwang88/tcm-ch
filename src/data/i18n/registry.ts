@@ -100,7 +100,7 @@ const staticEntries: LocalizationEntry[] = [
     id: 'page:zug', type: 'hub', intent: 'conversion', de: '/akupunktur-tcm-zug/', en: '/en/acupuncture-zug/',
     editorial: 'Approved', publication: 'Unpublished',
     sources: ['src/pages/akupunktur-tcm-zug.astro', 'src/components/ZugFunnel.astro', 'src/data/zug-interest.mjs'],
-    images: ['/images/team-zuerich.webp'], links: { parent: 'hub:locations', related: ['page:zurich', 'page:insurance', 'page:near-me'] },
+    images: ['/images/luzern-clinic-visualization.webp'], links: { parent: 'hub:locations', related: ['page:zurich', 'page:insurance', 'page:near-me'] },
     clinical: false, note: 'Bilingual regional guide and non-binding interest survey. No confirmed clinic, practitioner or opening date.',
   },
   {
