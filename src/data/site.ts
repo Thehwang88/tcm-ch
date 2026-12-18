@@ -42,6 +42,7 @@ export const PAIR_MAP: Record<string, string> = {
   '/akupunktur-in-der-naehe/': '/en/acupuncture-near-me',
   '/akupunktur-tcm-zuerich/': '/en/acupuncture-zurich/',
   '/akupunktur-goldkueste/': '/en/acupuncture-gold-coast-zurich/',
+  '/akupunktur-tcm-zug/': '/en/acupuncture-zug/',
   // Locations: DE /standorte(/<slug>) <-> EN /en/locations(/<slug>)
   '/standorte': '/en/locations/',
   ...Object.fromEntries(clinics.filter((c) => !isRedirectedClinic(c.id)).map((c) => [deStandortPath(c.id), enLocationPath(c.id)])),

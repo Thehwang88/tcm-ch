@@ -1,0 +1,50 @@
+---
+import SpaPage from '../layouts/SpaPage.astro';
+import ZugFunnel from '../components/ZugFunnel.astro';
+export const prerender = true;
+const path = '/akupunktur-tcm-zug';
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": "https://tcm.ch/akupunktur-tcm-zug/#webpage",
+    "url": "https://tcm.ch/akupunktur-tcm-zug/",
+    "name": "Akupunktur & TCM in Zug",
+    "inLanguage": "de-CH",
+    "publisher": {
+      "@id": "https://tcm.ch/#org"
+    },
+    "spatialCoverage": {
+      "@type": "Place",
+      "name": "Region Zug"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "TCM.ch",
+        "item": "https://tcm.ch/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Standorte",
+        "item": "https://tcm.ch/standorte/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Zug",
+        "item": "https://tcm.ch/akupunktur-tcm-zug/"
+      }
+    ]
+  }
+];
+---
+<SpaPage title="Akupunktur & TCM Zug – Region in Vorbereitung | TCM.ch" description="Akupunktur und Traditionelle Chinesische Medizin für Zug, Baar und Cham. TCM.ch prüft einen neuen Standort. Informiere dich und melde unverbindlich Interesse an." path={path} schema={schema} body="">
+  <ZugFunnel lang="de" />
+</SpaPage>

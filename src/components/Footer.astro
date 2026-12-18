@@ -38,7 +38,8 @@ const more = [
   ['/haut/','Haut & Gesicht'],['/longevity/','Longevity Schweiz'],
   ['/ergebnisse/','Ergebnisse & Transparenz'],['/karriere/','Karriere'],
   ['/akademie/','Akademie'],['/akupunktur-in-der-naehe/','Akupunktur in deiner Nähe'],
-  ['/gesundheitsbibliothek/','Gesundheitsbibliothek']
+  ['/gesundheitsbibliothek/','Gesundheitsbibliothek'],
+  ['/akupunktur-tcm-zug/','Zug – in Vorbereitung']
 ] as const;
 const entries = (items: readonly (readonly [string,string])[]) =>
   items.map(([href,label]) => '<li><a href="'+href+'">'+label+'</a></li>').join('');
