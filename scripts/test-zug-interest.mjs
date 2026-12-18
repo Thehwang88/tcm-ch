@@ -58,6 +58,8 @@ if (!process.argv.includes('--api-only')) {
     assert.match(html, /zug_interesse_senden/);
     assert.match(html, /name="gemeinde"/);
     assert.match(html, /CollectionPage/);
+    assert.ok(html.includes('/images/luzern-clinic-visualization.webp'));
+    assert.match(html, path.startsWith('en/') ? /Illustration – not a photograph of an existing clinic in Zug/ : /Visualisierung – keine Aufnahme einer bestehenden Praxis in Zug/);
     assert.doesNotMatch(html, /<meta[^>]+name="robots"[^>]+content="[^"]*noindex/i);
     assert.match(html, path.startsWith('en/') ? /No TCM\.ch clinic is open in Zug yet/ : /Noch keine geöffnete TCM\.ch Praxis in Zug/);
   }
