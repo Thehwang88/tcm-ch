@@ -1,0 +1,50 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ZugFunnel from '../../components/ZugFunnel.astro';
+export const prerender = true;
+const path = '/en/acupuncture-zug/';
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": "https://tcm.ch/en/acupuncture-zug/#webpage",
+    "url": "https://tcm.ch/en/acupuncture-zug/",
+    "name": "Acupuncture & TCM in Zug",
+    "inLanguage": "en",
+    "publisher": {
+      "@id": "https://tcm.ch/#org"
+    },
+    "spatialCoverage": {
+      "@type": "Place",
+      "name": "Region Zug"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "TCM.ch",
+        "item": "https://tcm.ch/en/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Locations",
+        "item": "https://tcm.ch/en/locations/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Zug",
+        "item": "https://tcm.ch/en/acupuncture-zug/"
+      }
+    ]
+  }
+];
+---
+<Layout title="Acupuncture & TCM Zug – Region in Preparation | TCM.ch" description="Explore acupuncture and Traditional Chinese Medicine for Zug, Baar and Cham. TCM.ch is considering a new clinic in the region. Register your interest." path={path} schema={schema} stickyCta={false} deHref="/akupunktur-tcm-zug/">
+  <ZugFunnel lang="en" />
+</Layout>

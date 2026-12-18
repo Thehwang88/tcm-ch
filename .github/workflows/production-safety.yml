@@ -35,6 +35,8 @@ jobs:
         run: npm ci
       - name: Build exact Cloudflare artifact
         run: npm run build
+      - name: Zug prelaunch routes and mocked interest API
+        run: node --experimental-strip-types scripts/test-zug-interest.mjs
       - name: Immutable legacy template and deployment contracts
         run: node scripts/check-deployment-contracts.mjs
       - name: About-page patient conversion contract

@@ -30,6 +30,9 @@ keine Einträge nach dem 20.09.2026 und ist für den Stand der Abarbeitung nicht
 
 ## Offen
 
+- https://tcm.ch/akupunktur-tcm-zug/ — Zug · Region in Vorbereitung (DE; nach Deploy einreichen)
+- https://tcm.ch/en/acupuncture-zug/ — Zug · in preparation (EN; nach Deploy einreichen)
+
 - https://tcm.ch/team/jaime-aranguren-bardesi/ — 26.11.2026 (neues Therapeutenprofil Bern, verlinkt von /ueber-uns/ und /standorte/bern/)
 - https://tcm.ch/standorte/zuerich-bahnhofstrasse/ — 02.11.2026 (neue kanonische URL TCM.ch Bahnhofstrasse; alte /standorte/zuerich-city/ = 301)
 - https://tcm.ch/standorte/zuerich-oerlikon/ — 02.11.2026 (Neu-Indexierung: TCM.ch Oerlikon eröffnet)

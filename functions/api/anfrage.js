@@ -3,6 +3,7 @@
 // Gemeinsames Kontaktformular (15.10.2026): Terminarten + Check-in-Freigaben aus src/data/kontakt-angebote.mjs.
 import { OFFER_BY_ID, ZIELART_FUER, zielFuer, terminBetreff, KAMPAGNEN, HWANG_ZIEL } from '../../src/data/kontakt-angebote.mjs';
 import { patientConfirmation, PATIENT_REPLY_TO } from '../../src/lib/patient-confirmation.mjs';
+import { ZUG_AREAS, ZUG_SOURCE } from '../../src/data/zug-interest.mjs';
 const TO = 'termine@tcm.ch';
 const FROM = 'TCM.ch Anfrage <anfrage@tcm.ch>';
 
@@ -19,6 +20,15 @@ export async function onRequestPost({ request, env }) {
     try { d = await request.json(); } catch (e) {}
 
     if (d.website) return J({ ok: true });                 // honeypot
+    // Zug is a pre-launch interest survey, never an appointment or a partner-routing request.
+    if (d.quelle === ZUG_SOURCE) {
+      const email = typeof d.email === 'string' ? d.email.trim() : '';
+      const place = d.quelle_detail;
+      if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || !ZUG_AREAS.includes(place) || d.consent !== 'yes') {
+        return J({ error: 'invalid_zug_interest' }, 422);
+      }
+      d = { email, standort: 'Zug (in Vorbereitung) – ' + place, quelle: ZUG_SOURCE, quelle_detail: place, consent: 'yes', lang: d.lang === 'en' ? 'en' : 'de', turnstileToken: d.turnstileToken };
+    }
     // Email is required for every source EXCEPT the St. Gallen launch hero
     // (quelle=launch-hero-sg), which captures only name + phone. Name, telefon
     // and a valid Turnstile token are always required.

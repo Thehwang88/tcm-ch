@@ -1,0 +1,167 @@
+---
+import { site } from '../data/site';
+import { clinics, enLocationPath } from '../data/locations';
+import { cardHref } from '../lib/standort-card';
+import { therapyCards } from '../data/therapy-cards';
+import { therapeuten, getPublicTherapistProfile, activeRegs, initials } from '../data/therapeuten';
+import { ZUG_AREAS, ZUG_SOURCE } from '../data/zug-interest.mjs';
+
+interface Props { lang: 'de' | 'en' }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const t = (de: string, english: string) => en ? english : de;
+const dir = en ? '/en/locations/' : '/standorte/';
+const hub = en ? '/en/acupuncture-zurich/' : '/akupunktur-tcm-zuerich/';
+const insurance = en ? '/en/health-insurance-acupuncture/' : '/krankenkassen/';
+const current = clinics.filter(c => c.status === 'operational' && ['zuerich-bahnhofstrasse','zuerich-oerlikon','zuerich-hoengg'].includes(c.id));
+const team = therapeuten.map(getPublicTherapistProfile);
+const methods = [
+  ['Akupunktur','Acupuncture','akupunktur','acupuncture','Feine Nadeln an ausgewählten Punkten.','Fine needles at selected points.'],
+  ['Elektroakupunktur','Electroacupuncture','elektroakupunktur','electroacupuncture','Akupunktur mit kontrollierten elektrischen Impulsen.','Acupuncture with controlled electrical stimulation.'],
+  ['Tuina-Massage','Tuina massage','tuina','tuina-massage','Manuelle Griff- und Drucktechniken.','Manual pressure and movement techniques.'],
+  ['Schröpfen','Cupping','schroepfen','cupping','Anwendung von Unterdruck an ausgewählten Hautbereichen.','Suction applied to selected areas of skin.'],
+  ['Kräutertherapie','Chinese herbal medicine','kraeutertherapie','chinese-herbal-medicine','Individuelle Rezepturen; mögliche Wechselwirkungen vorab klären.','Individual formulas; potential interactions must be assessed first.'],
+  ['Moxibustion','Moxibustion','moxibustion','moxibustion','Kontrollierte Wärmebehandlung nach individueller Abklärung.','Controlled heat-based treatment following individual assessment.'],
+  ['Akupressur','Acupressure','akupressur','acupressure','Gezielte Drucktechniken ohne Nadeln.','Targeted pressure without needles.'],
+  ['Gua Sha','Gua Sha','gua-sha','gua-sha','Manuelle Technik mit einem glatten Instrument.','Manual technique using a smooth instrument.'],
+];
+const conditions = [
+  ['Rückenschmerzen','Back pain','rueckenschmerzen','back-pain'],['Nacken- und Schulterbeschwerden','Neck and shoulder complaints','nackenschmerzen','neck-pain'],
+  ['Migräne & Kopfschmerzen','Migraine and headaches','migraene','migraine-headaches'],['Schlafprobleme','Sleep problems','schlafprobleme','sleep-problems'],
+  ['Stress & Erschöpfung','Stress and exhaustion','stress-burnout','stress-burnout'],['Verdauungsbeschwerden','Digestive complaints','verdauungsprobleme','digestive-issues'],
+  ['Kinderwunsch','Fertility support','kinderwunsch','fertility-support']
+];
+const areas = [
+  ['Zug','Zug','Für Menschen, die in der Stadt wohnen oder arbeiten, prüfen wir einen möglichst alltagstauglichen Standort. Eine gute Anbindung ist bei wiederkehrenden Terminen besonders wichtig.','For people living or working in the city, we are considering a location that fits everyday routines. Convenient access matters especially for repeat appointments.'],
+  ['Baar & Steinhausen','Baar & Steinhausen','Ob du aus Baar oder Steinhausen kommst: Sag uns, ob du eine Praxis im eigenen Ort oder einen zentralen Standort in Zug bevorzugst.','If you are travelling from Baar or Steinhausen, tell us whether you would prefer a clinic in your municipality or a central location in Zug.'],
+  ['Cham, Hünenberg & Rotkreuz','Cham, Hünenberg & Rotkreuz','Für die westliche Region rund um den Zugersee und Risch berücksichtigen wir auch den Bedarf von Pendler:innen.','For the western part of the region around Lake Zug and Risch, we are also considering the needs of commuters.'],
+  ['Oberwil & Walchwil','Oberwil & Walchwil','Für das östliche Zugerseeufer ist eine gut erreichbare Praxis interessant. Deine unverbindliche Ortspräferenz hilft uns bei der Planung.','For the eastern lakeshore, an accessible practice would be valuable. Your non-binding location preference helps us plan.'],
+  ['Unterägeri & Oberägeri','Unterägeri & Oberägeri','Auch Interesse aus dem Ägerital ist willkommen. Wir möchten verstehen, welche Wege für dich bei einer Behandlungsserie praktikabel wären.','We also welcome interest from the Ägeri valley. We want to understand which journeys would be practical for a course of treatment.']
+];
+const faqs = [
+  [t('Gibt es bereits eine TCM.ch Praxis in Zug?','Is there already a TCM.ch clinic in Zug?'),t('Nein. Wir prüfen eine Erweiterung des Netzwerks in der Region Zug. Es gibt noch keine bestätigte TCM.ch Praxis vor Ort.','No. We are exploring an expansion of our network into the Zug region. No TCM.ch clinic has been confirmed there.')],
+  [t('Wann eröffnet TCM.ch Zug?','When will TCM.ch open in Zug?'),t('Ein Eröffnungsdatum, eine Adresse und das künftige Team stehen noch nicht fest.','An opening date, address and future team have not yet been confirmed.')],
+  [t('Wie kann ich mein Interesse anmelden?','How can I register my interest?'),t('Wähle deine bevorzugte Gemeinde und hinterlasse deine E-Mail-Adresse mit Einwilligung für Standort-Updates.','Select your preferred municipality and leave your email address with consent to location updates.')],
+  [t('Ist die Vormerkung verbindlich?','Is registering interest binding?'),t('Nein. Sie ist kostenlos, keine Buchung und keine Zusage für eine Eröffnung.','No. It is free, is not a booking and does not guarantee an opening.')],
+  [t('Wo kann ich schon heute einen Termin anfragen?','Where can I request an appointment now?'),t('Über die Übersicht unserer bestehenden Praxen findest du die verfügbaren Standorte, beispielsweise in Zürich.','Our existing clinic directory lists available locations, for example in Zürich.')],
+  [t('Übernimmt meine Krankenkasse Akupunktur?','Does health insurance cover acupuncture?'),t('Eine mögliche Erstattung über die Zusatzversicherung hängt von Police, Methode und Anerkennung der behandelnden Person ab. Kläre deinen Versicherungsschutz vor einem Termin.','Potential reimbursement through supplementary insurance depends on your policy, treatment and practitioner recognition. Check your cover before an appointment.')],
+  [t('Welche Methoden könnten in Zug angeboten werden?','Which methods might be offered in Zug?'),t('Das spätere Angebot richtet sich nach der Qualifikation des bestätigten Teams. Die hier gezeigten Methoden sind Teil des bestehenden Netzwerks, kein bestätigtes Zuger Angebot.','Future services will depend on the qualifications of the confirmed team. The methods shown here belong to our existing network, not a confirmed Zug offering.')],
+  [t('Wird eine Behandlung auf Englisch möglich sein?','Will English-speaking treatment be available?'),t('Du kannst dich auf Englisch informieren. Die Behandlungssprachen des künftigen Zuger Teams sind noch offen.','You can read our information in English. The languages offered by the future Zug team have not yet been confirmed.')],
+  [t('Sind Baar und Cham ebenfalls Teil der Planung?','Are Baar and Cham also being considered?'),t('Wir berücksichtigen das Interesse aus beiden Gemeinden und der weiteren Region. Das bedeutet nicht, dass dort bereits Praxen geplant oder eröffnet sind.','We welcome interest from both municipalities and the wider region. This does not mean clinics are already scheduled or open there.')]
+];
+const branch = typeof process !== 'undefined' ? process.env.CF_PAGES_BRANCH : '';
+const sitekey = branch && branch !== 'main' ? '1x00000000000000000000AA' : site.turnstileSitekey;
+---
+<div class="gc zug-funnel" data-no-sticky-cta>
+  <section class="gc-hero"><div class="gc-wrap gc-hero-grid">
+    <div>
+      <nav class="gc-crumb" aria-label={t('Brotkrümelnavigation','Breadcrumb')}><a href={en ? '/en/' : '/'}>TCM.ch</a> / <a href={dir}>{t('Standorte','Locations')}</a> / Zug</nav>
+      <span class="gc-kicker">{t('Region Zug · In Vorbereitung','Zug region · In preparation')}</span>
+      <h1>{t('Akupunktur & TCM in','Acupuncture & TCM in')} <em>Zug</em></h1>
+      <p class="gc-lead">{t('Du suchst Akupunktur oder Traditionelle Chinesische Medizin in Zug, Baar oder Cham? TCM.ch prüft eine Erweiterung des bestehenden Praxisnetzwerks in der Region Zug. Informiere dich über unsere Methoden, unser Team und die Möglichkeiten einer Kostenübernahme durch die Zusatzversicherung.','Looking for acupuncture or Traditional Chinese Medicine in Zug, Baar or Cham? TCM.ch is exploring an expansion of its existing clinic network into the Zug region. Discover our methods, practitioners and potential reimbursement through Swiss supplementary insurance.')}</p>
+      <div class="gc-actions"><a class="gc-btn" href="#zug-interesse" data-zug-cta="interest">{t('Unverbindlich Interesse anmelden','Register your interest')}</a><a class="gc-btn gc-outline" href="#zug-praxen">{t('Bestehende Praxen entdecken','Explore our existing clinics')}</a></div>
+      <p class="gc-note">{t('Noch keine geöffnete TCM.ch Praxis in Zug. Adresse, Team und Eröffnung sind nicht bestätigt.','No TCM.ch clinic is open in Zug yet. Address, team and opening date are unconfirmed.')}</p>
+      <ul class="gc-proof"><li>✓ {t('EMR-/ASCA-registrierte Fachpersonen im bestehenden Netzwerk','EMR/ASCA-registered practitioners in our existing network')}</li><li>✓ {t('Zusatzversicherung je nach Police und Anerkennung','Supplementary insurance, subject to policy and recognition')}</li></ul>
+    </div>
+    <figure class="gc-hero-media"><img src="/images/team-zuerich.webp" alt={t('Das bestehende TCM.ch Team in Zürich','The existing TCM.ch team in Zürich')} width="1536" height="1024" fetchpriority="high" decoding="async" /><figcaption>{t('Einblick in unser bestehendes Netzwerk – kein Zuger Praxisteam.','Our existing network – not a Zug clinic team.')}</figcaption></figure>
+  </div></section>
+  <section class="gc-section gc-wrap"><h2>{t('Fachstandards im TCM.ch Netzwerk','Professional standards at TCM.ch')}</h2><p>{t('Wir legen Wert auf nachvollziehbare Qualifikationen, individuelle Abklärung, Hygiene und transparente Behandlungsplanung. Die Anerkennungen sind bei jeder Fachperson separat zu prüfen.','We value transparent qualifications, individual assessment, hygiene and clear treatment planning. Recognition must be checked for each practitioner individually.')}</p>
+    <div class="gc-grid">{[[t('Qualifizierte Fachpersonen','Qualified practitioners'),t('Ausbildung und Anerkennungen sind in den öffentlichen Profilen ersichtlich.','Training and recognition are listed in public profiles.')],[t('Individuelle Betreuung','Individual care'),t('Wir besprechen die Ausgangslage, geeignete Methoden und Grenzen der Behandlung.','We discuss your circumstances, suitable methods and limitations.')],[t('Transparente Kosten','Transparent costs'),t('Kläre mögliche Erstattungen und Kosten vor einem Termin.','Clarify potential reimbursement and costs before an appointment.')]].map(([h,p])=><article class="gc-card gc-cardbody"><h3>{h}</h3><p>{p}</p></article>)}</div>
+  </section>
+  <section class="gc-section gc-soft" id="zug-interesse"><div class="gc-wrap gc-interest-grid">
+    <div><h2>{t('Interesse an Akupunktur in Zug?','Interested in acupuncture in Zug?')}</h2><p>{t('Teile uns mit, wo du dir eine Praxis wünschen würdest. Wir informieren dich per E-Mail, falls die Standortplanung konkret wird. Bis dahin kannst du dich über unser bestehendes Netzwerk informieren.','Tell us where you would prefer a clinic. We will contact you by email if plans become concrete. In the meantime, explore our existing network.')}</p><p class="gc-note">{t('Unverbindlich und kostenlos. Keine Buchung, kein bestätigtes Eröffnungsdatum und keine Garantie für eine Eröffnung.','Free and non-binding. No booking, confirmed opening date or guarantee that a clinic will open.')}</p></div>
+    <div class="gc-formcard"><form id="zug-interest-form" data-lang={lang} data-source={ZUG_SOURCE} method="post">
+      <label for="zug-place">{t('Bevorzugter Behandlungsort','Preferred treatment location')}</label>
+      <select id="zug-place" name="gemeinde" required><option value="">{t('Bitte auswählen','Please select')}</option>{ZUG_AREAS.map(place=><option value={place}>{place === 'Flexibel' ? t('Andere Gemeinde / flexibel','Other municipality / flexible') : place}</option>)}</select>
+      <label for="zug-email">{t('E-Mail-Adresse','Email address')}</label>
+      <input id="zug-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="name@example.ch" />
+      <input class="gc-trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <label class="gc-consent"><input name="consent" type="checkbox" required /> <span>{t('Ich möchte per E-Mail über einen möglichen Standort in der Region Zug informiert werden.','I agree to receive email updates about a possible clinic in the Zug region.')}</span></label>
+      <div class="cf-turnstile" data-sitekey={sitekey} data-appearance="interaction-only" data-size="flexible"></div>
+      <button class="gc-btn" type="submit" disabled>{t('Interesse anmelden','Register interest')}</button>
+      <p class="gc-note">{t('Keine Gesundheitsangaben nötig.','No health details needed.')} <a href="/datenschutz/" hreflang="de">{t('Datenschutz','Privacy policy (German)')}</a></p>
+      <p class="gc-result" role="status" aria-live="polite" hidden></p>
+      <noscript><p>{t('Bitte aktiviere JavaScript oder schreibe uns an','Please enable JavaScript or email us at')} <a href="mailto:termine@tcm.ch">termine@tcm.ch</a>.</p></noscript>
+    </form></div>
+  </div></section>
+  <section class="gc-section gc-wrap"><h2>{t('Akupunktur und chinesische Medizin: unsere Methoden','Acupuncture and Chinese medicine: our methods')}</h2><p>{t('Diese Methoden gehören zum bestehenden TCM.ch Netzwerk. Welche Leistungen künftig in Zug angeboten werden können, hängt vom bestätigten Team ab.','These methods are part of the existing TCM.ch network. Future services in Zug will depend on the confirmed team.')}</p>
+    <div class="gc-grid gc-therapy-grid">{methods.map(m=>{const image=therapyCards[m[2]];const href=en?'/en/therapies/'+m[3]+'/':'/therapien/'+m[2]+'/';return <article class="gc-card"><a class="gc-media-link" href={href} aria-label={t(m[0],m[1])}><img src={image.img} width={image.w} height={image.h} style={'object-position:'+image.objectPos} alt={t(m[0],m[1])} loading="lazy" decoding="async" /></a><div class="gc-cardbody"><h3><a href={href}>{t(m[0],m[1])}</a></h3><p>{t(m[4],m[5])}</p></div></article>})}</div>
+    <p class="gc-more-methods"><a href="/therapien/ohrakupunktur/" hreflang="de">{t('Ohrakupunktur','Auricular acupuncture (German)')}</a> · <a href={en ? '/en/therapies/' : '/therapien/'}>{t('Alle Therapien','All treatments')} →</a></p>
+  </section>
+  <section class="gc-section gc-soft"><div class="gc-wrap"><h2>{t('Bei welchen Beschwerden kommt TCM infrage?','When might TCM be considered?')}</h2><p>{t('Informiere dich über Möglichkeiten und Grenzen ergänzender Behandlungen. Akute oder ungeklärte Beschwerden solltest du zuerst medizinisch abklären lassen.','Learn about the potential uses and limitations of complementary treatments. Seek medical assessment first for acute or unexplained symptoms.')}</p><div class="gc-chips">{conditions.map(c=><a href={en?'/en/conditions/'+c[3]+'/':'/beschwerden/'+c[2]+'/'}>{t(c[0],c[1])} →</a>)}</div></div></section>
+  <section class="gc-section gc-wrap"><h2>{t('Unsere Therapeut:innen im TCM.ch Netzwerk','Meet the practitioners in our TCM.ch network')}</h2><p>{t('Lerne die Menschen unseres bestehenden Netzwerks kennen. Die gezeigten Fachpersonen sind nicht einer Praxis in Zug zugeordnet; ein Zuger Team wurde noch nicht bestätigt.','Meet the people in our existing network. The practitioners shown are not assigned to a Zug clinic; a local team has not yet been confirmed.')}</p>
+    <div class="gc-grid zug-team" role="region" aria-label={t('TCM.ch Netzwerkteam','TCM.ch network team')} tabindex="0">{team.map(p=><article class="gc-card"><a class="zug-portrait" href={'/team/'+p.slug+'/'} hreflang="de">{p.bild?<img src={p.bild} alt={p.name} width="320" height="320" loading="lazy" decoding="async" />:<span aria-hidden="true">{initials(p.name)}</span>}</a><div class="gc-cardbody"><h3>{p.name}</h3><p lang="de">{p.titel}</p>{p.ortLabel&&<p class="gc-note">{p.ortLabel}</p>}{activeRegs(p).length>0&&<p class="gc-note">{activeRegs(p).map(r=>r.organisation).join(' · ')}</p>}<a href={'/team/'+p.slug+'/'} hreflang="de">{t('Profil ansehen','View profile (German)')} →</a></div></article>)}</div>
+  </section>
+  <section class="gc-section gc-soft"><div class="gc-wrap"><h2>{t('So läuft eine Behandlung im Netzwerk ab','How treatment works in our network')}</h2><div class="gc-grid zug-steps">{[[t('Erstgespräch','Initial consultation'),t('Deine Situation und Erwartungen besprechen.','Discuss your circumstances and expectations.')],[t('Planung','Planning'),t('Eignung, mögliche Methoden und Kosten klären.','Assess suitability, possible methods and costs.')],[t('Behandlung','Treatment'),t('Individuelle Behandlung nach gemeinsamer Absprache.','Individual treatment by mutual agreement.')],[t('Verlauf','Follow-up'),t('Verlauf überprüfen und Vorgehen bei Bedarf anpassen.','Review progress and adapt the approach if needed.')]].map(([h,p],i)=><article class="gc-card gc-cardbody"><h3>{i+1}. {h}</h3><p>{p}</p></article>)}</div></div></section>
+  <section class="gc-section gc-wrap"><div class="gc-interest-grid"><div><h2>{t('Akupunktur: Krankenkasse & Kosten','Acupuncture: insurance and costs')}</h2><p>{t('Je nach Zusatzversicherung, Behandlungsmethode und Anerkennung der behandelnden Person können Kosten erstattet werden. Prüfe deine Police vor dem Termin; Preise und Anerkennungen für Zug sind noch nicht festgelegt.','Depending on your supplementary insurance, method and practitioner recognition, costs may be reimbursed. Check your policy before an appointment; prices and recognition for Zug are not yet confirmed.')}</p><p><a href={insurance}>{t('Informationen zur Zusatzversicherung','Supplementary insurance information')} →</a></p></div><div class="gc-card"><img src="/images/img-c69a8f9ce7f8.webp" alt={t('Akupunktur im bestehenden TCM.ch Netzwerk','Acupuncture in the existing TCM.ch network')} width="1120" height="746" loading="lazy" decoding="async" /></div></div></section>
+  <section class="gc-section gc-soft"><div class="gc-wrap"><h2>{t('TCM für Zug, Baar, Cham und die Region','TCM for Zug, Baar, Cham and the region')}</h2><p>{t('Welche Lage wäre für dich am praktischsten? Die Gemeinden sind Teil unserer Bedarfserhebung, nicht Adressen geöffneter Praxen.','Which location would be most convenient for you? These municipalities are part of our assessment, not addresses of open clinics.')}</p><div class="gc-grid">{areas.map(a=><article class="gc-card gc-cardbody"><h3>{t(a[0],a[1])}</h3><p>{t(a[2],a[3])}</p></article>)}</div><p class="gc-more-methods"><a href="#zug-interesse" data-zug-cta="interest">{t('Deinen Ortswunsch mitteilen','Share your preferred location')} →</a></p></div></section>
+  <section class="gc-section gc-wrap" id="zug-praxen"><h2>{t('Unsere bestehenden Praxen in Zürich','Our existing clinics in Zürich')}</h2><p>{t('Du möchtest nicht warten? Informiere dich über die bestehenden Praxen und stelle dort eine Terminanfrage. Das sind keine Zuger Standorte.','Do not want to wait? Explore existing clinics and request an appointment there. These are not Zug locations.')}</p><div class="gc-grid gc-location-grid" role="region" aria-label={t('Bestehende Praxen','Existing clinics')} tabindex="0">{current.map(c=><article class="gc-card">{c.bild&&<a href={en?enLocationPath(c.id):cardHref(c,'de')}><img src={c.bild.src} alt={c.name} width="1200" height="675" loading="lazy" decoding="async" /></a>}<div class="gc-cardbody"><h3>{c.name}</h3><p>{c.street}, {c.postalCode} {c.city}</p><p><a href={en?enLocationPath(c.id):cardHref(c,'de')} data-zug-clinic={c.id}>{t('Praxis ansehen','View clinic')} →</a></p></div></article>)}</div><p class="gc-more-methods"><a href={hub}>{t('Zürich-Praxen vergleichen','Compare Zürich clinics')}</a> · <a href={dir}>{t('Alle bestehenden Standorte','All existing locations')}</a></p></section>
+  <section class="gc-section gc-soft"><div class="gc-wrap"><h2>{t('Häufige Fragen zu Akupunktur & TCM in Zug','Frequently asked questions about acupuncture & TCM in Zug')}</h2>{faqs.map(([q,a])=><details class="gc-faq"><summary>{q}</summary><p>{a}</p></details>)}</div></section>
+  <section class="gc-section gc-wrap"><h2>{t('Dein Interesse an TCM.ch Zug','Your interest in TCM.ch Zug')}</h2><p>{t('Hilf uns, den Bedarf besser einzuschätzen. Die Vormerkung ist keine Terminbuchung.','Help us understand local demand. Registering interest is not an appointment booking.')}</p><div class="gc-actions"><a class="gc-btn" href="#zug-interesse" data-zug-cta="interest">{t('Interesse anmelden','Register interest')}</a><a class="gc-btn gc-outline" href={dir}>{t('Bestehende Praxen entdecken','Explore existing clinics')}</a></div></section>
+</div>
+<style>
+.gc{color:#18212c;background:#fff;font-family:var(--font-sans,inherit);line-height:1.6}
+.gc-wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+.gc-hero{background:#e8f0fe;padding:104px 0 48px}
+.gc-hero-grid,.gc-interest-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;align-items:center}
+#goldkueste-kontakt{scroll-margin-top:95px}.gc-booking-card{min-width:0}.gc-booking-card :global(.inline-form-card){margin:0;max-width:none}.gc-booking-card :global(.ev-form){width:100%}
+.gc-hero-media{margin:0;overflow:hidden;border-radius:20px;background:#fff;border:1px solid #d8e4f4}.gc-hero-media img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}.gc-hero-media figcaption{font-size:12px;color:#505b69;padding:9px 14px}.gc h1 em{font-style:normal;color:var(--blue,#1a73e8)}
+.gc-proof{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px;font-size:14px}.gc-proof span{color:#155fc4;font-weight:800;margin-right:6px}.gc-media-link{display:block}.gc-card-actions{display:flex}.gc-card-actions .gc-btn{width:100%;font-size:14px}.gc-grid.gc-therapy-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.gc-therapy-grid .gc-card img{aspect-ratio:4/3}.gc-more-methods{margin-top:16px!important}
+.gc-crumb{font-size:13px;margin-bottom:24px}.gc a:not(.gc-btn){color:#155fc4;text-decoration:underline;text-underline-offset:3px}
+.gc-kicker{font-size:12px;text-transform:uppercase;font-weight:800;letter-spacing:.07em;color:#155fc4}
+.gc h1{font-size:clamp(34px,5vw,58px);line-height:1.1;letter-spacing:-.035em;margin:12px 0 18px;color:#18212c;font-weight:800}
+.gc h2{font-size:clamp(25px,3.2vw,36px);line-height:1.2;margin:9px 0 14px;font-weight:800}
+.gc h3{font-size:19px;line-height:1.35;margin:0 0 9px;font-weight:750}
+.gc p{margin:0 0 16px;max-width:75ch}.gc-lead{font-size:18px}
+.gc-actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 12px}
+.gc-btn{display:inline-flex;justify-content:center;align-items:center;text-align:center;padding:13px 20px;border-radius:12px;background:#1a73e8;color:#fff!important;font-weight:750;border:1px solid #1a73e8;text-decoration:none!important;cursor:pointer;font-size:15px;line-height:1.4}
+.gc-btn:hover{background:#155fc4}.gc-outline{background:white;color:#155fc4!important}.gc-outline:hover{background:#f4f8ff}
+.gc-note{font-size:13px;color:#505b69}.gc-formcard,.gc-card{background:#fff;border:1px solid #d8e4f4;border-radius:16px;overflow:hidden}
+.gc-formcard{padding:24px;box-shadow:0 8px 25px #142e5a12;scroll-margin-top:90px}.gc-formcard h2{font-size:25px}
+.gc-formcard form{display:grid;gap:10px}.gc-formcard label{font-size:14px;font-weight:650}.gc-formcard input[type=email],.gc-formcard select{width:100%;min-width:0;border:1px solid #aab8ca;border-radius:9px;background:#fff;color:#18212c;padding:12px;font:inherit}.gc-consent{display:flex;gap:9px;align-items:flex-start}.gc-consent input{margin-top:5px;flex:none}.gc-trap{position:absolute;left:-9999px;width:1px;height:1px}.gc-result{padding:12px;border:1px solid #aab8ca;border-radius:8px}.gc-btn:disabled{opacity:.65;cursor:wait}
+.gc-section{padding-top:48px;padding-bottom:48px}.gc-soft{background:#f5f8fd}.gc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}.gc-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.gc-cardbody{padding:20px}.gc-cardbody p{font-size:15px}.gc-callout{border-left:3px solid #1a73e8;margin-top:25px;padding:12px 20px;background:white}.gc-chips{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 28px}.gc-chips a{padding:8px 14px;background:white;border:1px solid #d8e4f4;border-radius:24px}.gc-faq{border-bottom:1px solid #d8e4f4;padding:16px 0}.gc-faq summary{cursor:pointer;font-weight:700}.gc-faq p{margin:12px 0 0}
+.gc-regional [hidden]{display:none!important}.gc-regional>label,.gc-regional legend{display:block;font-weight:750;font-size:15px;margin:10px 0 8px}.gc-regional>select{width:100%;min-width:0;padding:13px 12px;border:1px solid #aab8ca;background:#fff;color:#18212c;border-radius:9px;font:inherit}.gc-regional fieldset{min-width:0;margin:18px 0;padding:0;border:0}.gc-choice{display:flex;gap:10px;align-items:flex-start;padding:13px;margin:8px 0;border:1px solid #d8e4f4;border-radius:10px;cursor:pointer}.gc-choice:has(input:checked){border-color:#1a73e8;background:#e8f0fe}.gc-choice input{flex:none;margin-top:5px}.gc-choice small{display:block;font-size:13px;font-weight:400;color:#505b69}.gc-booking-card{margin-top:16px}.gc-regional #gc-wait-panel{margin-top:16px}
+.gc :focus-visible{outline:3px solid #155fc4;outline-offset:3px}
+@media(max-width:820px){.gc-hero-grid,.gc-interest-grid{grid-template-columns:1fr;gap:22px}.gc-hero-media img{aspect-ratio:3/2}.gc-interest-copy .gc-proof{margin-bottom:0}.gc-grid,.gc-grid.gc-therapy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gc-hero{padding-top:88px}.gc-section{padding-block:36px}}
+@media(max-width:520px){.gc-wrap{width:calc(100% - 32px)}.gc-grid{grid-template-columns:1fr}.gc-grid.gc-location-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;gap:12px}.gc-location-grid>.gc-card{flex:0 0 84%;min-width:0;scroll-snap-align:start}.gc-location-grid>.gc-card .gc-cardbody{padding:15px}.gc-therapy-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gc-therapy-grid .gc-cardbody{padding:12px}.gc-therapy-grid h3{font-size:16px}.gc-therapy-grid p{font-size:13px}.gc-formcard{padding:18px}.gc-actions .gc-btn{width:100%}.gc-lead{font-size:16px}}
+
+#zug-interesse,#zug-praxen{scroll-margin-top:100px}
+.zug-team{grid-template-columns:repeat(4,minmax(0,1fr))}
+.zug-steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+.zug-portrait{display:grid;place-items:center;aspect-ratio:1;overflow:hidden;background:#e8f0fe;font-size:32px;font-weight:800}
+.zug-portrait img{width:100%;height:100%;aspect-ratio:1;object-fit:cover;object-position:center 25%}
+.zug-funnel .gc-cardbody p:last-child{margin-bottom:0}
+@media(max-width:820px){.zug-team,.zug-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.zug-team{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:10px}.zug-team>.gc-card{flex:0 0 72%;scroll-snap-align:start;min-width:0}.zug-steps{grid-template-columns:1fr}}
+</style>
+<script is:inline>
+(function(){
+  var form=document.getElementById('zug-interest-form');if(!form)return;
+  var en=form.dataset.lang==='en',btn=form.querySelector('button'),result=form.querySelector('.gc-result'),place=form.querySelector('[name="gemeinde"]'),started=false;
+  function track(event,fields){window.dataLayer=window.dataLayer||[];window.dataLayer.push(Object.assign({event:event,lang:en?'en':'de',page_path:location.pathname,region:'zug'},fields||{}));}
+  function say(de,english){result.textContent=en?english:de;result.hidden=false;}
+  btn.disabled=false;
+  form.addEventListener('focusin',function(){if(!started){started=true;track('zug_interesse_start');}});
+  place.addEventListener('change',function(){if(place.value)track('zug_interesse_ort',{municipality:place.value});});
+  document.querySelectorAll('[data-zug-cta]').forEach(function(a){a.addEventListener('click',function(){track('zug_interesse_click');});});
+  document.querySelectorAll('[data-zug-clinic]').forEach(function(a){a.addEventListener('click',function(){track('zug_bestandspraxis_click',{clinic:a.dataset.zugClinic});});});
+  form.addEventListener('submit',async function(e){
+    e.preventDefault();if(btn.disabled||!form.reportValidity())return;
+    var fd=new FormData(form),token=String(fd.get('cf-turnstile-response')||'');
+    if(String(fd.get('website')||'').trim())return;
+    if(!token){say('Bitte bestätige die Sicherheitsabfrage.','Please complete the security check.');return;}
+    var municipality=place.value;btn.disabled=true;place.disabled=true;result.hidden=true;
+    try{
+      var response=await fetch('/api/anfrage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:String(fd.get('email')||'').trim(),standort:'Zug – '+municipality,quelle:form.dataset.source,quelle_detail:municipality,lang:en?'en':'de',consent:fd.get('consent')==='on'?'yes':'',website:String(fd.get('website')||''),turnstileToken:token})});
+      var data=await response.json();if(!response.ok||data.ok!==true)throw new Error('request_failed');
+      track('zug_interesse_senden',{municipality:municipality});
+      say('Danke! Dein Interesse wurde erfasst. Es ist kein Termin gebucht.','Thank you! Your interest has been registered. No appointment has been booked.');
+      Array.from(form.elements).forEach(function(el){el.disabled=true;});
+    }catch(err){
+      say('Senden fehlgeschlagen. Bitte erneut versuchen oder an termine@tcm.ch schreiben.','Sending failed. Please retry or email termine@tcm.ch.');
+      btn.disabled=false;place.disabled=false;
+      if(window.turnstile)try{window.turnstile.reset(form.querySelector('.cf-turnstile'));}catch(e){}
+    }
+  });
+})();
+</script>
