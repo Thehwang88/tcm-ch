@@ -5496,14 +5496,10 @@ a.team-card--link:hover .team-cta svg{transform:translateX(2px)}
    Geschuetzt/unberuehrt: /standorte/st-gallen/ (hlsg), /akupunktur-tcm-zuerich/ (akzh), 11 Flagship-Standorte, Hub.
    docs/design-system.md §18. */
 .city-scope{--green-mint:var(--brand-tint);--green-mid:rgba(2,11,16,.12);--green-dark:var(--brand-ink);--green:var(--brand-black);--blue:var(--brand-black);--blue-dark:var(--brand-black);--blue-light:var(--brand-tint)}
-/* Primaer-CTA ausserhalb des Heros: Mint-Pille wie #page-massage */
-.city-scope .btn-primary:not(#w2){background:var(--brand)!important;color:var(--brand-black)!important}
-.city-scope .btn-primary:not(#w2):hover{background:#14C97A!important;color:var(--brand-black)!important}
-.city-scope .btn-primary:not(#w2):focus-visible{outline:3px solid rgba(2,11,16,.55);outline-offset:3px}
-/* Im Mint-Hero bleibt der Primaer-CTA Rich Black (2C-2); die generische .city-scope-Regel oben darf ihn nicht ueberstimmen */
-.city-scope .msg-hero .msg-hero-ctas .btn-primary:not(#w2){background:var(--brand-black)!important;color:#fff!important}
-.city-scope .msg-hero .msg-hero-ctas .btn-primary:not(#w2):hover{background:#1f2a30!important;color:#fff!important}
-.city-scope .msg-hero .msg-hero-ctas .btn-primary:not(#w2):focus-visible{outline:3px solid #fff!important;outline-offset:3px}
+/* Primaer-CTA im Hero und darunter: Buchungsblau wie auf der Startseite (tokens.css) */
+.city-scope .btn-primary:not(#w2){background:var(--tcm-primary)!important;color:#fff!important}
+.city-scope .btn-primary:not(#w2):hover{background:var(--tcm-primary-hover)!important;color:#fff!important}
+.city-scope .btn-primary:not(#w2):focus-visible{outline:3px solid var(--tcm-ink)!important;outline-offset:3px}
 /* msg-Hero ohne .msg-page-Wrapper (akupunktur-tcm-basel, basel/kosten): gleiche Mint-Flaeche wie 2C-2 */
 .city-scope > .section.msg-hero{background:var(--brand);border-bottom:1px solid rgba(2,11,16,.12);padding:clamp(40px,5vw,72px) 0 clamp(36px,4.5vw,64px)}
 /* akz-Hero (Kosten St. Gallen/Frauenfeld/Kreuzlingen/Luzern/Zuerich, Akupunktur St. Gallen) → Concrete-Hero wie Beschwerden/Wissen */
