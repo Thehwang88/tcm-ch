@@ -69,7 +69,7 @@ const team = locationTeamHtml(id,name)
   <div class="lsr-inner"><div class="lsr-left">
    <span class="lsr-eyebrow">{clinic.betreiber ? clinic.betreiber.name+' · Partner practice in the TCM.ch network' : 'TCM.ch clinic · '+name}</span>
    <h1 class="lsr-h1">Acupuncture &amp; TCM in <em>{name}</em></h1>
-   <p class="lsr-lead"><span class="lsr-lead-d">{content.lead}</span><span class="lsr-lead-m">{street} · {postalCode} {city}</span></p>
+   <p class="lsr-lead"><span class="lsr-lead-d">{content.lead}</span><span class="lsr-lead-m">{content.leadMobile ?? content.lead}</span></p>
    <div class="lsr-ctas"><a class="lsr-btn-primary tcm-btn tcm-btn--primary tcm-btn--hero" href="#appointment" data-en-wish="checkin">Free 30-min consultation ⚡️</a><a class="lsr-btn-ghost tcm-btn tcm-btn--outline tcm-btn--hero lsr-d" href="#appointment">Discuss your concerns</a><a class="lsr-btn-ghost tcm-btn tcm-btn--outline tcm-btn--hero lsr-m" href={wa} target="_blank" rel="noopener noreferrer">Message on WhatsApp</a></div>
    <p class="lsr-quick"><a href={tel}>Call</a><span class="lsr-d" aria-hidden="true">·</span><a class="lsr-d" href={wa} target="_blank" rel="noopener noreferrer">WhatsApp</a><span aria-hidden="true">·</span><a href="#sg-standort">Directions</a></p>
    <ul class="lsr-usp"><li><span class="lsr-check" aria-hidden="true">✓</span>EMR/ASCA recognition, practitioner-specific</li><li><span class="lsr-check" aria-hidden="true">✓</span>{street}, {postalCode} {city}</li><li><span class="lsr-check" aria-hidden="true">✓</span>Personal appointment coordination in English</li></ul>

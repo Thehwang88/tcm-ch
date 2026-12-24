@@ -8,6 +8,8 @@ export interface LocationFaq { q: string; a: string }
 export interface LocationContent {
   /** Hero lead (plain, 1 sentence) + sub (facts: address, partner, status). */
   lead: string;
+  /** Short mobile lead (Zürich mirror). No street address in lead/sub/caption: the hero already shows it once. */
+  leadMobile?: string;
   sub: string;
   /** "About this clinic" paragraphs (HTML allowed for EN internal links). */
   about: string[];
@@ -15,7 +17,7 @@ export interface LocationContent {
   area?: string;
   faqs: LocationFaq[];
   /** Hero image override (DE asset reuse). Falls back to standorte.ts hero or locationImages. */
-  hero?: { src: string; alt: string; caption: string; symbolic?: boolean };
+  hero?: { src: string; alt: string; caption?: string; symbolic?: boolean };
   /** Curated nearby EN location slugs (DE nearby filtered to clinics with an EN page). */
   nearby?: string[];
   /** Independent partner clinic without a betreiber record in locations.ts (display label only; schema unchanged). */
@@ -36,7 +38,7 @@ const BOOK_FAQ = (name: string): LocationFaq => ({
 
 export const locationContent: Record<string, LocationContent> = {
   basel: {
-    lead: 'Our Basel clinic at Steinenvorstadt 73, in the middle of the city centre: the same approach and the same methods as at our other locations.',
+    lead: 'Our Basel clinic in the middle of the city centre: the same approach and the same methods as at our other locations.',
     sub: 'Reimbursement may be available through supplementary insurance, depending on your policy. Requests are welcome in English or German.',
     about: [
       'Our clinic for acupuncture and traditional Chinese medicine in Basel is at Steinenvorstadt 73. Treatment follows the same principle as at every TCM.ch location: plenty of time per appointment and a clear diagnostic process.',
@@ -59,7 +61,7 @@ export const locationContent: Record<string, LocationContent> = {
 
   kreuzlingen: {
     lead: 'Personal TCM that takes you seriously.',
-    sub: 'Praxis Hwang at Romanshornerstrasse 1 is a partner practice in the TCM.ch network. We coordinate your request through TCM.ch.',
+    sub: 'Praxis Hwang is a partner practice in the TCM.ch network. We coordinate your request through TCM.ch.',
     about: [
       'If you are looking for TCM in Kreuzlingen, you will find Praxis Hwang at Romanshornerstrasse 1, a partner practice in the TCM.ch network. Praxis Hwang runs the practice; TCM.ch is the network behind it. You request appointments through TCM.ch, we coordinate the request and answer questions about costs and insurance.',
       'The range includes acupuncture, Tuina, cupping, gua sha, moxibustion, electroacupuncture and individually composed herbal prescriptions. A TCM practice is only as good as the people in it; the practitioners\' public register entries are linked on the German page.',
@@ -78,7 +80,7 @@ export const locationContent: Record<string, LocationContent> = {
 
   frauenfeld: {
     lead: 'Time to listen before we treat.',
-    sub: 'Praxis Hwang at Rheinstrasse 25 is a partner practice in the TCM.ch network: practitioners trained and experienced in Switzerland and South Korea. We coordinate your request through TCM.ch.',
+    sub: 'Praxis Hwang is a partner practice in the TCM.ch network: practitioners trained and experienced in Switzerland and South Korea. We coordinate your request through TCM.ch.',
     about: [
       'Acupuncture in Frauenfeld: Praxis Hwang at Rheinstrasse 25 is a partner practice in the TCM.ch network. Alongside acupuncture, the range includes Tuina, cupping, gua sha, moxibustion, electroacupuncture, medical massage and individually composed herbal prescriptions.',
       'Praxis Hwang runs the practice; TCM.ch is the network behind it. You request appointments through TCM.ch, we coordinate the request and answer questions about costs and insurance. Treatment takes place at Rheinstrasse 25 in Frauenfeld.',
@@ -138,7 +140,7 @@ export const locationContent: Record<string, LocationContent> = {
       { q: 'Can I book an appointment at Münzgasse 2?', a: 'Whether and from when appointments are possible at Münzgasse 2 has not been confirmed. We are happy to take your request anyway and suggest a suitable practice in Winterthur, for example at Marktgasse 78.' },
       { q: 'How can I check insurance reimbursement?', a: INSURANCE },
     ],
-    hero: { src: '/images/standort-winterthur-muenzgasse.jpg', alt: 'TCM.ch practice Winterthur Münzgasse', caption: 'Münzgasse 2, Winterthur' },
+    hero: { src: '/images/standort-winterthur-muenzgasse.jpg', alt: 'TCM.ch practice Winterthur Münzgasse' },
     nearby: ['winterthur-marktgasse', 'frauenfeld'],
   },
 
@@ -156,7 +158,7 @@ export const locationContent: Record<string, LocationContent> = {
       { q: 'How can I check insurance reimbursement?', a: INSURANCE },
       { q: 'How do we plan follow-up visits?', a: SESSIONS },
     ],
-    hero: { src: '/images/standort-winterthur.webp', alt: 'TCM.ch practice Winterthur Marktgasse', caption: 'Marktgasse 78, Winterthur' },
+    hero: { src: '/images/standort-winterthur.webp', alt: 'TCM.ch practice Winterthur Marktgasse' },
     nearby: ['winterthur-muenzgasse', 'frauenfeld', 'zuerich-oerlikon'],
   },
 
@@ -178,7 +180,8 @@ export const locationContent: Record<string, LocationContent> = {
   },
 
   'zuerich-oerlikon': {
-    lead: 'Acupuncture and TCM in Zürich North: our clinic at Ohmstrasse 14, near Oerlikon station.',
+    lead: 'Acupuncture and TCM in Zürich North: our clinic near Oerlikon station.',
+    leadMobile: 'In Zürich North, near Oerlikon station.',
     sub: 'First consultation, TCM assessment and a clear treatment plan. Requests are welcome in English or German.',
     about: [
       'TCM.ch Oerlikon is at Ohmstrasse 14, 8050 Zürich, near Oerlikon station. We treat with acupuncture, cupping, Tuina massage, Chinese herbal medicine and further TCM methods; which of them make sense for you is decided at the first consultation.',
@@ -191,12 +194,13 @@ export const locationContent: Record<string, LocationContent> = {
       { q: 'Does health insurance cover the treatment in Oerlikon?', a: INSURANCE },
       { q: 'How do we plan follow-up visits?', a: SESSIONS },
     ],
-    hero: { src: '/images/standort-oerlikon.png', alt: 'TCM.ch clinic Zürich Oerlikon', caption: 'Ohmstrasse 14, Zürich Oerlikon' },
+    hero: { src: '/images/standort-oerlikon.png', alt: 'TCM.ch clinic Zürich Oerlikon' },
     nearby: ['zuerich-bahnhofstrasse', 'zuerich-hoengg', 'winterthur-marktgasse'],
   },
 
   'zuerich-bahnhofstrasse': {
-    lead: 'Acupuncture and TCM in Zürich city centre: our clinic at Bahnhofstrasse 37, first floor.',
+    lead: 'Acupuncture and TCM in Zürich city centre: our clinic on Bahnhofstrasse, first floor.',
+    leadMobile: 'In Zürich city centre, first floor.',
     sub: 'An appointment in the centre, with time for case history and assessment. Requests are welcome in English or German.',
     about: [
       'TCM.ch Bahnhofstrasse is at Bahnhofstrasse 37, 8001 Zürich, on the first floor (1. OG). At the ground-floor entrance, TCM.ch is not yet listed on the building directory: please look for "Medthera", a shared practice. On the first floor you will find TCM.ch on the practice door.',
@@ -214,7 +218,7 @@ export const locationContent: Record<string, LocationContent> = {
 
   'st-gallen': {
     lead: 'Acupuncture and TCM in the centre of St. Gallen, with time for a thorough assessment.',
-    sub: 'Our clinic at Oberer Graben 22 in the city centre. Requests are welcome in English or German.',
+    sub: 'Our clinic is in the city centre. Requests are welcome in English or German.',
     about: [
       'Our St. Gallen clinic at Oberer Graben 22 lies in the city centre; the Oberer Graben bus stop is right outside. We offer acupuncture, cupping, Tuina massage, Chinese herbal medicine and related methods. Practitioner recognition (EMR/ASCA) is checked for you before the first appointment.',
     ],
@@ -225,13 +229,13 @@ export const locationContent: Record<string, LocationContent> = {
       { q: 'How can I check insurance reimbursement?', a: INSURANCE },
       { q: 'How do we plan follow-up visits?', a: SESSIONS },
     ],
-    hero: { src: '/images/standort-stgallen.jpg', alt: 'TCM.ch clinic St. Gallen', caption: 'Oberer Graben 22, St. Gallen' },
+    hero: { src: '/images/standort-stgallen.jpg', alt: 'TCM.ch clinic St. Gallen' },
     nearby: ['rorschach', 'wil', 'kreuzlingen'],
   },
 
   bottighofen: {
     lead: 'TCM Pelican in Bottighofen: an independent partner clinic in the TCM.ch network, on Lake Constance near Kreuzlingen.',
-    sub: 'Hauptstrasse 34, 8598 Bottighofen. TCM Pelican is an independent practice; TCM.ch coordinates your request.',
+    sub: 'TCM Pelican is an independent practice; TCM.ch coordinates your request.',
     about: [
       'TCM Pelican at Hauptstrasse 34 in Bottighofen is an independent practice and partner clinic in the TCM.ch network, on the Swiss shore of Lake Constance near Kreuzlingen. Acupuncture and Tuina are offered by an EMR-recognised naturopathic practitioner with the OdA certificate in Traditional Chinese Medicine. You request appointments through TCM.ch or directly with the practice.',
     ],
@@ -243,7 +247,7 @@ export const locationContent: Record<string, LocationContent> = {
       { q: 'How can I check insurance reimbursement?', a: INSURANCE },
     ],
     partnerClinic: 'TCM Pelican',
-    hero: { src: '/images/bottighofen-hero.webp', alt: 'TCM Pelican practice in Bottighofen', caption: 'Hauptstrasse 34, Bottighofen' },
+    hero: { src: '/images/bottighofen-hero.webp', alt: 'TCM Pelican practice in Bottighofen', caption: 'TCM Pelican, Bottighofen' },
     nearby: ['kreuzlingen', 'frauenfeld', 'rorschach'],
   },
 
@@ -264,7 +268,7 @@ export const locationContent: Record<string, LocationContent> = {
   },
 
   bern: {
-    lead: 'Our TCM.ch Bern clinic is open at Marktgasse 50, 3011 Bern, in the Old Town.',
+    lead: 'Our TCM.ch Bern clinic is open in the Old Town.',
     sub: 'Acupuncture and Traditional Chinese Medicine in central Bern. Request your appointment directly; we reply with an available time.',
     about: [
       'Our clinic for acupuncture and traditional Chinese medicine in Bern is at Marktgasse 50, 3011 Bern. We offer acupuncture, Tuina, cupping and Chinese herbal therapy, with an individual assessment before treatment. Send your appointment request through the form or contact us by phone or WhatsApp.',
