@@ -5514,6 +5514,15 @@ a.team-card--link:hover .team-cta svg{transform:translateX(2px)}
 .city-scope .akz-hero .sg-crumb a{color:rgba(2,11,16,.72)!important;font-weight:600}
 .city-scope .akz-hero .sg-crumb a:hover{color:var(--brand-black)!important;text-decoration:underline;text-decoration-color:var(--brand);text-decoration-thickness:2px;text-underline-offset:3px}
 .city-scope .akz-hero-img{border-radius:24px;box-shadow:0 24px 60px rgba(2,11,16,.12)}
+/* Stadt-Heros (Massage, Kosten, Akupunktur [Stadt], in der Nähe): Titelgrösse und Laufweite wie der Startseiten-Hero, nur Desktop */
+@media(min-width:1024px){
+  .city-scope .msg-hero .msg-h1{font-size:clamp(42px,4.4vw,68px);line-height:1.02;letter-spacing:-.03em;margin:0 0 22px}
+  .city-scope .msg-hero .msg-lead{line-height:1.55;max-width:480px;color:var(--brand-black);margin:0 0 28px}
+  .city-scope .section h1.section-title:not(#w2){font-size:clamp(42px,4.4vw,68px);line-height:1.02;letter-spacing:-.03em;max-width:900px;margin-bottom:22px!important;text-wrap:balance}
+  .city-scope :is(.msg-h1,h1.section-title) em{white-space:nowrap}
+  .city-scope .section .akz-hero-grid h1.section-title:not(#w2){font-size:clamp(40px,3.9vw,60px)}
+  .city-scope .akz-hero-grid h1.section-title em{white-space:normal}
+}
 .city-scope .akz-trust{color:var(--mid)}
 .city-scope .akz-trust b{color:var(--brand-black)}
 .city-scope .akz-table th{background:var(--brand-surface);color:var(--brand-black)}

@@ -359,6 +359,15 @@ html[lang="en"] #mainNav :is(.nav-cta, .nav-lang, .nav-menu-btn, .nav-phone, .na
   html[lang="en"] .ev-hero--split[data-hero="detail"] .ev-hero__inner { min-height: max(min(600px, 66vh), clamp(560px, calc(var(--hero-detail) - var(--en-header-h, 76px)), 720px)); }
 }
 
+/* Location + city heroes: same type and left edge as the homepage hero (= DE src/styles/location-hero.css), desktop only. */
+@media (min-width: 1024px) {
+  html[lang="en"] .ev-hero--split:is([data-hero="location"],[data-hero="city"]) .ev-hero__copy { padding: clamp(28px,3vw,44px) clamp(24px,3vw,48px) clamp(28px,3vw,44px) max(40px, calc((100vw - var(--max)) / 2)); }
+  html[lang="en"] .ev-hero--split:is([data-hero="location"],[data-hero="city"]) .ev-eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .18em; color: var(--brand-black); margin: 0 0 18px; }
+  html[lang="en"] .ev-hero--split:is([data-hero="location"],[data-hero="city"]) h1 { font-size: clamp(42px,4.4vw,68px); line-height: 1.02; max-width: none; margin: 0 0 22px; }
+  html[lang="en"] .ev-hero--split:is([data-hero="location"],[data-hero="city"]) .ev-lead { font-size: 18px; line-height: 1.55; color: var(--brand-black); max-width: 480px; margin: 0 0 14px; }
+  html[lang="en"] .ev-hero--split:is([data-hero="location"],[data-hero="city"]) .ev-ctas .ev-btn { padding: 0 20px; }
+}
+
 /* ── Clinical lead, network-wide (src/data/clinical-lead.ts); DE pair: .cl-lead* in public/home.css ── */
 html[lang="en"] .ev-clead-sec { padding-top: 0; }
 html[lang="en"] .ev-clead { display: grid; grid-template-columns: 120px 1fr; gap: 24px; align-items: center; }

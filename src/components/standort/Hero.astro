@@ -3,6 +3,7 @@ import type { Standort } from '../../data/standorte';
 import { waHref } from '../../data/standorte';
 import { heroVideo, isSymbolbild } from '../../data/hero-video';
 import HeroMedia from './HeroMedia.astro';
+import '../../styles/location-hero.css';
 // SG-Vorlage: Reihenfolge wie der St.-Galler Hero (Vertrauenspunkte vor den Buttons), Hauptbutton springt zur
 // Anfragebox direkt unter dem Hero (#anfrage-box), Beschriftung nach Betriebsstatus.
 const { data } = Astro.props as { data: Standort };
