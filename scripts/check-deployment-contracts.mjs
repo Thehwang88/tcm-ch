@@ -39,6 +39,7 @@ const mustExist = [
   'dist/index.html',
   'dist/kontakt/index.html',
   'dist/standorte/index.html',
+  'dist/akupunktur-goldkueste/index.html',
   'dist/standorte/bern/index.html',
   'dist/standorte/st-gallen/index.html',
   'dist/en/locations/index.html',
@@ -53,6 +54,12 @@ if (existsSync('dist/standorte/index.html')) {
     'Rendered secondary location rows match additionalIds');
   assert(hub.includes(otherIds.length + ' Standorte anzeigen'),
     'Rendered disclosure count matches additionalIds');
+  const disclosure = hub.match(/<details\b[^>]*id="standorte-weitere"[^>]*>[\s\S]*?<\/details>/)?.[0] ?? '';
+  const goldkueste = [...disclosure.matchAll(/<a\b[^>]*class="std-partner-row"[^>]*>[\s\S]*?<\/a>/g)]
+    .map(m => m[0]).filter(row => row.includes('href="/akupunktur-goldkueste/"'));
+  assert(goldkueste.length === 1 && goldkueste[0].includes('Goldküste (Küsnacht &amp; Zollikon)') &&
+         goldkueste[0].includes('In Prüfung') && !/openContactForm|#standorte-anfrage|tel:|data-pick/.test(goldkueste[0]),
+    'Goldküste appears exactly once in the additional locations disclosure as a planning-only link');
 }
 if (existsSync('dist/kontakt/index.html')) {
   const contact = read('dist/kontakt/index.html');
