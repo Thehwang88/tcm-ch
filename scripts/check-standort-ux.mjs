@@ -56,5 +56,16 @@ for (const p of [...pages, 'dist/index.html', 'dist/kontakt/index.html', 'dist/t
   else if (href) ok(href === '/kontakt/#formular' && existsSync('dist/kontakt/index.html') && readFileSync('dist/kontakt/index.html','utf8').includes('id="formular"'), label + ': Kontakt-Fallback existiert');
 }
 
+console.log('4. Hero: Adresse genau einmal (DE + EN, automatisch für jede Standortseite)');
+for (const root of ['dist/standorte', 'dist/en/locations']) for (const d of readdirSync(root)) {
+  const f = `${root}/${d}/index.html`; if (!existsSync(f)) continue;
+  const s = readFileSync(f, 'utf8'); const street = /"streetAddress":"([^"]+)"/.exec(s)?.[1].split(',')[0];
+  const h = s.indexOf('<h1'); if (h < 0) continue;
+  // Hero.astro: .std-hero-detail ist auf allen Breiten ausgeblendet; .std-hero-mobile-address ersetzt mobil die Desktop-Zeile .std-hero-note (nie beide sichtbar).
+  const hero = s.slice(s.lastIndexOf('<section', h), s.indexOf('</section>', h)).replace(/<!--[\s\S]*?-->|<p class="[^"]*(?:std-hero-mobile-address|std-hero-detail)[^"]*"[\s\S]*?<\/p>/g, '').replace(/<[^>]+>/g, ' ');
+  const n = street ? hero.split(street).length - 1 : 0;
+  ok(!street || n === 1, `${f.slice(4, -10)}: ${street ? `«${street}» ${n}× im Hero` : 'keine bestätigte Adresse im Schema'}`);
+}
+
 console.log(fails ? `\n${fails} Fehler` : '\nStandort-UX-Gate: 0 Fehler');
 process.exit(fails ? 1 : 0);

@@ -52,7 +52,7 @@ const preselect = PLANNED_PRESELECT[id] ?? name;
 // ── Hero image: DE asset reuse (locations-content override → standorte.ts hero → locationImages) ──
 const deSymbolic = de ? /\/(hero-main\.webp|basel-reception\.webp)$/.test(de.hero.image) : true;
 const hero = content.hero
-  ?? (de ? { src: de.hero.image, alt: deSymbolic ? 'Illustrative image: treatment at a TCM.ch clinic' : `TCM.ch clinic ${name}`, caption: deSymbolic ? 'Illustrative image' : `${street}, ${city}`, symbolic: deSymbolic } : undefined)
+  ?? (de ? { src: de.hero.image, alt: deSymbolic ? 'Illustrative image: treatment at a TCM.ch clinic' : `TCM.ch clinic ${name}`, caption: deSymbolic ? 'Illustrative image' : undefined, symbolic: deSymbolic } : undefined)
   ?? (locationImages[id] ? { ...locationImages[id], caption: 'Illustrative image', symbolic: true } : undefined);
 
 // ── Therapies / conditions offered here (DE slugs → EN pages; DE-only conditions link to the DE page, labelled) ──

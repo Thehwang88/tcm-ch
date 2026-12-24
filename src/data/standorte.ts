@@ -18,7 +18,8 @@ export interface Standort {
   titelZusatz?: string;
   /** Per-slug SEO overrides; fallback is the generic pattern in [slug].astro / Hero.astro. */
   seo?: { title?: string; description?: string; h1?: string; schemaName?: string };
-  hero: { banner: string; lead: string; sub: string; image: string; imageAlt?: string; locationHook: string; eyebrow?: string };
+  /** lead/leadMobil ohne Strasse+Hausnummer: die Adresse steht im Hero genau einmal (HeroSg: Häkchenliste, Hero: Adresszeile). */
+  hero: { banner: string; lead: string; leadMobil?: string; sub: string; image: string; imageAlt?: string; locationHook: string; eyebrow?: string };
   nap: {
     strasse: string;
     plz: string;
@@ -116,7 +117,8 @@ const ZH_BAHNHOFSTRASSE_NACH_VERTRAG: Standort = {
     },
     "hero": {
       "banner": "Standort Zürich Bahnhofstrasse",
-      "lead": "Akupunktur und TCM mitten in Zürich City: unsere Praxis an der Bahnhofstrasse 37, im 1. OG.",
+      "lead": "Akupunktur und TCM mitten in Zürich City: unsere Praxis an der Bahnhofstrasse, im 1. OG.",
+      "leadMobil": "Mitten in Zürich City, im 1. OG.",
       "sub": "Ein Termin im Zentrum, mit Zeit für Anamnese und Diagnostik. Was deine Zusatzversicherung übernimmt, prüfen wir vorher.",
       "image": "/images/hero-main.webp",
       "locationHook": "Bahnhofstrasse 37, 1. OG · 8001 Zürich"
@@ -208,7 +210,8 @@ export const standorte: Record<string, Standort> = {
     },
     hero: {
       banner: 'Standort Bern · Marktgasse 50',
-      lead: 'Willkommen in unserer TCM.ch Praxis an der Marktgasse 50, mitten in der Berner Altstadt.',
+      lead: 'Willkommen in unserer TCM.ch Praxis mitten in der Berner Altstadt.',
+      leadMobil: 'Mitten in der Berner Altstadt.',
       sub: 'Akupunktur und Traditionelle Chinesische Medizin direkt im Zentrum von Bern. Termine sind per Formular, Telefon oder WhatsApp anfragbar.',
       image: '/images/bern-marktgasse-logo-wall.avif',
       imageAlt: 'Visualisierung: original TCM.ch Logo auf einer Wand – kein tatsächliches Foto der Praxis Bern',
@@ -269,7 +272,8 @@ export const standorte: Record<string, Standort> = {
     },
     hero: {
       banner: 'Standort Basel',
-      lead: 'Unsere Praxis an der Steinenvorstadt 73, mitten in der Basler Innenstadt: dasselbe Prinzip und dieselben Methoden wie an unseren übrigen Standorten.',
+      leadMobil: 'Mitten in der Basler Innenstadt.',
+      lead: 'Unsere Praxis mitten in der Basler Innenstadt: dasselbe Prinzip und dieselben Methoden wie an unseren übrigen Standorten.',
       sub: 'Abrechnung über die Zusatzversicherung, je nach Kasse und Modell. Anfragen sind auf Deutsch und Englisch möglich.',
       image: '/images/basel-reception.webp',
       imageAlt: 'Symbolbild: Empfangsbereich einer TCM.ch Praxis',
@@ -888,7 +892,8 @@ export const standorte: Record<string, Standort> = {
     },
     "hero": {
       "banner": "Standort Zürich Oerlikon",
-      "lead": "Akupunktur und TCM in Zürich Nord: unsere Praxis an der Ohmstrasse 14, beim Bahnhof Oerlikon.",
+      "lead": "Akupunktur und TCM in Zürich Nord: unsere Praxis beim Bahnhof Oerlikon.",
+      "leadMobil": "In Zürich Nord, beim Bahnhof Oerlikon.",
       "sub": "Erstgespräch, TCM-Diagnostik und ein klarer Behandlungsplan. Abgerechnet wird über die Zusatzversicherung, je nach Kasse und Modell.",
       "image": "/images/hero-main.webp",
       "locationHook": "Ohmstrasse 14 · 8050 Zürich Oerlikon"
