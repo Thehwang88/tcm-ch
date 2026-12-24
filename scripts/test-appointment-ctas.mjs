@@ -58,7 +58,7 @@ const helpers = () => {
       for (const el of document.querySelectorAll('a[href],button,[data-booking-sheet],[onclick*="openContactForm"]')) {
         if (el.closest('form,dialog,.scb-bar,.sticky-cta,.ib-sticky,#siteDrawer,[data-kf]') || !this.vis(el)) continue;
         const h = el.getAttribute('href') || '', oc = el.getAttribute('onclick') || '';
-        const local = h.startsWith('#') && h.length > 1, opens = el.hasAttribute('data-booking-sheet') || /openContactForm/.test(oc);
+        const local = h.startsWith('#') && h.length > 1 && h !== '#top', opens = el.hasAttribute('data-booking-sheet') || /openContactForm/.test(oc);
         const t = local && document.getElementById(h.slice(1));
         const toForm = !!t && this.forms().some((f) => t.contains(f) || (!t.querySelector('*') && t.closest('section')?.contains(f)));
         if (opens || toForm || (local && label.test(el.textContent))) { el.setAttribute('data-t', out.length); out.push({ i: out.length, text: el.textContent.trim().replace(/\s+/g, ' ').slice(0, 50), href: h, toForm: toForm || opens, opensForm: opens, wantsLoc: /openContactForm\([^)]*,\s*['"]/.test(oc) || !!el.getAttribute('data-booking-location') }); }
