@@ -9,7 +9,7 @@ const WA = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(en ? 'Hello
 const TEL = `tel:+${site.whatsapp}`;
 ---
 <div class="scb-bar" role="region" aria-label={en ? 'Contact' : 'Kontakt'}>
-  <a class="scb-primary" href={en ? '/en/contact/' : '/kontakt/'}>
+  <a class="scb-primary" href={en ? '/en/contact/' : '/kontakt/#formular'}>
     <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>{en ? '\nRequest an appointment\n' : '\nTermin anfragen\n'}</a>
   <div class="scb-row">
     <a class="scb-out" href={WA} target="_blank" rel="noopener" aria-label={en ? 'Ask on WhatsApp' : 'Per WhatsApp anfragen'}>
@@ -171,13 +171,34 @@ const TEL = `tel:+${site.whatsapp}`;
     // entfällt, damit er den Anchor nicht hijackt; bestehende WA-/Tel-Links (Tracking-Hooks) unverändert.
     var toOnedoc = sgPage && document.getElementById('online-buchen');
     if (primary && toOnedoc) {
-      primary.setAttribute('href', document.getElementById('termin') ? '#termin' : document.getElementById('kontakt') ? '#kontakt' : '#online-buchen');
+      primary.setAttribute('href', document.getElementById('offer-form') ? '#offer-form' : document.getElementById('termin') ? '#termin' : document.getElementById('kontakt') ? '#kontakt' : '#online-buchen');
     }
+    // Formular DIESER Seite über semantische Marker, nie über Reihenfolge/Position von Sektionen: gemeinsames Formular,
+    // EN-Formular (form.ev-form, Standort bereits vorgewählt), Warteliste geplanter Standorte (kein Termin-Versprechen).
+    var pageForm = function () { return document.querySelector('#home-contact-form, .inline-form-card') || document.querySelector('form.ev-form') || document.getElementById('warteliste'); };
+    var pf0 = primary && pageForm();
+    if (pf0 && pf0.id === 'warteliste') {
+      for (var wi = 0; wi < primary.childNodes.length; wi++) { var wn = primary.childNodes[wi]; if (wn.nodeType === 3 && wn.textContent.trim()) { wn.textContent = ' Auf die Warteliste '; break; } }
+    }
+    // Scroll unter den fixen Header mit einer Nachkorrektur, falls nachladende Inhalte das Ziel verschieben.
+    var toForm = function (el) {
+      var nav = document.getElementById('mainNav');
+      var y = function () { return Math.max(0, Math.min(Math.round(window.scrollY + el.getBoundingClientRect().top - (nav ? nav.offsetHeight : 64) - 12), document.documentElement.scrollHeight - window.innerHeight)); };
+      var smooth = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      var done = false, fix = function () { if (done) return; done = true; window.removeEventListener('scrollend', fix); if (Math.abs(y() - window.scrollY) > 2) window.scrollTo({ top: y(), behavior: 'instant' }); };
+      window.scrollTo({ top: y(), behavior: smooth ? 'smooth' : 'instant' });
+      window.addEventListener('scrollend', fix); setTimeout(fix, 1500);
+    };
     if (primary && !toOnedoc) primary.addEventListener('click', function (e) {
-      // No on-page contact form (e.g. wissen article) -> follow href to /kontakt/.
-      var form = document.querySelector('#home-contact-form, .inline-form-card');
+      // No on-page contact form (e.g. wissen article) -> follow href to the contact page form.
+      var form = pageForm();
       if (!form) return;
       e.preventDefault();
+      // Formular noch ausgeblendet (z. B. Goldküste vor der Ortswahl) → nächster sichtbarer Container mit der Auswahl.
+      var box = form; while (box && !box.getClientRects().length) box = box.parentElement;
+      if (box && box !== form) { toForm(box); return; }
+      // EN-Formular und Warteliste: kein deutscher Prefill, kein quelle-Feld (eigener Payload) – nur hinscrollen.
+      if (form.id === 'warteliste' || form.matches('form.ev-form') || form.querySelector('form.ev-form')) { toForm(form.querySelector('.kf') || form); return; }
       var ta = form.querySelector('textarea[name="anliegen"], textarea[name="behandlung"], textarea');
       if (ta && !ta.value.trim()) ta.value = 'Ich interessiere mich für einen Termin.';
       var f = form.querySelector('form') || form;
@@ -186,7 +207,7 @@ const TEL = `tel:+${site.whatsapp}`;
       h.value = location.pathname || '/';
       // Gemeinsames Kontaktformular: generische CTA (gültige Wahl bleibt, sonst Ersttermin), Ziel «Terminart wählen» bzw. Standortwahl.
       if (window.kfGoto && window.kfGoto(form)) return;
-      form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      toForm(form);
     });
 
     // Deutsche SG-Standortseite: Bar erst NACH der oberen Buchungsbox (deren tatsaechliches Ende, inkl. aufgeklappter
@@ -201,7 +222,7 @@ const TEL = `tel:+${site.whatsapp}`;
     var stdBox = !sgBox && /^\/standorte\/[a-z-]+\/?$/.test(location.pathname) && document.querySelector('[data-std-box-oben]');
     if (stdBox) sgBox = stdBox;
     if (sgBox) {
-      if (primary) primary.setAttribute('href', stdBox ? '#anfrage-box' : document.getElementById('termin') ? '#termin' : '#offer-form');
+      if (primary) primary.setAttribute('href', stdBox ? '#anfrage-box' : '#offer-form');
       var stops = [document.getElementById('kontakt'), document.getElementById('online-buchen')].filter(Boolean);
       var setVis = function (on) {
         if (bar.classList.contains('is-visible') !== on) bar.classList.toggle('is-visible', on);

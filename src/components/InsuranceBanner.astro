@@ -9,8 +9,10 @@
 interface Props {
   variant?: 'inline' | 'sticky';
   location?: string;
+  /** Anker des Anfrageformulars der Seite (geplante Standorte: #warteliste). */
+  target?: string;
 }
-const { variant = 'inline', location = '' } = Astro.props;
+const { variant = 'inline', location = '', target = '#anfrage' } = Astro.props;
 const loc = location ? ` data-location={location}` : '';
 ---
 {variant === 'inline' && (
@@ -28,8 +30,8 @@ const loc = location ? ` data-location={location}` : '';
           Keine ärztliche Verordnung nötig.
         </p>
         <div class="ib-actions">
-          <a href="#anfrage" class="ib-cta">Termin vereinbaren</a>
-          <a href="#anfrage" class="ib-help">Deckung unsicher? Wir prüfen das für dich.</a>
+          <a href={target} class="ib-cta">Termin vereinbaren</a>
+          <a href={target} class="ib-help">Deckung unsicher? Wir prüfen das für dich.</a>
         </div>
       </div>
     </div>
@@ -45,7 +47,7 @@ const loc = location ? ` data-location={location}` : '';
       </svg>
     </span>
     <div class="ib-sticky-text"><strong>Bis zu 90% rückerstattet</strong><span>EMR/ASCA, ohne Verordnung</span></div>
-    <a href="#anfrage" class="ib-sticky-cta">Termin</a>
+    <a href={target} class="ib-sticky-cta">Termin</a>
     <button type="button" class="ib-sticky-x" aria-label="Hinweis schliessen" data-ib-dismiss>&times;</button>
   </div>
 )}
