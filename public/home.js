@@ -8,7 +8,8 @@ var _reviewsOpen=false;
 
 function openContactForm(prefillBeschwerde, prefillStandort){
   var t = document.getElementById('home-contact-form') || document.querySelector('.inline-form-card');
-  if(!t) return;
+  // Seite ohne eigenes Formular (z. B. /therapien/): Kontaktseite statt toter Button.
+  if(!t){ location.href = /^\/en\//.test(location.pathname) ? '/en/contact/' : '/kontakt/' + (prefillStandort ? '?standort=' + encodeURIComponent(prefillStandort) : '') + '#formular'; return; }
   if(prefillStandort){
     var sel = t.querySelector('select[name="standort"]');
     // Gemeinsames Kontaktformular: dieselbe Auswahl-Logik wie kontakt-form.js (exakter value > Label > Standard-Ziel der ID),

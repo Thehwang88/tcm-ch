@@ -342,7 +342,7 @@ body.tcm-warm .kf .kf-opts .kf-opt--checkin:has(input:checked){
   background:transparent!important;color:#172A37!important;
   border:0!important;padding:0!important;margin:0 0 17px!important;
 }
-.kf[data-kf] .kf-h,.kf[data-kf] .kf-kopf .kf-h,
+.kf[data-kf] .kf-h,.kf[data-kf] .kf-kopf .kf-h,.kf-huelle .kf-kopf .kf-h:not(#w2),
 .kf-huelle .kf-kopf .inline-form-title:not(#w2):not(#w3):not(#w4){
   font:700 clamp(23px,2.2vw,29px)/1.23 var(--font-sans,'Figtree',system-ui,sans-serif)!important;
   color:#172A37!important;letter-spacing:-.035em!important;

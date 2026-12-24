@@ -10,7 +10,8 @@ const { lang } = Astro.props;
 const en = lang === 'en';
 const t = (de: string, english: string) => en ? english : de;
 const hub = en ? '/en/acupuncture-zurich/' : '/akupunktur-tcm-zuerich/';
-const booking = '#goldkueste-kontakt';
+// EN: direkt zur Karte mit Ortswahl + Formular (das DE-Formular richtet kontakt-form.js selbst aus).
+const booking = en ? '#goldkueste-interesse' : '#goldkueste-kontakt';
 const dir = en ? '/en/locations/' : '/standorte/';
 const areas = [
   {name:'Küsnacht', id:'kuesnacht', de:'Wohnst oder arbeitest du in Küsnacht? Für wiederkehrende Akupunkturtermine sind kurze Wege wichtig. Sag uns, ob du einen Standort im Ort bevorzugst oder heute nach Zürich fahren möchtest.', en:'Live or work in Küsnacht? Convenient travel matters for repeat acupuncture visits. Tell us whether you would prefer a clinic in town or are able to travel into Zürich now.'},

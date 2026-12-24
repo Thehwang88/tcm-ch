@@ -33,7 +33,11 @@ const langAria = isDe ? 'Switch to English' : 'Zur deutschen Seite wechseln';
 const langHreflang = isDe ? 'en' : 'de-CH';
 const drawerLangLabel = isDe ? 'English / EN' : 'Deutsch / DE';
 
-const ctaHref = isDe ? '/kontakt/' : '/en/contact/';
+// EN pages with their own booking form keep the visitor (and the preselected location) on the page, like DeHeader.
+const enLocalForm = /^\/en\/locations\/[^/]+\/?$/.test(currentPath) ? '#appointment'
+  : /^\/en\/acupuncture-zurich\/?$/.test(currentPath) ? '#zh-funnel'
+  : /^\/en\/acupuncture-gold-coast-zurich\/?$/.test(currentPath) ? '#goldkueste-interesse' : undefined;
+const ctaHref = isDe ? '/kontakt/' : (enLocalForm ?? '/en/contact/');
 const ctaLabel = isDe ? 'Jetzt Hilfe erhalten' : 'Request an appointment';
 const callLabel = isDe ? 'Anrufen' : 'Call';
 const drawerUtilLabel = isDe ? 'Für Fachpersonen / Zuweiser' : 'For professionals - referral form in German';
