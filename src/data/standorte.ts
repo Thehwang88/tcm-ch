@@ -112,7 +112,7 @@ const ZH_BAHNHOFSTRASSE_NACH_VERTRAG: Standort = {
     "seo": {
       "title": "TCM & Akupunktur Zürich Bahnhofstrasse | TCM.ch",
       "description": "Akupunktur und TCM in Zürich City: Bahnhofstrasse 37, 1. OG, Kreis 1. Hier findest du die Anfahrt und kannst einen Termin anfragen.",
-      "h1": "TCM.ch <em>Zürich Bahnhofstrasse</em> – TCM &amp; Akupunktur",
+      "h1": "Akupunktur &amp; TCM in <em>Zürich Bahnhofstrasse</em>",
       "schemaName": "TCM.ch Zürich Bahnhofstrasse"
     },
     "hero": {
@@ -273,7 +273,7 @@ export const standorte: Record<string, Standort> = {
     hero: {
       banner: 'Standort Basel',
       leadMobil: 'Mitten in der Basler Innenstadt.',
-      lead: 'Unsere Praxis mitten in der Basler Innenstadt: dasselbe Prinzip und dieselben Methoden wie an unseren übrigen Standorten.',
+      lead: 'Akupunktur und TCM mitten in der Basler Innenstadt, an der Steinenvorstadt.',
       sub: 'Abrechnung über die Zusatzversicherung, je nach Kasse und Modell. Anfragen sind auf Deutsch und Englisch möglich.',
       image: '/images/basel-reception.webp',
       imageAlt: 'Symbolbild: Empfangsbereich einer TCM.ch Praxis',
@@ -347,7 +347,7 @@ export const standorte: Record<string, Standort> = {
       sub: 'Die Praxis Hwang an der Romanshornerstrasse 1 ist Partnerpraxis im TCM.ch Netzwerk. Deine Anfrage koordinieren wir über TCM.ch.',
       image: '/img/standorte/kreuzlingen.webp',
       imageAlt: 'Praxis Hwang Kreuzlingen, Romanshornerstrasse 1',
-      locationHook: 'Praxis Hwang · Romanshornerstrasse 1, 8280 Kreuzlingen · Öffnungszeiten laut Praxis: Mo–Fr 7:30–19:30, Sa 7:30–16:30',
+      locationHook: 'Praxis Hwang · Romanshornerstrasse 1, 8280 Kreuzlingen',
     },
     nap: {
       strasse: 'Romanshornerstrasse 1',
@@ -414,7 +414,7 @@ export const standorte: Record<string, Standort> = {
       "sub": "Die Praxis Hwang an der Rheinstrasse 25 ist Partnerpraxis im TCM.ch Netzwerk: Therapeut:innen mit Ausbildung und Praxiserfahrung in der Schweiz und in Südkorea. Deine Anfrage koordinieren wir über TCM.ch.",
       "image": "/img/standorte/frauenfeld.webp",
       "imageAlt": "Praxis Hwang Frauenfeld, Rheinstrasse 25",
-      "locationHook": "Praxis Hwang · Rheinstrasse 25, 8500 Frauenfeld · Öffnungszeiten laut Praxis: Mo–Fr 7:30–19:30, Sa 7:30–16:30"
+      "locationHook": "Praxis Hwang · Rheinstrasse 25, 8500 Frauenfeld"
     },
     "nap": {
       "strasse": "Rheinstrasse 25",
@@ -887,7 +887,7 @@ export const standorte: Record<string, Standort> = {
     "seo": {
       "title": "TCM Oerlikon – Akupunktur in Zürich Oerlikon | TCM.ch",
       "description": "TCM.ch Oerlikon an der Ohmstrasse 14, 8050 Zürich: Akupunktur, Tuina und TCM für Oerlikon und Zürich Nord. EMR-/ASCA-anerkannt, Termin direkt anfragen.",
-      "h1": "TCM.ch <em>Oerlikon</em> – TCM &amp; Akupunktur",
+      "h1": "Akupunktur &amp; TCM in <em>Zürich Oerlikon</em>",
       "schemaName": "TCM.ch Zürich Oerlikon"
     },
     "hero": {
