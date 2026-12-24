@@ -58,7 +58,7 @@ const helpers = () => {
       for (const el of document.querySelectorAll('a[href],button,[data-booking-sheet],[onclick*="openContactForm"]')) {
         if (el.closest('form,dialog,.scb-bar,.sticky-cta,.ib-sticky,#siteDrawer,[data-kf]') || !this.vis(el)) continue;
         const h = el.getAttribute('href') || '', oc = el.getAttribute('onclick') || '';
-        const local = h.startsWith('#') && h.length > 1, opens = el.hasAttribute('data-booking-sheet') || /openContactForm/.test(oc);
+        const local = h.startsWith('#') && h.length > 1 && h !== '#top', opens = el.hasAttribute('data-booking-sheet') || /openContactForm/.test(oc);
         const t = local && document.getElementById(h.slice(1));
         const toForm = !!t && this.forms().some((f) => t.contains(f) || (!t.querySelector('*') && t.closest('section')?.contains(f)));
         if (opens || toForm || (local && label.test(el.textContent))) { el.setAttribute('data-t', out.length); out.push({ i: out.length, text: el.textContent.trim().replace(/\s+/g, ' ').slice(0, 50), href: h, toForm: toForm || opens, opensForm: opens, wantsLoc: /openContactForm\([^)]*,\s*['"]/.test(oc) || !!el.getAttribute('data-booking-location') }); }
@@ -107,7 +107,9 @@ async function run(u, w) {
     await pg.goto(origin + u + '?utm_source=google&utm_medium=cpc&gclid=TEST', { waitUntil: 'load', timeout: 30000 });
     const path0 = await pg.evaluate(() => location.pathname);
     const loc = /^\/(?:standorte|en\/locations)\/([a-z-]+)\/$/.exec(u)?.[1];
-    const verify = async (name, href, mustForm, wantsLoc = !!loc) => {
+    // /massage-<ort>/ with exactly one practice there: preselected too (Winterthur has two practices, Zürich three → patient chooses).
+    const mo = /^\/massage-([a-z-]+)\/$/.exec(u)?.[1], massageLoc = !!mo && mo !== 'winterthur' && html.has(`/standorte/${mo}/`);
+    const verify = async (name, href, mustForm, wantsLoc = !!loc || massageLoc) => {
       await settle(pg); let s = await pg.evaluate((h) => __T.state(h), href); rec.clicks++;
       // Long smooth scrolls on slow CI machines: judge the final position (kontakt-form.js corrects at most 1.5s later).
       if (!s.sheet && !(s.form?.head) && s.path === path0) { await sleep(1600); s = await pg.evaluate((h) => __T.state(h), href); }
@@ -148,7 +150,7 @@ async function run(u, w) {
         await settle(pg); rec.clicks++; if (!there || !(u.startsWith('/en/') || (await pg.evaluate(() => __T.state('#formular'))).form)) bad(`«${c.text}»: dead button, contact form not reached`);
         await pg.goto(origin + u, { waitUntil: 'load' }); await pg.evaluate(() => __T.ctas()); continue;
       }
-      if (!await verify(`«${c.text}» (${c.href || 'button'})`, c.href, c.toForm, c.wantsLoc || !!loc)) return;
+      if (!await verify(`«${c.text}» (${c.href || 'button'})`, c.href, c.toForm, c.wantsLoc || !!loc || massageLoc)) return;
     }
     // 3. Deep links with the page's own form anchors, as used in ads and on other pages.
     if (loc && mob) for (const h of ['termin', 'anfrage-box', 'offer-form', 'warteliste', 'appointment'].filter((x) => ids.get(u).has(x))) {

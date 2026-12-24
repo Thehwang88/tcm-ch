@@ -22,7 +22,7 @@ const foto = pf >= 0 ? html.slice(pf, pfEnd) : '';
 const left = (pf >= 0 ? html.slice(0, pf) + html.slice(pfEnd, mi) : html.slice(0, mi)) + html.slice(mapEnd);
 const right = foto + html.slice(mi, mapEnd);
 ---
-<section class="sgt sgt--location-first sgt--praxis" id="standort-kontakt-praxis" aria-label={'Über die Praxis ' + data.stadt}>
+<section class:list={["sgt sgt--location-first sgt--praxis", { "sgt--text-voll": data.slug === "bern" }]} id="standort-kontakt-praxis" aria-label={'Über die Praxis ' + data.stadt}>
   <div class="sgt-wrap sgt-grid sgt-grid--praxis">
     <div class="sgt-practice" id="sg-standort">
       <Fragment set:html={left} />
@@ -36,6 +36,8 @@ const right = foto + html.slice(mi, mapEnd);
 </section>
 <SgLayoutStyles />
 <style is:global>
+  /* Bern: ganzer Praxistext sichtbar (home.css blendet in #standort-content sonst ab dem 3. Absatz aus). */
+  #standort-content .sgt--praxis.sgt--text-voll .content-body p{display:block}
   /* Praxisfoto in der rechten Spalte (UeberPraxis rendert es als Mobile-Foto): auf allen Breiten zeigen. */
   .sgt--praxis .up-mobile-clinic-photo{display:block!important;margin:0 0 14px;border-radius:16px;overflow:hidden;box-shadow:none}
   .sgt--praxis .up-mobile-clinic-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
