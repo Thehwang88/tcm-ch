@@ -82,7 +82,9 @@ const helpers = () => {
       }
       const t = href && href.length > 1 && document.getElementById(href.slice(1)), tr = t && t.getBoundingClientRect();
       const at = document.elementFromPoint(innerWidth / 2, Math.min(innerHeight - 5, hb + 120))?.closest('section');
-      return { form: best, dlg: !!dlg, anchorOk: !!tr && tr.top >= -20 && tr.top <= innerHeight * 0.5, path: location.pathname, over: at ? at.id || at.className.slice(0, 50) : '', y: Math.round(scrollY),
+      return { form: best, dlg: !!dlg,
+        // Booking sheet: its title and a form (or the intentional OneDoc calendar) are open; on 320px fields may start below the sheet's fold.
+        sheet: !!dlg && [...dlg.querySelectorAll('h2,h3')].some((h) => { const q = h.getBoundingClientRect(); return q.width > 1 && q.top >= 0 && q.bottom <= innerHeight; }) && (href === '#online-buchen' ? !!dlg.querySelector('a[href*="onedoc"],iframe,[class*="onedoc"]') : this.forms().some((f) => dlg.contains(f) && this.vis(f))), anchorOk: !!tr && tr.top >= -20 && tr.top <= innerHeight * 0.5, path: location.pathname, over: at ? at.id || at.className.slice(0, 50) : '', y: Math.round(scrollY),
         conv: (window.dataLayer || []).filter((e) => e && /^(formular_senden|form_submit|form_submit_success|generate_lead)$/.test(e.event)).length };
     },
   };
@@ -106,9 +108,11 @@ async function run(u, w) {
     const path0 = await pg.evaluate(() => location.pathname);
     const loc = /^\/(?:standorte|en\/locations)\/([a-z-]+)\/$/.exec(u)?.[1];
     const verify = async (name, href, mustForm, wantsLoc = !!loc) => {
-      await settle(pg); const s = await pg.evaluate((h) => __T.state(h), href); rec.clicks++;
+      await settle(pg); let s = await pg.evaluate((h) => __T.state(h), href); rec.clicks++;
+      // Long smooth scrolls on slow CI machines: judge the final position (kontakt-form.js corrects at most 1.5s later).
+      if (!s.sheet && !(s.form?.head) && s.path === path0) { await sleep(1600); s = await pg.evaluate((h) => __T.state(h), href); }
       if (s.path !== path0) { bad(`${name}: left the page → ${s.path}`); return false; }
-      if (mustForm ? !s.form : !s.form && !s.anchorOk) bad(`${name}: form not in view (landed on «${s.over}», y ${s.y})`);
+      if (!s.sheet && (mustForm ? !s.form : !s.form && !s.anchorOk)) bad(`${name}: form not in view (landed on «${s.over}», y ${s.y})`);
       if (mustForm && s.form && wantsLoc) { rec.ort = s.form.ort; if (!s.form.chosen) bad(`${name}: location not preselected`); else if (loc && u.startsWith('/standorte/') && /^[a-z-]+$/.test(s.form.ort) && s.form.ort !== loc) bad(`${name}: wrong location ${s.form.ort}`); }
       if (mustForm && s.form && loc && !s.dlg && !s.form.head) bad(`${name}: form heading not in view`);
       if (s.conv || api) bad(`${name}: click registered as a submitted form`);

@@ -418,7 +418,16 @@
       if (zielBox && shown(zielBox)) return { el: zielBox, focus: zielBox };
       return { el: form, focus: head };
     };
+    // Desktop: Die Formularspalte ist teils position:sticky. Haftet sie gerade, misst man die Haftposition statt des Platzes
+    // im Dokument und der Titel landet unter dem Header → für die Messung kurz lösen (synchron, wird nie gezeichnet).
     var desiredY = function (t) {
+      var st = card;
+      while (st && st !== document.body && getComputedStyle(st).position !== 'sticky') st = st.parentElement;
+      if (!st || st === document.body) return measureY(t);
+      var old = st.style.position; st.style.position = 'static';
+      try { return measureY(t); } finally { st.style.position = old; }
+    };
+    var measureY = function (t) {
       // Ein nicht gerendertes Ziel misst 0/0 und liesse die Seite an der aktuellen Stelle stehen (Basel-Bug 12/2026) → Karte.
       if (!t.el.getClientRects().length) t = { el: card };
       var top = headerBottom() + 12, er = t.el.getBoundingClientRect();
@@ -462,6 +471,7 @@
     for (var up = card.parentElement; up && up !== document.body; up = up.parentElement) {
       if (up.querySelectorAll('[data-kf]').length !== 1) break;
       if (up.id) anchors.push(up.id);
+      if (up.querySelector('#termin-formular')) anchors.push('termin-formular'); // Standortseiten: Anker steht als Geschwister vor der Karte
       if (up.tagName === 'SECTION') break;
     }
     anchors = anchors.filter(Boolean).map(function (x) { return '#' + x; });
