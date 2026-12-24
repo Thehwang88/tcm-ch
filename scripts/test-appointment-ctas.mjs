@@ -107,7 +107,9 @@ async function run(u, w) {
     await pg.goto(origin + u + '?utm_source=google&utm_medium=cpc&gclid=TEST', { waitUntil: 'load', timeout: 30000 });
     const path0 = await pg.evaluate(() => location.pathname);
     const loc = /^\/(?:standorte|en\/locations)\/([a-z-]+)\/$/.exec(u)?.[1];
-    const verify = async (name, href, mustForm, wantsLoc = !!loc) => {
+    // /massage-<ort>/ with exactly one practice there: preselected too (Winterthur has two practices, Zürich three → patient chooses).
+    const mo = /^\/massage-([a-z-]+)\/$/.exec(u)?.[1], massageLoc = !!mo && mo !== 'winterthur' && html.has(`/standorte/${mo}/`);
+    const verify = async (name, href, mustForm, wantsLoc = !!loc || massageLoc) => {
       await settle(pg); let s = await pg.evaluate((h) => __T.state(h), href); rec.clicks++;
       // Long smooth scrolls on slow CI machines: judge the final position (kontakt-form.js corrects at most 1.5s later).
       if (!s.sheet && !(s.form?.head) && s.path === path0) { await sleep(1600); s = await pg.evaluate((h) => __T.state(h), href); }
@@ -148,7 +150,7 @@ async function run(u, w) {
         await settle(pg); rec.clicks++; if (!there || !(u.startsWith('/en/') || (await pg.evaluate(() => __T.state('#formular'))).form)) bad(`«${c.text}»: dead button, contact form not reached`);
         await pg.goto(origin + u, { waitUntil: 'load' }); await pg.evaluate(() => __T.ctas()); continue;
       }
-      if (!await verify(`«${c.text}» (${c.href || 'button'})`, c.href, c.toForm, c.wantsLoc || !!loc)) return;
+      if (!await verify(`«${c.text}» (${c.href || 'button'})`, c.href, c.toForm, c.wantsLoc || !!loc || massageLoc)) return;
     }
     // 3. Deep links with the page's own form anchors, as used in ads and on other pages.
     if (loc && mob) for (const h of ['termin', 'anfrage-box', 'offer-form', 'warteliste', 'appointment'].filter((x) => ids.get(u).has(x))) {
