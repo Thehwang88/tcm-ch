@@ -16,5 +16,6 @@ export const owSymbol = (k: Kampagne, kopf = false) => {
   return svg.replace('<svg ', `<svg class="${kopf ? 'ow-kopf-baer' : 'ow-baer'}" width="${w}" height="${h}" style="--mw:${m[0]}px;--mh:${m[1]}px;--kw:${kl[0]}px;--kh:${kl[1]}px" aria-hidden="true" focusable="false" `);
 };
 /** Kampagnenkopf über den Terminart-Tabs der Formularkarte. */
-export const owFormKopf = (k: Kampagne) =>
-  `<div class="ow-kopf${k.banner.titel.length > 30 ? ' ow-kopf--lang' : ''}" data-ow="on" style="--ow-k:${k.kopfLinie}">${owSymbol(k, true)}<p class="ow-kopf-t"><strong>${k.banner.titel}</strong> <span>${k.banner.datumKurz ?? k.banner.datum}</span></p></div>`;
+/** `frei`: Kopf ausserhalb der Standort-Formularkarte (Funnel, englische Seiten). */
+export const owFormKopf = (k: Kampagne, frei = false) =>
+  `<div class="ow-kopf${frei ? ' ow-kopf--s' : ''}${k.banner.titel.length > 30 ? ' ow-kopf--lang' : ''}" data-ow="on" style="--ow-k:${k.kopfLinie}">${owSymbol(k, true)}<p class="ow-kopf-t"><strong>${k.banner.titel}</strong> <span>${k.banner.datumKurz ?? k.banner.datum}</span></p></div>`;

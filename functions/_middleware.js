@@ -2,7 +2,7 @@
 // Cloudflare Pages _redirects only matches on path, not hostname, so host->host
 // redirects must run here. All non-www requests pass straight through to the normal
 // routing (static assets + the scoped /beschwerden|/therapien|/wissen functions).
-import { OEFFNUNGSWOCHEN } from '../src/data/oeffnungswoche.mjs';
+import { OEFFNUNGSWOCHEN, SEITEN } from '../src/data/oeffnungswoche.mjs';
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);
@@ -41,7 +41,7 @@ export async function onRequest(context) {
     fresh.headers.set('Cache-Control', 'no-cache, must-revalidate');
     // Standortseite mit befristeter Eröffnungskampagne: ohne ETag, damit nach dem Ende kein 304 die alte Fassung im
     // Browser-Cache bestätigt; ab `bis` liefert der Worker die reguläre Fassung, auch ohne neuen Build.
-    const kampagne = OEFFNUNGSWOCHEN[(url.pathname.match(/^\/standorte\/([a-z-]+)\/$/) || [])[1]];
+    const kampagne = OEFFNUNGSWOCHEN[(url.pathname.match(/^\/standorte\/([a-z-]+)\/$/) || [])[1]] || (Object.hasOwn(SEITEN, url.pathname) ? SEITEN[url.pathname] : undefined);
     if (kampagne) {
       fresh.headers.delete('ETag');
       fresh.headers.delete('Last-Modified');

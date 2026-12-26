@@ -1,5 +1,8 @@
 ---
 import AppointmentForm from './AppointmentForm.astro';
+import OeffnungswocheBanner from '../standort/OeffnungswocheBanner.astro';
+import { kampagneSeite, owText } from '../../data/oeffnungswoche.mjs';
+import { owFormKopf } from '../../lib/oeffnungswoche';
 import ClinicConcierge from '../ClinicConcierge.astro';
 import HeroMedia from '../standort/HeroMedia.astro';
 import SgLayoutStyles from '../standort/SgLayoutStyles.astro';
@@ -24,6 +27,10 @@ const wa = 'https://wa.me/'+phone.replace(/\D/g,'')+'?text='+encodeURIComponent(
 const directions = mapsDirectionsUrl(clinic);
 const place = mapsPlaceUrl(clinic);
 const formId = 'en-location-form-'+id;
+// Befristete Kampagne «Open Days in Zurich» (src/data/oeffnungswoche.mjs): reguläre und Kampagnentexte stehen doppelt im HTML.
+const ow = kampagneSeite(path);
+const owT = (alt: string, neu?: string) => (ow && neu ? owText(alt, neu) : alt);
+const eyebrowText = clinic.betreiber ? clinic.betreiber.name+' · Partner practice in the TCM.ch network' : 'TCM.ch clinic · '+name;
 const endFormId = formId+'-end';
 const image = clinic.bild?.src || data.hero.image;
 const first = ['akupunktur','tuina','schroepfen','kraeutertherapie'];
@@ -65,22 +72,24 @@ const team = locationTeamHtml(id,name)
 <link rel="stylesheet" href="/sg-compact.css"/>
 <link rel="stylesheet" href="/heritage-story.css"/>
 <div class="en-zh-clinic std-zh-cro">
+ {ow && <OeffnungswocheBanner k={ow} standortId={id} />}
  <section class="lsr-hero hlsg std-sg-hero">
   <div class="lsr-inner"><div class="lsr-left">
-   <span class="lsr-eyebrow">{clinic.betreiber ? clinic.betreiber.name+' · Partner practice in the TCM.ch network' : 'TCM.ch clinic · '+name}</span>
+   <span class="lsr-eyebrow" set:html={owT(eyebrowText, ow?.hero.eyebrow)}></span>
    <h1 class="lsr-h1">Acupuncture &amp; TCM in <em>{name}</em></h1>
-   <p class="lsr-lead"><span class="lsr-lead-d">{content.lead}</span><span class="lsr-lead-m">{content.leadMobile ?? content.lead}</span></p>
-   <div class="lsr-ctas"><a class="lsr-btn-primary tcm-btn tcm-btn--primary tcm-btn--hero" href="#appointment" data-en-wish="checkin">Free 30-min consultation ⚡️</a><a class="lsr-btn-ghost tcm-btn tcm-btn--outline tcm-btn--hero lsr-d" href="#appointment">Discuss your concerns</a><a class="lsr-btn-ghost tcm-btn tcm-btn--outline tcm-btn--hero lsr-m" href={wa} target="_blank" rel="noopener noreferrer">Message on WhatsApp</a></div>
+   <p class="lsr-lead"><span class="lsr-lead-d" set:html={owT(content.lead, ow && content.lead + ' Discover it during our open days.')}></span><span class="lsr-lead-m">{content.leadMobile ?? content.lead}</span></p>
+   <div class="lsr-ctas"><a class="lsr-btn-primary tcm-btn tcm-btn--primary tcm-btn--hero" href="#appointment" data-en-wish="checkin" data-ow-cta={ow ? 'hero' : undefined} set:html={owT('Free 30-min consultation ⚡️', ow?.hero.cta)}></a><a class="lsr-btn-ghost tcm-btn tcm-btn--outline tcm-btn--hero lsr-d" href="#appointment">Discuss your concerns</a><a class="lsr-btn-ghost tcm-btn tcm-btn--outline tcm-btn--hero lsr-m" href={wa} target="_blank" rel="noopener noreferrer">Message on WhatsApp</a></div>
    <p class="lsr-quick"><a href={tel}>Call</a><span class="lsr-d" aria-hidden="true">·</span><a class="lsr-d" href={wa} target="_blank" rel="noopener noreferrer">WhatsApp</a><span aria-hidden="true">·</span><a href="#sg-standort">Directions</a></p>
    <ul class="lsr-usp"><li><span class="lsr-check" aria-hidden="true">✓</span>EMR/ASCA recognition, practitioner-specific</li><li><span class="lsr-check" aria-hidden="true">✓</span>{street}, {postalCode} {city}</li><li><span class="lsr-check" aria-hidden="true">✓</span>Personal appointment coordination in English</li></ul>
   </div><HeroMedia /></div>
  </section>
  <section class="sgt sgt--location-first sgt--formular" id="appointment" aria-labelledby="sgt-h">
   <div class="sgt-wrap sgt-grid sgt-grid--single"><div class="sgt-main">
-   <div class="sgt-head"><h2 class="section-title" id="sgt-h">Appointment in <em>{name}</em></h2><p class="sgt-sub">Free 30-minute introductory consultation or first appointment with treatment. We reply personally.</p></div>
+   <div class="sgt-head"><h2 class="section-title" id="sgt-h">Appointment in <em>{name}</em></h2><p class="sgt-sub" set:html={owT('Free 30-minute introductory consultation or first appointment with treatment. We reply personally.', 'Free 30-minute introductory consultation or first appointment with treatment. Appointments subject to availability; we reply personally.')}></p></div>
    <div class="sgt-network-proof" aria-label="TCM.ch network: 4.89 out of 5 stars from over one thousand reviews"><div class="sgt-network-proof-label"><strong>Patient reviews</strong><span>TCM.ch network · all locations</span></div><div class="sgt-network-proof-metrics"><div class="sgt-network-proof-metric"><strong>4.89</strong><span class="sgt-network-proof-stars" aria-label="4.89 out of 5 stars">★★★★★</span></div><div class="sgt-network-proof-metric sgt-network-proof-count"><strong>1'000+</strong><span>Reviews</span></div></div></div>
    <div class="sgt-form"><div class="inline-form-card kf kf--ruhig kf-huelle en-zh-form-card">
     <div class="kf-kopf"><h3 class="kf-h inline-form-title">Request an appointment</h3></div>
+    {ow && <Fragment set:html={owFormKopf(ow, true) + `<div data-ow="on"><p class="ow-form-t">${ow.formular.titel}</p><p class="ow-form-z">${ow.formular.zeile}</p></div>`} />}
     <div class="en-zh-wishes" role="group" aria-label="Appointment type"><button type="button" data-en-wish="checkin" aria-pressed="false">Free 30-min introduction</button><button type="button" data-en-wish="treatment" aria-pressed="false">First appointment with treatment</button></div>
     <p class="en-zh-wish-note" aria-live="polite">Choose the type of appointment you prefer. We confirm the details with you.</p>
     <AppointmentForm id={formId} preselect={name} source={path} heading="" intro="" />

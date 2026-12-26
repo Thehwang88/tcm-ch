@@ -4,17 +4,22 @@
 //  Ablauf beim Laden und in offenem Tab, CTAs, Vorauswahl, genau ein Klick-Event, nie eine Conversion. Es wird nichts gesendet.
 import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http';
 import puppeteer from 'puppeteer'; import { build } from 'esbuild'; import { Miniflare } from 'miniflare';
-import { OEFFNUNGSWOCHEN, oeffnungswoche } from '../src/data/oeffnungswoche.mjs';
+import { OEFFNUNGSWOCHEN, SEITEN, oeffnungswoche, kampagneSeite } from '../src/data/oeffnungswoche.mjs';
 let fails = 0; const ok = (c, m) => { if (!c) fails++; console.log(`  ${c ? '✓' : '✗'} ${m}`); };
 const DIST = path.resolve('dist');
 const seite = (slug) => fs.readFileSync(path.join(DIST, 'standorte', slug, 'index.html'), 'utf8');
 const imBuild = Object.keys(OEFFNUNGSWOCHEN).filter((s) => /data-ow="on"/.test(seite(s)));
+// Funnel und englische Seiten (SEITEN): Pfad → dist-Datei.
+const datei = (pfad) => pfad.slice(1) + 'index.html', html = (pfad) => fs.readFileSync(path.join(DIST, datei(pfad)), 'utf8');
+const seitenImBuild = Object.keys(SEITEN).filter((p) => /data-ow="on"/.test(html(p)));
 
 console.log('A. Umfang');
 const mit = fs.readdirSync(DIST, { recursive: true }).map(String).filter((f) => f.endsWith('.html') && /data-ow=/.test(fs.readFileSync(path.join(DIST, f), 'utf8'))).map((f) => f.split(path.sep).join('/'));
-ok(mit.sort().join() === imBuild.map((s) => `standorte/${s}/index.html`).sort().join(), `Kampagnen-Markup nur auf: ${mit.join(', ') || 'keiner Seite'}`);
+ok(mit.sort().join() === [...imBuild.map((s) => `standorte/${s}/index.html`), ...seitenImBuild.map(datei)].sort().join(), `Kampagnen-Markup nur auf: ${mit.join(', ') || 'keiner Seite'}`);
 for (const s of Object.keys(OEFFNUNGSWOCHEN)) if (oeffnungswoche(s)) ok(imBuild.includes(s), `${s}: laufende Kampagne ist im Build`);
-if (!imBuild.length) { console.log('Keine laufende Kampagne.'); process.exit(fails ? 1 : 0); }
+for (const p of Object.keys(SEITEN)) if (kampagneSeite(p)) ok(seitenImBuild.includes(p), `${p}: laufende Kampagne ist im Build`);
+ok(!mit.some((f) => /zh-advent|Adventswochen/.test(fs.readFileSync(path.join(DIST, f), 'utf8'))), 'keine frühere Dezember-Aktion neben der Kampagne');
+if (!imBuild.length && !seitenImBuild.length) { console.log('Keine laufende Kampagne.'); process.exit(fails ? 1 : 0); }
 
 const { outputFiles: [mw] } = await build({ stdin: { resolveDir: process.cwd(), contents: `import { onRequest } from './functions/_middleware.js';
   export default { async fetch(request) { const t = request.headers.get('x-now'), echt = Date.now; Date.now = () => Date.parse(t); try {
@@ -73,6 +78,34 @@ for (const slug of imBuild.filter((s) => !NUR || s === NUR)) {
   };
   for (const w of [320, 390]) for (const [s, n] of [['.ow-cta', 'banner'], ['[data-ow-cta="hero"]', 'hero'], ['.scb-primary', 'mobile_sticky']]) await klick(w, s, n);
   for (const [s, n] of [['.ow-cta', 'banner'], ['[data-ow-cta="hero"]', 'hero']]) await klick(1440, s, n);
+}
+
+// D. Funnel und englische Seiten: Worker-Ablauf, aktiv/abgelaufen im Browser, Banner-Klick wählt den Gratis-Termin vor.
+for (const pfad of seitenImBuild.filter((p) => !NUR || p === NUR)) {
+  const k = SEITEN[pfad], ende = Date.parse(k.bis), iso = (t) => new Date(t).toISOString(), quelle = html(pfad);
+  console.log(`D. ${pfad}`);
+  const w = async (now, url = pfad) => { const r = await mf.dispatchFetch('https://tcm.ch' + url, { method: 'POST', body: quelle, headers: { 'x-now': now } }); return [await r.text(), r.headers.get('etag')]; };
+  const [an, etagAn] = await w(iso(ende - 1000)); const [aus, etagAus] = await w(iso(ende));
+  ok(an === quelle && !etagAn, 'Worker letzte Sekunde: Kampagne unverändert, kein ETag');
+  ok(!/data-ow/.test(aus) && !aus.includes(k.id) && ![k.banner.titel, k.hero.cta, k.formular.zeile, k.formular.submit].some((x) => aus.includes(x)) && !etagAus, 'Worker ab Ende: kein Kampagnenrest im HTML, kein ETag');
+  const open = async (now, breite = 390) => {
+    const p = await browser.newPage(); await p.setViewport({ width: breite, height: 844 }); p.err = []; p.posts = 0; p.on('pageerror', (e) => p.err.push(e.message));
+    await p.setRequestInterception(true); p.on('request', (r) => { if (r.method() === 'POST') p.posts++; r.url().startsWith(BASE) && r.method() === 'GET' ? r.continue() : r.abort(); });
+    if (now) await p.evaluateOnNewDocument((t) => { const D = Date, off = t - D.now(); window.Date = class extends D { constructor(...a) { a.length ? super(...a) : super(D.now() + off); } static now() { return D.now() + off; } }; }, now);
+    await p.goto(BASE + pfad, { waitUntil: 'load' }); await pause(400); return p;
+  };
+  const lage = (p) => p.evaluate((s) => { const v = (e) => !!e && e.getClientRects().length > 0, q = (x) => document.querySelector(x), st = q(s.sticky || '.scb-bar .scb-primary');
+    return { banner: v(q('.ow-banner')), kopf: v(q('.ow-kopf')), text: q('main, body').innerText, cta: q('.lsr-ctas a').innerText.trim(), sticky: st ? st.textContent.trim() : '', submit: q(s.submit).textContent.trim(), ueber: document.documentElement.scrollWidth - innerWidth,
+      luecke: Math.round(q('.lsr-hero').getBoundingClientRect().top - q('.ow-banner').getBoundingClientRect().bottom) }; }, k.seite);
+  for (const breite of [320, 1440]) { const p = await open(0, breite), l = await lage(p);
+    ok(l.banner && l.kopf && l.cta === k.hero.cta && l.sticky === k.sticky && l.submit !== k.formular.submit && l.ueber <= 0 && l.luecke === 0 && [k.banner.titel, k.banner.angebot, ...(breite > 640 ? [k.formular.zeile] : [])].every((x) => l.text.includes(x)) && !p.err.length, `aktiv ${breite}px: Banner, Hero-Button, Formularkopf, Sticky; Sendebutton regulär bis zur Wahl${p.err.join(' ')}`); await p.close(); }
+  { const p = await open(ende), l = await lage(p);
+    ok(!l.banner && !l.kopf && l.cta !== k.hero.cta && l.sticky !== k.sticky && l.submit !== k.formular.submit && ![k.banner.titel, k.formular.zeile].some((x) => l.text.includes(x)) && !p.err.length, 'ab Ende: reguläre Seite ohne Worker'); await p.close(); }
+  for (const [sel, name] of [['.ow-cta', 'banner'], ['[data-ow-cta="hero"]', 'hero']]) { const p = await open(0, 390);
+    await p.evaluate(() => { window.dataLayer = window.dataLayer || []; window.__n = window.dataLayer.length; }); await p.click(sel); await pause(1800);
+    const r = await p.evaluate((s) => { const z = document.querySelector(s.ziel).getBoundingClientRect(), ev = window.dataLayer.slice(window.__n).filter((x) => x && x.event), dlg = document.querySelector('dialog[open], .bs-open, [data-sheet-open]');
+      return { sicht: (z.top < innerHeight * .7 && z.bottom > 80) || !!dlg, submit: document.querySelector(s.submit).textContent.trim(), k: ev.filter((x) => x.event === 'kampagne_cta_click'), conv: ev.some((x) => /^(formular_senden|form_submit|form_submit_success|generate_lead|conversion)$/.test(x.event)), pfad: location.pathname }; }, k.seite);
+    ok(r.sicht && r.submit === k.formular.submit && r.k.length === 1 && r.k[0].cta_position === name && r.k[0].kampagne === k.id && r.k[0].sprache === k.sprache && !r.conv && !p.posts && !p.err.length && r.pfad === pfad, `390px ${name}: Formular erreicht, Gratis-Termin gewählt, 1 Klick-Event (${k.sprache}), keine Conversion${p.err.join(' ')}`); await p.close(); }
 }
 await browser.close(); srv.close(); await mf.dispose();
 console.log(fails ? `${fails} Fehler` : 'OK'); process.exit(fails ? 1 : 0);

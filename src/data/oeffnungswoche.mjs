@@ -14,11 +14,12 @@ export const ZEITRAUM = {
   datum: '28. Dezember 2026 – 10. Januar 2027',
   kurz: '28.12.2026 – 10.01.2027',
   en: '28 December 2026 – 10 January 2027',
+  enKurz: '28 Dec 2026 – 10 Jan 2027',
 };
 const PUNKTE = ['TCM-Kurzcheck mit Zungen- und Pulsdiagnostik', 'Persönliche Beratung und Krankenkassen-Check', 'Anerkannte Therapeut:innen (EMR/ASCA)', 'Unverbindlich und ohne Behandlung'];
 // Die drei Zürcher Standortseiten: eine Kampagne (Grossmünster, blau-weisse Linie), ortsbezogener Text je Seite.
 const zuerich = (praxis, hero) => ({
-  id: 'zurich_open_week_2027', ...ZEITRAUM,
+  id: 'zurich_open_week_2027', sprache: 'de', ...ZEITRAUM,
   karte: 'anfrage-box', symbol: 'grossmuenster', linie: ['#FFFFFF', '#8EC5FF'], kopfLinie: '#FFFFFF',
   banner: {
     titel: 'Tage der offenen Tür in Zürich', datum: ZEITRAUM.datum, datumKurz: ZEITRAUM.kurz,
@@ -114,6 +115,51 @@ export const OEFFNUNGSWOCHEN = {
 
 const t = (iso) => new Date(iso).getTime();
 /** Aktive Kampagne eines Standorts oder undefined. */
+// Dieselbe Zürcher Kampagne auf Seiten ausserhalb von /standorte/<slug>/ (Funnel, englische Seiten): Pfad → Kampagne.
+// `seite` sagt dem Banner-Skript, wie die jeweilige Seite den Gratis-Termin vorwählt (Radio, Wunsch-Button oder Nachricht).
+const zuerichEn = (clinic, hero, seite) => ({
+  id: 'zurich_open_week_2027', sprache: 'en', ...ZEITRAUM,
+  symbol: 'grossmuenster', linie: ['#FFFFFF', '#8EC5FF'], kopfLinie: '#FFFFFF',
+  banner: {
+    titel: 'Open Days in Zurich', datum: ZEITRAUM.en, datumKurz: ZEITRAUM.enKurz,
+    angebot: 'Free 30-minute introductory consultation',
+    text: `Discover ${clinic} and meet our team.`, textMobil: 'Discover our clinic and meet our team.',
+    cta: 'Book your free consultation',
+  },
+  hero: { eyebrow: `Open Days · ${ZEITRAUM.enKurz}`, ...hero, cta: 'Book your free consultation' },
+  formular: {
+    titel: 'Your free introductory consultation',
+    zeile: 'Enjoy a free 30-minute consultation during our Zurich Open Days. Appointments subject to availability.',
+    submit: 'Request your free consultation',
+  },
+  sticky: 'Free consultation',
+  seite,
+});
+const EN_WUNSCH = 'I would like a free 30-minute introductory consultation if available. ';
+const enStandort = (slug, clinic, hero) => zuerichEn(clinic, hero, { ziel: '#appointment', wish: true, submit: `#en-location-form-${slug} .ev-btn__label` });
+const funnelDe = zuerich('unsere TCM-Praxen in Zürich', {
+  eyebrow: `Tage der offenen Tür · ${ZEITRAUM.kurz}`,
+  lead: 'Drei Standorte in Zürich: Bahnhofstrasse, Oerlikon und Höngg. Lerne unsere Praxen während unserer Tage der offenen Tür persönlich kennen.',
+  leadMobil: 'Lerne unsere Zürcher Praxen jetzt persönlich kennen.',
+});
+export const SEITEN = {
+  '/akupunktur-tcm-zuerich/': {
+    ...funnelDe, karte: undefined,
+    banner: { ...funnelDe.banner, textMobil: 'Lerne unsere Praxen persönlich kennen.' },
+    seite: { ziel: '#zh-funnel', radio: 'zh-ta-checkin', sticky: '#stickyCta .sc-btn--form', submit: '[data-kf-huelle="zuerich-funnel"] button[type="submit"]' },
+  },
+  '/en/acupuncture-zurich/': zuerichEn('our TCM clinics in Zurich', {
+    lead: 'Three locations in Zürich: Bahnhofstrasse, Oerlikon and Höngg. Discover our clinics during our open days, in English.',
+    leadMobil: 'Discover our Zürich clinics during our open days.',
+  }, { ziel: '#zh-funnel', msg: { sel: '#en-zurich-form [name="anliegen"]', text: EN_WUNSCH }, submit: '#en-zurich-form .ev-btn__label' }),
+  // Englische Standortseiten: Hero-Text bleibt der reguläre aus locations-content.ts, ergänzt um einen Satz (ZurichClinicMirror).
+  '/en/locations/zuerich-bahnhofstrasse/': enStandort('zuerich-bahnhofstrasse', 'our TCM clinic on Bahnhofstrasse', {}),
+  '/en/locations/zuerich-oerlikon/': enStandort('zuerich-oerlikon', 'our TCM clinic in Zürich Oerlikon', {}),
+  '/en/locations/zuerich-hoengg/': enStandort('zuerich-hoengg', 'Praxis Hwang in Zürich Höngg', { eyebrow: `Praxis Hwang · Partner practice · Open Days · ${ZEITRAUM.enKurz}` }),
+};
+const laeuft = (k, now) => { const t = (s) => new Date(s).getTime(); return k && k.aktiv !== false && now >= t(k.von) && now < t(k.bis) ? k : undefined; };
+/** Laufende Kampagne einer Seite ausserhalb der Standortseiten (Pfad mit Schrägstrich am Ende). */
+export const kampagneSeite = (pfad, now = Date.now()) => laeuft(SEITEN[pfad], now);
 export const oeffnungswoche = (slug, now = Date.now()) => {
   const k = OEFFNUNGSWOCHEN[slug];
   return k && k.aktiv !== false && now >= t(k.von) && now < t(k.bis) ? k : undefined;
