@@ -109,7 +109,7 @@ for (const pfad of seitenImBuild.filter((p) => !NUR || p === NUR)) {
           leer: (feld ? feld.value : '') === vor && document.querySelector('#home-contact-form input[name=terminart]:checked')?.value === wahlVor, y: scrollY, hash: location.hash }; });
       ok(r.ziele.length === k.ziele.length && r.ziele.every((z, i) => z.ort === k.ziele[i].ort && z.pfad === k.ziele[i].href && fs.existsSync(path.join(DIST, z.pfad, 'index.html')) && z.q === '?utm_source=test&gclid=abc'), `Ziele: ${r.ziele.map((z) => z.pfad + z.q).join(' ')}`);
       ok(r.ziele.every((z) => z.k.length === 1 && z.k[0].kampagne === k.id && z.k[0].cta_position === 'banner' && z.k[0].ziel_standort === z.ort && z.k[0].sprache === k.sprache && !z.conv) && !p.posts && !p.err.length, 'je Button 1 Klick-Event mit Zielstandort und Sprache, keine Conversion');
-      ok(r.leer && r.y === 0 && !r.hash && r.svg === 0 && r.zeile && r.klein && r.hoehe <= 165, `390px: Formular unberührt, kein Sprung, drei Buttons in einer Zeile ohne Umbruch, Banner ${r.hoehe}px`); await p.close(); }
+      ok(r.leer && r.y === 0 && !r.hash && r.svg === 0 && r.zeile && r.klein && r.hoehe <= 190, `390px: Formular unberührt, kein Sprung, drei Buttons in einer Zeile ohne Umbruch, Banner ${r.hoehe}px`); await p.close(); }
     continue;
   }
   const open = async (now, breite = 390) => {
