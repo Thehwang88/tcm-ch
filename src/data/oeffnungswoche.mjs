@@ -143,6 +143,19 @@ const funnelDe = zuerich('unsere TCM-Praxen in Zürich', {
   leadMobil: 'Lerne unsere Zürcher Praxen jetzt persönlich kennen.',
 });
 export const SEITEN = {
+  // Startseite: nur ein gemeinsames Banner (alle drei Symbole) und der Hinweis im Gratis-Angebot; Hero, H1 und Formular bleiben.
+  '/': {
+    id: 'tage_der_offenen_tuer_2027', sprache: 'de', nurBanner: true, ...ZEITRAUM,
+    symbol: 'baer', symbole: ['baer', 'stiftskirche', 'grossmuenster'], linie: ['#F4C95D', '#FFFFFF'], kopfLinie: '#F4C95D',
+    banner: {
+      titel: 'Tage der offenen Tür', datum: ZEITRAUM.datum, datumKurz: ZEITRAUM.kurz,
+      angebot: 'Kostenloser 30-Minuten-Kennenlerntermin',
+      text: 'In Bern, St. Gallen und Zürich.',
+      cta: 'Gratis Kennenlerntermin sichern',
+    },
+    hinweis: 'Ohne Behandlung. Eine spätere Therapie wird regulär verrechnet. Tage der offenen Tür bis 10.01.2027 in Bern, St. Gallen und Zürich: Termine nach Verfügbarkeit, in Bern ab der Eröffnung im Januar 2027.',
+    formular: {}, seite: { ziel: '#home-contact-form' },
+  },
   '/akupunktur-tcm-zuerich/': {
     ...funnelDe, karte: undefined,
     banner: { ...funnelDe.banner, textMobil: 'Lerne unsere Praxen persönlich kennen.' },

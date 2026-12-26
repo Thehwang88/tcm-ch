@@ -17,6 +17,8 @@ import { cardHref, clinicById } from '../lib/standort-card';
 import { clinics, mapsDirectionsUrl } from '../data/locations';
 import { expandStandort } from '../data/standort-optionen';
 import { upgradeLegacyForms } from '../lib/kontakt-form';
+import OeffnungswocheBanner from '../components/standort/OeffnungswocheBanner.astro';
+import { kampagneSeite, owText } from '../data/oeffnungswoche.mjs';
 
 const title = 'TCM & Akupunktur Schweiz | Medizinische TCM | TCM.ch';
 const description =
@@ -130,7 +132,13 @@ const homeHtmlCards = homeHtmlBase
 if (/<!--sc:/.test(homeHtmlCards)) throw new Error('index.astro: Standortkarten nicht vollständig gerendert');
 const homeHeritageAnchor = '<section class="section svc-section" id="s-behandlungen">';
 if (homeHtmlCards.split(homeHeritageAnchor).length !== 2) throw new Error('index.astro: heritage must appear once after trust section and before therapies');
-const homeHtml = homeHtmlCards.replace(homeHeritageAnchor, homeHeritageHtml + homeHeritageAnchor);
+const homeHtmlStory = homeHtmlCards.replace(homeHeritageAnchor, homeHeritageHtml + homeHeritageAnchor);
+// Befristete Kampagne «Tage der offenen Tür» (src/data/oeffnungswoche.mjs): Banner über dem Hero, Hinweis im Gratis-Angebot doppelt
+// (regulär + Kampagne), damit Worker und Browser nach dem Ende ohne neuen Build die reguläre Fassung zeigen.
+const ow = kampagneSeite('/');
+const OW_NOTE = 'Ohne Behandlung. Eine spätere Therapie wird regulär verrechnet. Angebot bis 31.12.2026 an teilnehmenden Standorten.';
+if (ow && homeHtmlStory.split(OW_NOTE).length !== 2) throw new Error('index.astro: Hinweis im Gratis-Angebot nicht gefunden');
+const homeHtml = ow ? homeHtmlStory.replace(OW_NOTE, owText(OW_NOTE, ow.hinweis)) : homeHtmlStory;
 ---
 <!doctype html>
 <html lang="de-CH">
@@ -425,6 +433,7 @@ const homeHtml = homeHtmlCards.replace(homeHeritageAnchor, homeHeritageHtml + ho
   </head>
   <body class="tcm-warm">
     <DeHeader appointmentHref="#home-contact-form" />
+    {ow && <OeffnungswocheBanner k={ow} standortId="home" />}
     <Fragment set:html={homeHtml} />
     <Footer />
     <ConcernSheet />

@@ -4,9 +4,9 @@
 // https://www.phylopic.org/images/5629fae2-1da6-479d-bfeb-08a59a58121a. Bewusst NICHT der Bär aus dem Berner Wappen:
 // Wappenzeichen und Verwechselbares sind dem Gemeinwesen vorbehalten (WSchG Art. 8, Beweislast Art. 19, Strafe Art. 28).
 // Das Skript setzt zusätzlich Button- und Sticky-Text, meldet Kampagnen-Klicks (keine Conversion) und schaltet am Ende alles zurück.
-import { owSymbol } from '../../lib/oeffnungswoche';
+import { owSymbole } from '../../lib/oeffnungswoche';
 const { k, standortId } = Astro.props;
-const baer = owSymbol(k);
+const baer = owSymbole(k);
 // Umbruch nur nach «Kostenloser», nie mitten im zusammengesetzten Wort.
 const angebot = k.banner.angebot.replace(/(\S+-\S+)/, '<span class="ow-nw">$1</span>');
 ---
@@ -20,7 +20,7 @@ const angebot = k.banner.angebot.replace(/(\S+-\S+)/, '<span class="ow-nw">$1</s
     <a class="ow-cta" href={k.seite?.ziel ?? '#termin-formular'} data-kf-terminart="checkin" data-en-wish={k.seite?.wish ? 'checkin' : undefined} data-care-cta="oeffnungswoche-banner" data-ow-cta="banner">{k.banner.cta}</a>
   </div>
 </section>
-<script is:inline data-ow="on" define:vars={{ K: k.id, BIS: k.bis, SUBMIT: k.formular.submit, WUNSCH: k.formular.wunschzeit, STICKY: k.sticky, ORT: standortId, KARTE: k.karte ?? null, SEITE: k.seite ?? null, LANG: k.sprache ?? null }}>
+<script is:inline data-ow="on" define:vars={{ K: k.id, BIS: k.bis, SUBMIT: k.formular.submit, WUNSCH: k.formular.wunschzeit, STICKY: k.sticky ?? null, ORT: standortId, KARTE: k.karte ?? null, SEITE: k.seite ?? null, LANG: k.sprache ?? null }}>
 (function () {
   var html = document.documentElement, bis = new Date(BIS).getTime(), zurueck = [];
   var vorbei = function () { return Date.now() >= bis; };
@@ -75,7 +75,7 @@ const angebot = k.banner.angebot.replace(/(\S+-\S+)/, '<span class="ow-nw">$1</s
       ['change', 'input', 'reset'].forEach(function (n) { document.addEventListener(n, spaeter); });
       zurueck.push(function () { document.removeEventListener('click', klick, true); if (sb && sb.textContent === SUBMIT) sb.textContent = sbAlt; });
     }
-    var p = document.querySelector((SEITE && SEITE.sticky) || '.scb-bar .scb-primary'); if (!p) return;
+    var p = STICKY && document.querySelector((SEITE && SEITE.sticky) || '.scb-bar .scb-primary'); if (!p) return;
     // St. Gallen: die Leiste hat das Label bereits in .scb-l1 verpackt (StickyCtaBar).
     var l1 = p.querySelector('.scb-l1'), n = l1 ? l1.firstChild : [].filter.call(p.childNodes, function (x) { return x.nodeType === 3 && x.nodeValue.trim(); })[0]; if (!n) return;
     var altText = n.nodeValue; n.nodeValue = l1 ? STICKY : ' ' + STICKY + ' '; p.setAttribute('data-ow-cta', 'mobile_sticky');
@@ -94,6 +94,11 @@ const angebot = k.banner.angebot.replace(/(\S+-\S+)/, '<span class="ow-nw">$1</s
   html:not(.ow-aus) .ow-banner ~ .lsr-hero.hlsg{padding-top:0!important}
   /* Zürich-Funnel: Banner steht vor .akz, deren Kopfabstand entfällt. Englische Seiten: <main> ist bereits unter dem Header. */
   html:not(.ow-aus) .ow-banner ~ .akz{padding-top:0!important}
+  /* Startseite: Banner vor #home-content; drei Symbole nebeneinander. */
+  html:not(.ow-aus) body .ow-banner ~ #home-content{padding-top:0!important}
+  .ow-syms{flex:0 0 auto;display:flex;align-items:flex-end;gap:10px}
+  @media(max-width:640px){.ow-syms{gap:6px}.ow-syms .ow-baer{width:calc(var(--mw)*.8);height:calc(var(--mh)*.8)}}
+  @media(max-width:359px){.ow-syms .ow-baer{width:calc(var(--kw)*.8);height:calc(var(--kh)*.8)}}
   html[lang^="en"] .ow-banner{margin-top:0}
   html[lang^="en"]:not(.ow-aus) main.akz:has(> .ow-banner){padding-top:0!important}
   /* Formularkopf ausserhalb der Standort-Karte (Funnel, englische Seiten). */

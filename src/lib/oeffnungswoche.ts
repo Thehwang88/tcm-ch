@@ -4,7 +4,8 @@
 import baer from '../data/braunbaer.svg?raw';
 import stiftskirche from '../data/stiftskirche.svg?raw';
 import grossmuenster from '../data/grossmuenster.svg?raw';
-type Kampagne = { symbol: 'baer' | 'stiftskirche' | 'grossmuenster'; kopfLinie: string; banner: { titel: string; datum: string; datumKurz?: string } };
+type Symbol = 'baer' | 'stiftskirche' | 'grossmuenster';
+type Kampagne = { symbol: Symbol; symbole?: Symbol[]; kopfLinie: string; banner: { titel: string; datum: string; datumKurz?: string } };
 // Breite × Höhe: Banner, Banner bis 640px, Banner bis 359px, Formularkopf, Formularkopf bis 389px.
 const SYMBOLE = {
   baer: { svg: baer, g: [[74, 41], [54, 30], [45, 25], [50, 28], [42, 24]] },
@@ -15,6 +16,8 @@ export const owSymbol = (k: Kampagne, kopf = false) => {
   const { svg, g } = SYMBOLE[k.symbol], [w, h] = g[kopf ? 3 : 0], m = g[kopf ? 4 : 1], kl = g[kopf ? 4 : 2];
   return svg.replace('<svg ', `<svg class="${kopf ? 'ow-kopf-baer' : 'ow-baer'}" width="${w}" height="${h}" style="--mw:${m[0]}px;--mh:${m[1]}px;--kw:${kl[0]}px;--kh:${kl[1]}px" aria-hidden="true" focusable="false" `);
 };
+/** Startseite: mehrere Symbole nebeneinander. */
+export const owSymbole = (k: Kampagne) => k.symbole ? `<span class="ow-syms">${k.symbole.map((s) => owSymbol({ ...k, symbol: s })).join('')}</span>` : owSymbol(k);
 /** Kampagnenkopf über den Terminart-Tabs der Formularkarte. */
 /** `frei`: Kopf ausserhalb der Standort-Formularkarte (Funnel, englische Seiten). */
 export const owFormKopf = (k: Kampagne, frei = false) =>
