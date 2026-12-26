@@ -93,7 +93,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const settle = async (pg) => { let last = -1, same = 0; for (let i = 0; i < 40 && same < 4; i++) { await sleep(60); const y = await pg.evaluate(() => scrollY + (document.querySelector('dialog[open]') ? 1e6 : 0)); same = y === last ? same + 1 : 0; last = y; } };
 const report = [];
 
-async function run(u, w) {
+// reloadOnly: second, separate pass with the reload checks (step 4), so they add no load while the click checks run.
+async function run(u, w, reloadOnly = false) {
   const mob = w < 768, ctx = await br.createBrowserContext(), pg = await ctx.newPage(), rec = { u, w, clicks: 0, sticky: 0, fails: [], ort: '' };
   const bad = (m) => { rec.fails.push(m); fail(`${u} @${w}: ${m}`); };
   let api = 0;
@@ -122,6 +123,7 @@ async function run(u, w) {
       return true;
     };
     const onPageForm = await pg.evaluate(() => __T.forms().some((f) => __T.vis(f)));
+    steps: { if (reloadOnly) break steps;
     // 1. Mobile sticky bar from several scroll depths, i.e. from different sections, incl. after opening accordions.
     if (mob) for (const [frac, prep] of [[0.3], [0.55], [0.8, 'details']]) {
       await pg.evaluate((f, p) => { if (p) document.querySelectorAll('main details, section details').forEach((d) => { d.open = true; }); scrollTo({ top: document.documentElement.scrollHeight * f, behavior: 'instant' }); }, frac, prep);
@@ -157,8 +159,9 @@ async function run(u, w) {
       await pg.goto('about:blank'); await pg.goto(`${origin}${u}?gclid=TEST#${h}`, { waitUntil: 'load' }); await sleep(200);
       await verify(`deep link #${h}`, '#' + h, h !== 'termin');
     }
+    }
     // 4. Reload: an in-page CTA click leaves no anchor in the URL, and a reload keeps the visitor's scroll position instead of jumping to the form again.
-    if (loc && mob && ids.get(u).has('termin-formular')) for (const viaHash of [false, true]) {
+    if (reloadOnly) for (const viaHash of [false, true]) {
       await pg.goto('about:blank'); await pg.goto(origin + u + (viaHash ? '#termin-formular' : ''), { waitUntil: 'load' }); await sleep(300);
       if (!viaHash) {
         await pg.evaluate(() => { const a = document.createElement('a'); a.href = '#termin-formular'; document.body.appendChild(a); a.click(); }); await settle(pg);
@@ -171,12 +174,14 @@ async function run(u, w) {
       const y = await pg.evaluate(() => scrollY); if (y > 50) bad(`reload ${viaHash ? 'with form anchor ' : 'after CTA click '}jumped to y ${Math.round(y)} instead of staying at the top`);
     }
   } catch (e) { bad('test aborted: ' + String(e.message).split('\n')[0]); }
-  finally { report.push(rec); await ctx.close(); }
+  finally { if (!reloadOnly) report.push(rec); await ctx.close(); }
 }
 
 const jobs = routes.flatMap((u) => widths.map((w) => [u, w])); const t0 = Date.now();
 console.log(`B. Browser: ${routes.length} pages × ${widths.join('/')}px`);
 await Promise.all(Array.from({ length: +(arg('jobs') ?? 5) }, async () => { while (jobs.length) await run(...jobs.shift()); }));
+const mw = widths.find((w) => w < 768), reloads = mw ? routes.filter((u) => /^\/standorte\/[a-z-]+\/$/.test(u) && ids.get(u).has('termin-formular')) : [];
+await Promise.all(Array.from({ length: 2 }, async () => { while (reloads.length) await run(reloads.shift(), mw, true); }));
 await br.close(); srv.close();
 if (arg('json')) fs.writeFileSync(arg('json'), JSON.stringify(report));
 // The gate must never pass because the sticky bar silently disappeared from every location page.
