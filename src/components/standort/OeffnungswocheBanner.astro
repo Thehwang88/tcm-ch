@@ -7,14 +7,15 @@
 import baerSvg from '../../data/braunbaer.svg?raw';
 const { k, standortId } = Astro.props;
 const baer = baerSvg.replace('<svg ', '<svg class="ow-baer" width="74" height="41" aria-hidden="true" focusable="false" ');
-const text = k.banner.text.replace('30-Minuten-', '<span class="ow-nw">30-Minuten-</span>');
+// Umbruch nur nach «Kostenloser», nie mitten im zusammengesetzten Wort.
+const angebot = k.banner.angebot.replace(/(\S+-\S+)/, '<span class="ow-nw">$1</span>');
 ---
 <section class="ow-banner" data-ow="on" aria-labelledby="ow-banner-h">
   <div class="ow-in">
     <Fragment set:html={baer} />
     <div class="ow-txt">
       <p class="ow-h"><span id="ow-banner-h">{k.banner.titel}</span> <span class="ow-datum">{k.banner.datum}</span></p>
-      <p class="ow-sub" set:html={text}></p>
+      <p class="ow-sub"><strong class="ow-angebot" set:html={angebot}></strong> <span class="ow-text">{k.banner.text}</span></p>
     </div>
     <a class="ow-cta" href="#termin-formular" data-kf-terminart="checkin" data-care-cta="oeffnungswoche-banner" data-ow-cta="banner">{k.banner.cta}</a>
   </div>
@@ -67,24 +68,32 @@ const text = k.banner.text.replace('30-Minuten-', '<span class="ow-nw">30-Minute
   .ow-banner .ow-h{margin:0;color:#fff!important;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
   .ow-datum{font-size:17px;font-weight:700;letter-spacing:-.01em;color:#FFE3A0;white-space:nowrap}
   .ow-nw{white-space:nowrap}
+  .ow-angebot{font-weight:800;font-size:17px;letter-spacing:-.01em;margin-right:6px}
+  .ow-text{color:rgba(255,255,255,.88)}
   .ow-sub{margin:4px 0 0;text-wrap:balance;font-size:15.5px;line-height:1.45;color:#fff}
   .ow-cta{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:#fff;color:#171B1A;font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.2;text-decoration:none;white-space:nowrap}
   .ow-cta:hover{background:#FFF3D3}
   .ow-cta:focus-visible{outline:3px solid #F4C95D;outline-offset:3px}
-  @media(max-width:900px){.ow-in{gap:16px;padding:14px 20px 16px}.ow-cta{padding:0 18px}}
+  @media(max-width:900px){.ow-in{gap:14px;padding:14px 20px 16px}.ow-cta{padding:0 16px;font-size:15px}.ow-sub{font-size:14.5px;text-wrap:wrap}.ow-angebot{display:block;margin:0;font-size:16px}}
   @media(max-width:640px){
-    .ow-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:12px 20px 16px}
+    .ow-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;padding:8px 16px 10px}
     .ow-baer{width:54px;height:30px}
     .ow-txt{display:contents}
-    .ow-banner .ow-h{flex-direction:column;gap:1px;font-size:19px}
+    .ow-banner .ow-h{flex-direction:column;gap:0;font-size:19px;line-height:1.15}
     .ow-datum{font-size:15.5px}
-    .ow-sub{text-wrap:wrap;grid-column:1/-1;font-size:15px;line-height:1.4}
-    .ow-cta{grid-column:1/-1;margin-top:8px;min-height:46px}
+    .ow-sub{text-wrap:wrap;grid-column:1/-1;margin:1px 0 0;font-size:14px;line-height:1.35}
+    .ow-angebot{font-size:16.5px;line-height:1.25}
+    .ow-cta{grid-column:1/-1;margin-top:5px;min-height:44px;padding:0 14px;font-size:16px}
+  }
+  @media(max-width:389px){
+    .ow-banner .ow-h{font-size:18px}
+    .ow-angebot{font-size:15px;letter-spacing:-.02em}
   }
   @media(max-width:359px){
     .ow-in{gap:4px 10px}
     .ow-baer{width:45px;height:25px}
     .ow-banner .ow-h{font-size:16px;letter-spacing:-.03em}
+    .ow-cta{font-size:15px}
     html:not(.ow-aus) body.tcm-warm .lsr-hero.hlsg.hlsg.hlsg .lsr-ctas > a[data-ow-cta]{font-size:15px!important;padding:10px 12px!important}
   }
   /* Hero-Label während der Kampagne auch mobil (sonst dort ausgeblendet). */

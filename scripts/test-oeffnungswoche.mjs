@@ -34,7 +34,7 @@ for (const slug of imBuild) {
   console.log(`B. Worker ${slug} (Ende ${k.bis})`);
   const [an, etagAn] = await worker(slug, iso(ende - 1000)); const [aus, etagAus] = await worker(slug, iso(ende));
   ok(an === seite(slug) && !etagAn, 'letzte Sekunde: Kampagne unverändert, kein ETag');
-  ok(!/data-ow/.test(aus) && !aus.includes(k.id) && ![k.banner.titel, k.hero.eyebrow, k.hero.cta, k.formular.anlass, k.sticky].some((x) => aus.includes(x)) && !etagAus, 'ab Ende: kein Kampagnenrest im HTML, kein ETag');
+  ok(!/data-ow/.test(aus) && !aus.includes(k.id) && ![k.banner.titel, k.banner.angebot, k.hero.eyebrow, k.hero.cta, k.formular.anlass, k.sticky].some((x) => aus.includes(x)) && !etagAus, 'ab Ende: kein Kampagnenrest im HTML, kein ETag');
   const [fremd, etagFremd] = await worker(slug, iso(ende), '/standorte/st-gallen/');
   ok(fremd === seite(slug) && etagFremd === '"x"', 'andere Standortseiten: Antwort unberührt');
 
@@ -49,7 +49,7 @@ for (const slug of imBuild) {
     return { banner: v('.ow-banner'), text: document.querySelector('main, body').innerText, cta: document.querySelector('[data-care-cta="hero-checkin"]').innerText.trim(), sticky: document.querySelector('.scb-primary').textContent.trim(),
       submit: box.querySelector('[data-kf-submit]').textContent.trim(), padTop: parseInt(getComputedStyle(hero).paddingTop), nav: nav.offsetHeight, ueber: document.documentElement.scrollWidth - innerWidth }; });
   const regulaer = (l) => !l.banner && l.cta.startsWith('30 Min. gratis Termin anfragen') && l.sticky.startsWith('Termin anfragen') && l.submit.startsWith('Gratis Check-in anfragen') && l.padTop === l.nav && !/offenen Tür|Kennenlerntermin/.test(l.text);
-  const aktiv = (l) => l.banner && l.cta === k.hero.cta && l.sticky === k.sticky && l.submit.startsWith(k.formular.submit) && l.padTop === 0 && l.ueber <= 0 && [k.banner.titel, k.banner.datum, k.banner.text, k.banner.cta, k.formular.anlass].every((x) => l.text.includes(x)) && !/TCM 360°-Check-in/.test(l.text);
+  const aktiv = (l) => l.banner && l.cta === k.hero.cta && l.sticky === k.sticky && l.submit.startsWith(k.formular.submit) && l.padTop === 0 && l.ueber <= 0 && [k.banner.titel, k.banner.datum, k.banner.angebot, k.banner.text, k.banner.cta, k.formular.anlass].every((x) => l.text.includes(x)) && !/TCM 360°-Check-in/.test(l.text);
 
   console.log(`C. Browser ${slug}`);
   await Promise.all([[0, 'heute', 1440], [Date.parse('2027-01-01T12:00:00+01:00'), 'nach dem Ende der globalen Aktion (01.01.2027)', 320], [ende - 60000, 'letzte Minute', 390]].map(async ([t, n, w]) => { const p = await open(t, w); ok(aktiv(await lage(p)) && !p.err.length, `aktiv ${n}, ${w}px${p.err.join(' ')}`); await p.close(); }));

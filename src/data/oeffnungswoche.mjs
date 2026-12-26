@@ -13,8 +13,9 @@ export const OEFFNUNGSWOCHEN = {
     banner: {
       titel: 'Tage der offenen Tür in Bern',
       datum: '4.–10. Januar 2027',
-      text: 'Entdecke unsere neue TCM-Praxis in Bern und sichere dir deinen kostenlosen 30-Minuten-Kennenlerntermin.',
-      cta: 'Jetzt gratis Termin sichern',
+      angebot: 'Kostenloser 30-Minuten-Kennenlerntermin',
+      text: 'Lerne unsere neue Praxis in Bern persönlich kennen.',
+      cta: 'Gratis Kennenlerntermin sichern',
     },
     hero: {
       eyebrow: 'Neueröffnung – Tage der offenen Tür',
