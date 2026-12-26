@@ -328,7 +328,7 @@ export function renderKontaktForm(o: KontaktFormOpts): string {
     `<a class="kf-btn kf-btn--outline" href="${telHref(fixedTel)}" data-kf-tel>${PHONE}<span data-kf-tel-text>${esc(fixedTel)}</span></a>` +
     (o.waHref ? `<a class="kf-wa" href="${esc(o.waHref)}" target="_blank" rel="noopener">oder per WhatsApp schreiben</a>` : '') +
     `</div>`) +
-    tsSize + `<script src="/kontakt-form.js?v=20261224-cta" defer></script></div>`
+    tsSize + `<script src="/kontakt-form.js?v=20261226-reload" defer></script></div>`
   );
 }
 

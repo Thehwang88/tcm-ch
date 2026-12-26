@@ -157,6 +157,18 @@ async function run(u, w) {
       await pg.goto('about:blank'); await pg.goto(`${origin}${u}?gclid=TEST#${h}`, { waitUntil: 'load' }); await sleep(200);
       await verify(`deep link #${h}`, '#' + h, h !== 'termin');
     }
+    // 4. Reload: an in-page CTA click leaves no anchor in the URL, and a reload keeps the visitor's scroll position instead of jumping to the form again.
+    if (loc && mob && ids.get(u).has('termin-formular')) for (const viaHash of [false, true]) {
+      await pg.goto('about:blank'); await pg.goto(origin + u + (viaHash ? '#termin-formular' : ''), { waitUntil: 'load' }); await sleep(300);
+      if (!viaHash) {
+        await pg.evaluate(() => { const a = document.createElement('a'); a.href = '#termin-formular'; document.body.appendChild(a); a.click(); }); await sleep(900);
+        const c = await pg.evaluate(() => ({ hash: location.hash, y: scrollY }));
+        if (c.hash) bad(`in-page CTA click left «${c.hash}» in the URL`); if (c.y < 200) bad('in-page CTA click did not scroll to the form');
+      }
+      await pg.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await sleep(300);
+      await pg.reload({ waitUntil: 'load' }); await sleep(700);
+      const y = await pg.evaluate(() => scrollY); if (y > 50) bad(`reload ${viaHash ? 'with form anchor ' : 'after CTA click '}jumped to y ${Math.round(y)} instead of staying at the top`);
+    }
   } catch (e) { bad('test aborted: ' + String(e.message).split('\n')[0]); }
   finally { report.push(rec); await ctx.close(); }
 }

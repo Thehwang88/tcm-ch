@@ -485,13 +485,15 @@
       var u; try { u = new URL(a.getAttribute('href'), location.href); } catch (x) { return; }
       if (u.origin !== location.origin || u.pathname !== location.pathname || !isOurs(u.hash)) return;
       e.preventDefault();
-      if (location.hash !== u.hash) { try { history.pushState(null, '', u.pathname + u.search + u.hash); } catch (x) {} }
+      // Kein pushState: der Anker bliebe in der URL und jeder Reload spränge wieder zum Formular. Deep-Links (URL mit Anker) laufen über initGo unten.
       var wish = a.getAttribute('data-kf-terminart') || (a.getAttribute('data-offer') === 'first30' ? 'checkin' : '') || u.searchParams.get('terminart') || hashWish(u.hash);
       card.__kfGoto(wish, true);
     });
     window.addEventListener('hashchange', function () { if (isOurs(location.hash)) card.__kfGoto(hashWish(location.hash), true); });
     // Direkteinstieg/Reload mit eigenem Anker: Auswahl steht (Prefill oben), nach dem Laden einmal ohne Animation ausrichten.
-    if (isOurs(location.hash)) {
+    // Nur bei echter Navigation: bei Reload und Zurück/Vorwärts stellt der Browser die Scrollposition selbst wieder her.
+    var navType = ''; try { navType = (performance.getEntriesByType('navigation')[0] || {}).type || ''; } catch (x) {}
+    if (isOurs(location.hash) && navType !== 'reload' && navType !== 'back_forward') {
       var initGo = function () { requestAnimationFrame(function () { goTo(false); }); };
       if (document.readyState === 'complete') initGo(); else window.addEventListener('load', initGo, { once: true });
     }

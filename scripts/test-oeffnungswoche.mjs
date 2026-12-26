@@ -57,7 +57,7 @@ for (const slug of imBuild) {
   { const p = await open(ende - 4000); const vor = aktiv(await lage(p)); await pause(4800); ok(vor && regulaer(await lage(p)), 'offener Tab schaltet am Ende selbst zurück'); await p.close(); }
 
   const klick = async (w, sel, name) => {
-    const p = await open(0, w); if (name === 'mobile_sticky') { await p.evaluate(() => document.querySelector('#page-standort').scrollIntoView({ behavior: 'instant' })); await pause(700); }
+    const p = await open(0, w); if (name === 'mobile_sticky') { await p.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight * 0.4, behavior: 'instant' })); await p.waitForSelector('.scb-bar.is-visible .scb-primary', { visible: true, timeout: 8000 }); await pause(700); }
     await p.evaluate(() => { const r = document.querySelector('#anfrage-box input[name=terminart][value=behandlung]'); r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); window.dataLayer = window.dataLayer || []; window.__n = window.dataLayer.length; });
     await pause(200); await p.click(sel); await pause(1900);
     const r = await p.evaluate(() => { const c = document.querySelector('#anfrage-box'), q = c.getBoundingClientRect(), ev = window.dataLayer.slice(window.__n).filter((x) => x && x.event); const f = c.querySelector('input[name=telefon]').getBoundingClientRect();
