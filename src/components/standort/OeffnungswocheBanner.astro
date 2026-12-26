@@ -17,10 +17,10 @@ const angebot = k.banner.angebot.replace(/(\S+-\S+)/, '<span class="ow-nw">$1</s
       <p class="ow-h"><span id="ow-banner-h">{k.banner.titel}</span> <span class="ow-datum">{k.banner.datumKurz ? <><span class="ow-text-d">{k.banner.datum}</span><span class="ow-text-m">{k.banner.datumKurz}</span></> : k.banner.datum}</span></p>
       <p class="ow-sub"><strong class="ow-angebot" set:html={angebot}></strong> {k.banner.textMobil ? <><span class="ow-text ow-text-d">{k.banner.text}</span><span class="ow-text ow-text-m">{k.banner.textMobil}</span></> : <span class="ow-text">{k.banner.text}</span>}</p>
     </div>
-    <a class="ow-cta" href="#termin-formular" data-kf-terminart="checkin" data-care-cta="oeffnungswoche-banner" data-ow-cta="banner">{k.banner.cta}</a>
+    <a class="ow-cta" href={k.seite?.ziel ?? '#termin-formular'} data-kf-terminart="checkin" data-en-wish={k.seite?.wish ? 'checkin' : undefined} data-care-cta="oeffnungswoche-banner" data-ow-cta="banner">{k.banner.cta}</a>
   </div>
 </section>
-<script is:inline data-ow="on" define:vars={{ K: k.id, BIS: k.bis, SUBMIT: k.formular.submit, WUNSCH: k.formular.wunschzeit, STICKY: k.sticky, ORT: standortId, KARTE: k.karte }}>
+<script is:inline data-ow="on" define:vars={{ K: k.id, BIS: k.bis, SUBMIT: k.formular.submit, WUNSCH: k.formular.wunschzeit, STICKY: k.sticky, ORT: standortId, KARTE: k.karte ?? null, SEITE: k.seite ?? null, LANG: k.sprache ?? null }}>
 (function () {
   var html = document.documentElement, bis = new Date(BIS).getTime(), zurueck = [];
   var vorbei = function () { return Date.now() >= bis; };
@@ -36,7 +36,8 @@ const angebot = k.banner.angebot.replace(/(\S+-\S+)/, '<span class="ow-nw">$1</s
   window.addEventListener('click', function (e) {
     var a = e.target && e.target.closest && e.target.closest('[data-ow-cta]');
     if (!a || vorbei()) return;
-    (window.dataLayer = window.dataLayer || []).push({ event: 'kampagne_cta_click', kampagne: K, cta_position: a.getAttribute('data-ow-cta'), standort: ORT });
+    var ev = { event: 'kampagne_cta_click', kampagne: K, cta_position: a.getAttribute('data-ow-cta'), standort: ORT }; if (LANG) ev.sprache = LANG;
+    (window.dataLayer = window.dataLayer || []).push(ev);
   }, true);
   // Läuft vor kontakt-form.js (defer) und vor dem ersten Einblenden der Sticky-Leiste.
   document.addEventListener('readystatechange', function start() {
@@ -49,12 +50,38 @@ const angebot = k.banner.angebot.replace(/(\S+-\S+)/, '<span class="ow-nw">$1</s
       var wz = card.querySelector('input[name="wunschzeit"]'), wzAlt = wz && wz.getAttribute('placeholder');
       if (wz) { wz.setAttribute('placeholder', WUNSCH); zurueck.push(function () { wz.setAttribute('placeholder', wzAlt); }); }
     });
-    var p = document.querySelector('.scb-bar .scb-primary'); if (!p) return;
+    // Funnel und englische Seiten (SEITE): Gratis-Termin über Radio, Wunsch-Button oder Nachricht vorwählen; der Sendebutton
+    // trägt den Kampagnentext nur, solange der Gratis-Termin gewählt ist.
+    if (SEITE) {
+      var feld = function () { return SEITE.msg && document.querySelector(SEITE.msg.sel); };
+      var frei = function () {
+        if (SEITE.radio) { var r = document.getElementById(SEITE.radio); return !!r && r.checked; }
+        if (SEITE.wish) return !!document.querySelector('.en-zh-wishes [data-en-wish="checkin"][aria-pressed="true"]');
+        var m = feld(); return !!m && m.value.indexOf(SEITE.msg.text) === 0;
+      };
+      var sb = SEITE.submit && document.querySelector(SEITE.submit), sbAlt = sb && sb.textContent;
+      var sync = function () { if (sb && (sb.textContent === sbAlt || sb.textContent === SUBMIT)) sb.textContent = !vorbei() && frei() ? SUBMIT : sbAlt; };
+      var spaeter = function () { setTimeout(sync, 0); };
+      var klick = function (e) {
+        var t = e.target && e.target.closest ? e.target : null; if (!t) return;
+        if (t.closest('[data-ow-cta]') && !vorbei()) {
+          var r = SEITE.radio && document.getElementById(SEITE.radio), m = feld();
+          if (r && !r.disabled && !r.checked) r.click();
+          if (m && m.value.indexOf(SEITE.msg.text) !== 0) m.value = SEITE.msg.text + m.value;
+        }
+        if (t.closest('[data-ow-cta],[data-en-wish]')) spaeter();
+      };
+      document.addEventListener('click', klick, true);
+      ['change', 'input', 'reset'].forEach(function (n) { document.addEventListener(n, spaeter); });
+      zurueck.push(function () { document.removeEventListener('click', klick, true); if (sb && sb.textContent === SUBMIT) sb.textContent = sbAlt; });
+    }
+    var p = document.querySelector((SEITE && SEITE.sticky) || '.scb-bar .scb-primary'); if (!p) return;
     // St. Gallen: die Leiste hat das Label bereits in .scb-l1 verpackt (StickyCtaBar).
     var l1 = p.querySelector('.scb-l1'), n = l1 ? l1.firstChild : [].filter.call(p.childNodes, function (x) { return x.nodeType === 3 && x.nodeValue.trim(); })[0]; if (!n) return;
     var altText = n.nodeValue; n.nodeValue = l1 ? STICKY : ' ' + STICKY + ' '; p.setAttribute('data-ow-cta', 'mobile_sticky');
-    var wahl = function () { var c = document.getElementById(KARTE); if (c && window.kfGoto) window.kfGoto(c, { terminart: 'checkin' }); };
+    var wahl = function () { var c = KARTE && document.getElementById(KARTE); if (c && window.kfGoto) window.kfGoto(c, { terminart: 'checkin' }); };
     p.addEventListener('click', wahl);
+    if (SEITE && SEITE.wish) { p.setAttribute('data-en-wish', 'checkin'); zurueck.push(function () { p.removeAttribute('data-en-wish'); }); }
     zurueck.push(function () { n.nodeValue = altText; p.removeAttribute('data-ow-cta'); p.removeEventListener('click', wahl); });
   });
 })();
@@ -65,6 +92,16 @@ const angebot = k.banner.angebot.replace(/(\S+-\S+)/, '<span class="ow-nw">$1</s
   /* Markenblau dominant; Bern nur als Akzent: goldener Bär, feine rot-goldene Abschlusslinie, schwarze Schrift auf dem Button. */
   .ow-banner{margin-top:var(--header-h,76px);background:#155FC4;color:#fff;font-family:var(--font-sans,'Figtree',system-ui,sans-serif);border-bottom:3px solid var(--ow-l1,#C8102E);box-shadow:inset 0 -2px 0 var(--ow-l2,#F4C95D)}
   html:not(.ow-aus) .ow-banner ~ .lsr-hero.hlsg{padding-top:0!important}
+  /* Zürich-Funnel: Banner steht vor .akz, deren Kopfabstand entfällt. Englische Seiten: <main> ist bereits unter dem Header. */
+  html:not(.ow-aus) .ow-banner ~ .akz{padding-top:0!important}
+  html[lang^="en"] .ow-banner{margin-top:0}
+  html[lang^="en"]:not(.ow-aus) main.akz:has(> .ow-banner){padding-top:0!important}
+  /* Formularkopf ausserhalb der Standort-Karte (Funnel, englische Seiten). */
+  .ow-kopf--s{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:10px 14px;border-radius:14px;background:#155FC4;color:#fff;box-shadow:inset 0 -2px 0 var(--ow-k,#F4C95D);font-family:var(--font-sans,'Figtree',system-ui,sans-serif)}
+  .ow-kopf--s .ow-kopf-t{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;font-size:17px;line-height:1.25;letter-spacing:-.01em;color:#fff}
+  .ow-form-t{margin:0 0 4px;font-family:var(--font-sans,'Figtree',system-ui,sans-serif);font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.25;color:#020B10}
+  .ow-form-z{margin:0 0 14px;font-size:14.5px;line-height:1.45;color:#566B78}
+  @media(max-width:389px){.ow-kopf--s .ow-kopf-t{font-size:15px}.ow-kopf--s{gap:8px;padding:8px 12px}}
   .ow-in{max-width:1360px;margin:0 auto;padding:14px 40px 16px;display:flex;align-items:center;gap:22px}
   .ow-baer{flex:0 0 auto;color:#F4C95D}
   .ow-txt{flex:1 1 auto;min-width:0}

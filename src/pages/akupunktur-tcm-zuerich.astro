@@ -11,7 +11,9 @@ import { therapyCardsGridHtml } from '../data/therapy-cards';
 import { cardHref, clinicById } from '../lib/standort-card';
 import { NETZ_THERAPIEN } from '../data/standorte';
 import '../styles/zh-bahnhof-popup.css';
-import '../styles/zh-advent-2026.css';
+import OeffnungswocheBanner from '../components/standort/OeffnungswocheBanner.astro';
+import { kampagneSeite, owText } from '../data/oeffnungswoche.mjs';
+import { owFormKopf } from '../lib/oeffnungswoche';
 import '../styles/location-hero.css';
 
 // Zürcher Standort-Optionen im Termin-Formular aus der zentralen Quelle (src/data/zuerich-termin.ts)
@@ -83,59 +85,39 @@ const zhCards = '<div class="sc-grid sc-grid--3 zh-home-loc-grid">' +
     });
   })();</script>`;
 
-// The December offer is not a new discount: this routes patients to the
-// EXISTING free 30-minute check-in option, and keeps all three Zurich clinics.
-// It is hidden by default and revealed only during December 2026 in Zurich time.
-// No duplicated forms, no global offers and no additional layout on other pages.
-const ZH_ADVENT_ANCHOR = '  </section>\n\n<section class="section" id="standorte">';
-if (rawBody.split(ZH_ADVENT_ANCHOR).length !== 2) {
-  throw new Error('Zürich Advent: unique post-hero insertion point missing');
-}
-const ZH_ADVENT_HTML = `  </section>
-
-<section class="zh-advent-2026" id="zh-advent-2026" aria-label="Zürcher Adventswochen 2026" hidden>
-  <div class="wrap zh-advent-2026__inner">
-    <div class="zh-advent-2026__copy">
-      <div class="zh-advent-2026__kicker">ZÜRCHER ADVENTSWOCHEN <span>· BIS 31.12.</span></div>
-      <h2>30 Minuten gratis kennenlernen.</h2>
-      <p>Unverbindliches Gespräch ohne Behandlung. Wir helfen dir, den passenden Standort und Termin in Zürich zu finden.</p>
-    </div>
-    <a class="zh-advent-2026__cta" href="#zh-funnel" data-zh-advent-checkin>Gratis Kennenlerntermin anfragen <span aria-hidden="true">→</span></a>
-  </div>
-</section>
-<script>
-(function(){
-  var banner=document.getElementById('zh-advent-2026');
-  if(!banner)return;
-  // Zurich local calendar date: no stale offer after 31 December 2026.
-  var parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
-  var d={};parts.forEach(function(p){if(p.type!=='literal')d[p.type]=Number(p.value);});
-  if(d.year!==2026||d.month!==12||d.day<1||d.day>31)return;
-  banner.hidden=false;
-  var link=banner.querySelector('[data-zh-advent-checkin]');
-  if(link)link.addEventListener('click',function(){
-    // Preselect the existing free check-in in the Zürich funnel. Native click
-    // triggers the form's existing radio/change handling, if installed.
-    var checkin=document.getElementById('zh-ta-checkin');
-    if(checkin&&!checkin.disabled&&!checkin.checked)checkin.click();
-    window.dataLayer=window.dataLayer||[];
-    window.dataLayer.push({event:'zh_hub_cta_click',placement:'advent_2026'});
-  });
-})();
-</script>
-
-<section class="section" id="standorte">`;
+// Befristete Kampagne «Tage der offenen Tür in Zürich» (src/data/oeffnungswoche.mjs) ersetzt die frühere Dezember-Aktion:
+// Banner über dem Hero, Hero-Label/-Text/-Button und Formularkopf doppelt (regulär + Kampagne), damit Worker und Browser
+// nach dem Ende ohne neuen Build die reguläre Fassung zeigen. Kein neues Angebot: bestehender Gratis-Kennenlerntermin.
+const ow = kampagneSeite('/akupunktur-tcm-zuerich/');
+const owErsetze = (html: string, alt: string, neu: string) => {
+  if (html.split(alt).length !== 2) throw new Error('akupunktur-tcm-zuerich: Kampagnen-Anker fehlt: ' + alt.slice(0, 60));
+  return html.replace(alt, neu);
+};
+const mitKampagne = (html: string) => {
+  if (!ow) return html;
+  const E = '<span class="lsr-eyebrow">', L = '<p class="lsr-lead">', M = '<p class="lsr-lead zh-hero-mobile-summary">';
+  const eyebrow = 'TCM.ch Netzwerk · Zürich', lead = 'Drei Standorte in Zürich: Bahnhofstrasse, Oerlikon und Höngg. Wir helfen dir, die passende Praxis und einen Termin zu finden.', mobil = 'Wir finden den passenden Standort und Termin für dich.';
+  const cta = `placement:'hero'})">Termin anfragen</a>`, sub = '<p class="kf-kopf-sub">Wir melden uns mit einem passenden Termin an einem unserer Zürcher Standorte.</p>';
+  const kopf = '<div class="kf-kopf"><h3 class="kf-h inline-form-title">Termin bei TCM.ch finden</h3>';
+  let h = owErsetze(html, E + eyebrow + '</span>', E + owText(eyebrow, ow.hero.eyebrow) + '</span>');
+  h = owErsetze(h, L + lead + '</p>', L + owText(lead, ow.hero.lead) + '</p>');
+  h = owErsetze(h, M + mobil + '</p>', M + owText(mobil, ow.hero.leadMobil) + '</p>');
+  h = owErsetze(h, cta, `placement:'hero'})" data-ow-cta="hero">${owText('Termin anfragen', ow.hero.cta)}</a>`);
+  h = owErsetze(h, kopf, owFormKopf(ow, true) + kopf);
+  // Unter dem Formulartitel (auch mobil sichtbar): Kampagnenzeile; die Terminart wählt man weiterhin selbst.
+  return owErsetze(h, sub + '</div>', sub + '</div>' + `<p class="ow-form-z" data-ow="on">${ow.formular.zeile} Wähle unten den Gratis-Kennenlerntermin oder den Ersttermin mit Behandlung. Termine nach Verfügbarkeit.</p>`);
+};
 
 const body = (ZH_HAS_LEGACY_SELECT ? rawBody.replace(
   ZH_ALT,
   `<select class="form-select" name="standort" id="zh-standort"><option value="">Egal - bitte empfehlen</option>${zhStandortOptionsHtml()}</select>`,
 ) : rawBody).replace(ZH_KARTEN, therapyCardsGridHtml(ZH_TOP8))
-  .replace(ZH_STANDORTE, zhCards)
-  .replace(ZH_ADVENT_ANCHOR, ZH_ADVENT_HTML);
+  .replace(ZH_STANDORTE, zhCards);
+const seite = mitKampagne(body);
 
 // Brand Signature direkt vor dem End-CTA (nach FAQ): Standortfinder, Quartiere und Funnel bleiben ungestört.
 const END_CTA = '<section class="cta-band" style="background:#F2F4F2;padding:48px 0">';
-const endCtaAt = body.lastIndexOf(END_CTA);
+const endCtaAt = seite.lastIndexOf(END_CTA);
 if (endCtaAt < 0) throw new Error('akupunktur-tcm-zuerich: End-CTA nicht gefunden');
 
 const title = 'TCM & Akupunktur Zürich: Chinesische Medizin | TCM.ch';
@@ -187,7 +169,8 @@ const schema = [
   },
 ];
 ---
-<SpaPage title={title} description={description} path="/akupunktur-tcm-zuerich" body={body.slice(0, endCtaAt)} bodyAfter={body.slice(endCtaAt)} schema={schema}>
+<SpaPage title={title} description={description} path="/akupunktur-tcm-zuerich" body={seite.slice(0, endCtaAt)} bodyAfter={seite.slice(endCtaAt)} schema={schema}>
+  {ow && <OeffnungswocheBanner k={ow} standortId="zuerich-hub" />}
   <!-- Mobile Sticky-CTA (bestehende Komponente; erscheint erst nach dem Hero) -->
   <StickyCta prefill="Hallo, ich suche eine TCM-Praxis in Zürich." formTarget="#zh-funnel" heroSelector=".lsr-hero" />
   <div slot="pre-footer"><section class="section"><div class="wrap"><p class="section-sub">Du suchst eine Praxis in Küsnacht, Zollikon oder am rechten Zürichseeufer? <a href="/akupunktur-goldkueste/">Goldküste: bestehende Praxen und mögliche neue Standorte</a>.</p></div></section><ClinicConcierge isZurichHub /></div>
