@@ -57,10 +57,14 @@ const photos = [
  {src:'https://cdn.prod.website-files.com/67b0345c66f48f117fbcc562/685ba70fc3905327089d7168_tinywow_579A1800_81910170.webp',alt:'Praxis Hwang reception in Kreuzlingen',label:'Praxis Hwang · since 2012',cls:'heritage-tile--hwang',w:1200,h:800},
  {src:architecture.timberCorridor.originalReferenceUrl,alt:'Light-filled timber corridor at Wonnam Temple in Seoul',label:'Won Buddhist roots · Seoul',cls:'heritage-tile--corridor',w:667,h:1000}
 ];
+import OeffnungswocheBanner from '../../components/standort/OeffnungswocheBanner.astro';
+import { kampagneSeite } from '../../data/oeffnungswoche.mjs';
+const ow = kampagneSeite('/en/');
 ---
 
 <Layout title="Acupuncture & TCM in Switzerland · English-speaking appointments | TCM.ch"
  description="Acupuncture & Traditional Chinese Medicine across German-speaking Switzerland, with requests and appointments in English. Clinics in Zürich, Winterthur, St. Gallen, Basel and Bern." path="/en/" schema={[...schema,faqLd]} homeMirror>
+ {ow && <OeffnungswocheBanner k={ow} standortId="home" />}
  <Fragment set:html={enHome.hero}/>
  <WinterSnow target="#heroPatient"/>
  <Fragment set:html={enHome.trust}/>
