@@ -161,12 +161,13 @@ async function run(u, w) {
     if (loc && mob && ids.get(u).has('termin-formular')) for (const viaHash of [false, true]) {
       await pg.goto('about:blank'); await pg.goto(origin + u + (viaHash ? '#termin-formular' : ''), { waitUntil: 'load' }); await sleep(300);
       if (!viaHash) {
-        await pg.evaluate(() => { const a = document.createElement('a'); a.href = '#termin-formular'; document.body.appendChild(a); a.click(); }); await sleep(900);
+        await pg.evaluate(() => { const a = document.createElement('a'); a.href = '#termin-formular'; document.body.appendChild(a); a.click(); }); await settle(pg);
         const c = await pg.evaluate(() => ({ hash: location.hash, y: scrollY }));
         if (c.hash) bad(`in-page CTA click left «${c.hash}» in the URL`); if (c.y < 200) bad('in-page CTA click did not scroll to the form');
       }
-      await pg.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await sleep(300);
-      await pg.reload({ waitUntil: 'load' }); await sleep(700);
+      // Back to the top and wait until late alignment corrections of the form scroll are over, so the reload starts from y 0.
+      await pg.waitForFunction(() => { if (scrollY > 2) { scrollTo({ top: 0, behavior: 'instant' }); window.__t0 = 0; return false; } window.__t0 = window.__t0 || Date.now(); return Date.now() - window.__t0 > 600; }, { timeout: 8000, polling: 100 });
+      await pg.reload({ waitUntil: 'load' }); await settle(pg);
       const y = await pg.evaluate(() => scrollY); if (y > 50) bad(`reload ${viaHash ? 'with form anchor ' : 'after CTA click '}jumped to y ${Math.round(y)} instead of staying at the top`);
     }
   } catch (e) { bad('test aborted: ' + String(e.message).split('\n')[0]); }
