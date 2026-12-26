@@ -143,35 +143,44 @@ const funnelDe = zuerich('unsere TCM-Praxen in Zürich', {
   leadMobil: 'Lerne unsere Zürcher Praxen jetzt persönlich kennen.',
 });
 export const SEITEN = {
-  // Startseite: nur ein gemeinsames Banner (ohne Regionalsymbole) und der Hinweis im Gratis-Angebot; Hero, H1 und Formular bleiben.
+  // Startseite: nur ein gemeinsames Banner (ohne Regionalsymbole, je ein Button pro Standort, siehe ziele) und der Hinweis im Gratis-Angebot; Hero, H1 und Formular bleiben.
   '/': {
     id: 'tage_der_offenen_tuer_2027', sprache: 'de', nurBanner: true, ...ZEITRAUM,
     ohneSymbol: true, linie: ['#F4C95D', '#FFFFFF'], kopfLinie: '#F4C95D',
     banner: {
       titel: 'Tage der offenen Tür', datum: ZEITRAUM.datum, datumKurz: ZEITRAUM.kurz,
       angebot: 'Kostenloser 30-Minuten-Kennenlerntermin',
-      text: 'In Bern, St. Gallen und Zürich.',
-      cta: 'Gratis Kennenlerntermin sichern',
+      text: 'Bern: Termine ab Januar.',
     },
+    // Ein Button je Standort; erscheint nur, solange dessen eigene Kampagne (kampagne = Slug oder Pfad) läuft.
+    ziele: [
+      { name: 'Bern', ort: 'bern', href: '/standorte/bern/', kampagne: 'bern' },
+      { name: 'St. Gallen', ort: 'st-gallen', href: '/standorte/st-gallen/', kampagne: 'st-gallen' },
+      { name: 'Zürich', ort: 'zuerich', href: '/akupunktur-tcm-zuerich/', kampagne: '/akupunktur-tcm-zuerich/' },
+    ],
     hinweis: 'Ohne Behandlung. Eine spätere Therapie wird regulär verrechnet. Tage der offenen Tür bis 10.01.2027 in Bern, St. Gallen und Zürich: Termine nach Verfügbarkeit, in Bern ab der Eröffnung im Januar 2027.',
-    formular: {}, seite: { ziel: '#home-contact-form' },
+    formular: {},
   },
   '/akupunktur-tcm-zuerich/': {
     ...funnelDe, karte: undefined,
     banner: { ...funnelDe.banner, textMobil: 'Lerne unsere Praxen persönlich kennen.' },
     seite: { ziel: '#zh-funnel', radio: 'zh-ta-checkin', sticky: '#stickyCta .sc-btn--form', submit: '[data-kf-huelle="zuerich-funnel"] button[type="submit"]' },
   },
-  // Englische Startseite: nur das gemeinsame Banner; der Klick schreibt den Gratis-Wunsch in die Nachricht (keine Terminart-Auswahl).
+  // Englische Startseite: nur das gemeinsame Banner mit je einem Button pro Standort (englische Zielseiten).
   '/en/': {
     id: 'tage_der_offenen_tuer_2027', sprache: 'en', nurBanner: true, ...ZEITRAUM,
     ohneSymbol: true, linie: ['#F4C95D', '#FFFFFF'], kopfLinie: '#F4C95D',
     banner: {
       titel: 'Open Days', datum: ZEITRAUM.en, datumKurz: ZEITRAUM.enKurz,
       angebot: 'Free 30-minute introductory consultation',
-      text: 'In St. Gallen, Zurich and Bern (from January).',
-      cta: 'Book your free consultation',
+      text: 'Bern: appointments from January.',
     },
-    formular: {}, seite: { ziel: '#home-contact-form', msg: { sel: '#en-home-form [name="anliegen"]', text: EN_WUNSCH } },
+    ziele: [
+      { name: 'Bern', ort: 'bern', href: '/en/locations/bern/', kampagne: 'bern' },
+      { name: 'St. Gallen', ort: 'st-gallen', href: '/en/locations/st-gallen/', kampagne: 'st-gallen' },
+      { name: 'Zurich', ort: 'zuerich', href: '/en/acupuncture-zurich/', kampagne: '/en/acupuncture-zurich/' },
+    ],
+    formular: {},
   },
   '/en/acupuncture-zurich/': zuerichEn('our TCM clinics in Zurich', {
     lead: 'Three locations in Zürich: Bahnhofstrasse, Oerlikon and Höngg. Discover our clinics during our open days, in English.',
