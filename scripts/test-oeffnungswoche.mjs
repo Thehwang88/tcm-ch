@@ -28,14 +28,18 @@ const srv = http.createServer((q, r) => { let p = path.join(DIST, decodeURICompo
 await new Promise((r) => srv.listen(0, r)); const BASE = `http://localhost:${srv.address().port}`;
 const browser = await puppeteer.launch({ executablePath: process.env.CHROMIUM || undefined, args: ['--no-sandbox'] });
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+// Reguläre Fassung je Standort (nach dem Ende): Sendebutton, ein Satz des regulären Angebots.
+const REG = { bern: { submit: 'Gratis Check-in anfragen', text: 'Du entscheidest danach in Ruhe' }, 'st-gallen': { submit: 'Gratis Erstgespräch anfragen', text: 'Dein Erstgespräch ist gratis' } };
+const FREMD = '/standorte/basel/';
 
 for (const slug of imBuild) {
+  const reg = REG[slug]; if (!reg) { ok(false, `${slug}: REG-Eintrag im Test fehlt`); continue; }
   const k = OEFFNUNGSWOCHEN[slug], ende = Date.parse(k.bis), iso = (t) => new Date(t).toISOString();
   console.log(`B. Worker ${slug} (Ende ${k.bis})`);
   const [an, etagAn] = await worker(slug, iso(ende - 1000)); const [aus, etagAus] = await worker(slug, iso(ende));
   ok(an === seite(slug) && !etagAn, 'letzte Sekunde: Kampagne unverändert, kein ETag');
   ok(!/data-ow/.test(aus) && !aus.includes(k.id) && ![k.banner.titel, k.banner.angebot, k.hero.eyebrow, k.hero.cta, k.formular.zeile, k.formular.punkte[3], k.sticky].some((x) => aus.includes(x)) && !etagAus, 'ab Ende: kein Kampagnenrest im HTML, kein ETag');
-  const [fremd, etagFremd] = await worker(slug, iso(ende), '/standorte/st-gallen/');
+  const [fremd, etagFremd] = await worker(slug, iso(ende), FREMD);
   ok(fremd === seite(slug) && etagFremd === '"x"', 'andere Standortseiten: Antwort unberührt');
 
   const open = async (now, w = 390) => {
@@ -44,12 +48,12 @@ for (const slug of imBuild) {
     if (now) await p.evaluateOnNewDocument((t) => { const D = Date, off = t - D.now(); window.Date = class extends D { constructor(...a) { a.length ? super(...a) : super(D.now() + off); } static now() { return D.now() + off; } }; }, now);
     await p.goto(`${BASE}/standorte/${slug}/`, { waitUntil: 'load' }); await pause(400); return p;
   };
-  const lage = (p) => p.evaluate(() => { const v = (s) => { const e = document.querySelector(s); return !!e && e.getClientRects().length > 0; }; const box = document.querySelector('#anfrage-box');
+  const lage = (p) => p.evaluate((karte) => { const v = (s) => { const e = document.querySelector(s); return !!e && e.getClientRects().length > 0; }; const box = document.getElementById(karte);
     const hero = document.querySelector('.lsr-hero'), nav = document.querySelector('#mainNav');
     return { banner: v('.ow-banner'), text: document.querySelector('main, body').innerText, cta: document.querySelector('[data-care-cta="hero-checkin"]').innerText.trim(), sticky: document.querySelector('.scb-primary').textContent.trim(),
-      submit: box.querySelector('[data-kf-submit]').textContent.trim(), kopf: v('#anfrage-box .ow-kopf'), wz: box.querySelector('[name=wunschzeit]').placeholder, padTop: parseInt(getComputedStyle(hero).paddingTop), nav: nav.offsetHeight, ueber: document.documentElement.scrollWidth - innerWidth }; });
-  const regulaer = (l) => !l.banner && !l.kopf && l.wz !== k.formular.wunschzeit && /Du entscheidest danach in Ruhe/.test(l.text) && l.cta.startsWith('30 Min. gratis Termin anfragen') && l.sticky.startsWith('Termin anfragen') && l.submit.startsWith('Gratis Check-in anfragen') && l.padTop === l.nav && !/offenen Tür|Kennenlerntermin/.test(l.text);
-  const aktiv = (l) => l.banner && l.kopf && l.wz === k.formular.wunschzeit && l.cta === k.hero.cta && l.sticky === k.sticky && l.submit.startsWith(k.formular.submit) && l.padTop === 0 && l.ueber <= 0 && [k.banner.titel, k.banner.datum, k.banner.angebot, k.banner.text, k.banner.cta, k.formular.zeile, ...k.formular.punkte].every((x) => l.text.includes(x)) && !/TCM 360°-Check-in/.test(l.text);
+      submit: box.querySelector('[data-kf-submit]').textContent.trim(), kopf: v('#' + karte + ' .ow-kopf'), wz: box.querySelector('[name=wunschzeit]').placeholder, padTop: parseInt(getComputedStyle(hero).paddingTop), nav: nav.offsetHeight, ueber: document.documentElement.scrollWidth - innerWidth }; }, k.karte);
+  const regulaer = (l) => !l.banner && !l.kopf && l.wz !== k.formular.wunschzeit && l.text.includes(reg.text) && l.cta.startsWith('30 Min. gratis Termin anfragen') && l.sticky.startsWith('Termin anfragen') && l.submit.startsWith(reg.submit) && l.padTop === l.nav && !/offenen Tür|Kennenlerntermin/.test(l.text);
+  const aktiv = (l) => l.banner && l.kopf && l.wz === k.formular.wunschzeit && l.cta === k.hero.cta && l.sticky === k.sticky && l.submit.startsWith(k.formular.submit) && l.padTop === 0 && l.ueber <= 0 && [k.banner.titel, k.banner.datum, k.banner.angebot, k.banner.cta, k.formular.zeile, ...k.formular.punkte].every((x) => l.text.includes(x)) && [k.banner.text, k.banner.textMobil].some((x) => x && l.text.includes(x)) && !l.text.includes(reg.text);
 
   console.log(`C. Browser ${slug}`);
   await Promise.all([[0, 'heute', 1440], [Date.parse('2027-01-01T12:00:00+01:00'), 'nach dem Ende der globalen Aktion (01.01.2027)', 320], [ende - 60000, 'letzte Minute', 390]].map(async ([t, n, w]) => { const p = await open(t, w); ok(aktiv(await lage(p)) && !p.err.length, `aktiv ${n}, ${w}px${p.err.join(' ')}`); await p.close(); }));
@@ -58,10 +62,10 @@ for (const slug of imBuild) {
 
   const klick = async (w, sel, name) => {
     const p = await open(0, w); if (name === 'mobile_sticky') { await p.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight * 0.4, behavior: 'instant' })); await p.waitForSelector('.scb-bar.is-visible .scb-primary', { visible: true, timeout: 8000 }); await pause(700); }
-    await p.evaluate(() => { const r = document.querySelector('#anfrage-box input[name=terminart][value=behandlung]'); r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); window.dataLayer = window.dataLayer || []; window.__n = window.dataLayer.length; });
+    await p.evaluate((karte) => { const r = document.querySelector('#' + karte + ' input[name=terminart][value=behandlung]'); r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); window.dataLayer = window.dataLayer || []; window.__n = window.dataLayer.length; }, k.karte);
     await pause(200); await p.click(sel); await pause(1900);
-    const r = await p.evaluate(() => { const c = document.querySelector('#anfrage-box'), q = c.getBoundingClientRect(), ev = window.dataLayer.slice(window.__n).filter((x) => x && x.event); const f = c.querySelector('input[name=telefon]').getBoundingClientRect();
-      return { dialog: !!c.closest('dialog[open]'), top: q.top, sicht: q.top < innerHeight * .6 && q.bottom > 100 && f.height > 0, wahl: c.querySelector('input[name=terminart]:checked')?.value, frei: [...c.querySelectorAll('input[name=terminart]')].every((x) => !x.disabled), ort: c.getAttribute('data-kf-standort-id'), k: ev.filter((x) => x.event === 'kampagne_cta_click'), conv: ev.some((x) => /formular_senden|submit|generate_lead/.test(x.event)), pfad: location.pathname }; });
+    const r = await p.evaluate((karte) => { const c = document.getElementById(karte), q = c.getBoundingClientRect(), ev = window.dataLayer.slice(window.__n).filter((x) => x && x.event); const f = c.querySelector('input[name=telefon]').getBoundingClientRect();
+      return { dialog: !!c.closest('dialog[open]'), top: q.top, sicht: q.top < innerHeight * .6 && q.bottom > 100 && f.height > 0, wahl: c.querySelector('input[name=terminart]:checked')?.value, frei: [...c.querySelectorAll('input[name=terminart]')].every((x) => !x.disabled), ort: c.getAttribute('data-kf-standort-id'), k: ev.filter((x) => x.event === 'kampagne_cta_click'), conv: ev.some((x) => /formular_senden|submit|generate_lead/.test(x.event)), pfad: location.pathname }; }, k.karte);
     ok(r.sicht && r.dialog === (name === 'hero') && r.wahl === 'checkin' && r.frei && r.ort === slug && r.k.length === 1 && r.k[0].cta_position === name && r.k[0].kampagne === k.id && !r.conv && !p.posts && !p.err.length && r.pfad === `/standorte/${slug}/`, `${w}px ${name}: Formular sichtbar, Gratis-Termin gewählt, 1 Klick-Event, keine Conversion`);
     await p.close();
   };

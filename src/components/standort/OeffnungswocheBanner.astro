@@ -1,26 +1,26 @@
 ---
-// Eröffnungsbanner eines Standorts (src/data/oeffnungswoche.mjs), direkt unter dem fixen Header, scrollt mit der Seite.
+// Kampagnenbanner eines Standorts (src/data/oeffnungswoche.mjs), direkt unter dem fixen Header, scrollt mit der Seite.
 // Bärensymbol src/data/braunbaer.svg: Braunbär (Ursus arctos) von Margot Michaud, CC0 1.0 (kommerziell frei), Quelle
 // https://www.phylopic.org/images/5629fae2-1da6-479d-bfeb-08a59a58121a. Bewusst NICHT der Bär aus dem Berner Wappen:
 // Wappenzeichen und Verwechselbares sind dem Gemeinwesen vorbehalten (WSchG Art. 8, Beweislast Art. 19, Strafe Art. 28).
 // Das Skript setzt zusätzlich Button- und Sticky-Text, meldet Kampagnen-Klicks (keine Conversion) und schaltet am Ende alles zurück.
-import baerSvg from '../../data/braunbaer.svg?raw';
+import { owSymbol } from '../../lib/oeffnungswoche';
 const { k, standortId } = Astro.props;
-const baer = baerSvg.replace('<svg ', '<svg class="ow-baer" width="74" height="41" aria-hidden="true" focusable="false" ');
+const baer = owSymbol(k);
 // Umbruch nur nach «Kostenloser», nie mitten im zusammengesetzten Wort.
 const angebot = k.banner.angebot.replace(/(\S+-\S+)/, '<span class="ow-nw">$1</span>');
 ---
-<section class="ow-banner" data-ow="on" aria-labelledby="ow-banner-h">
+<section class="ow-banner" data-ow="on" aria-labelledby="ow-banner-h" style={`--ow-l1:${k.linie[0]};--ow-l2:${k.linie[1]}`}>
   <div class="ow-in">
     <Fragment set:html={baer} />
     <div class="ow-txt">
       <p class="ow-h"><span id="ow-banner-h">{k.banner.titel}</span> <span class="ow-datum">{k.banner.datum}</span></p>
-      <p class="ow-sub"><strong class="ow-angebot" set:html={angebot}></strong> <span class="ow-text">{k.banner.text}</span></p>
+      <p class="ow-sub"><strong class="ow-angebot" set:html={angebot}></strong> {k.banner.textMobil ? <><span class="ow-text ow-text-d">{k.banner.text}</span><span class="ow-text ow-text-m">{k.banner.textMobil}</span></> : <span class="ow-text">{k.banner.text}</span>}</p>
     </div>
     <a class="ow-cta" href="#termin-formular" data-kf-terminart="checkin" data-care-cta="oeffnungswoche-banner" data-ow-cta="banner">{k.banner.cta}</a>
   </div>
 </section>
-<script is:inline data-ow="on" define:vars={{ K: k.id, BIS: k.bis, SUBMIT: k.formular.submit, WUNSCH: k.formular.wunschzeit, STICKY: k.sticky, ORT: standortId }}>
+<script is:inline data-ow="on" define:vars={{ K: k.id, BIS: k.bis, SUBMIT: k.formular.submit, WUNSCH: k.formular.wunschzeit, STICKY: k.sticky, ORT: standortId, KARTE: k.karte }}>
 (function () {
   var html = document.documentElement, bis = new Date(BIS).getTime(), zurueck = [];
   var vorbei = function () { return Date.now() >= bis; };
@@ -50,9 +50,10 @@ const angebot = k.banner.angebot.replace(/(\S+-\S+)/, '<span class="ow-nw">$1</s
       if (wz) { wz.setAttribute('placeholder', WUNSCH); zurueck.push(function () { wz.setAttribute('placeholder', wzAlt); }); }
     });
     var p = document.querySelector('.scb-bar .scb-primary'); if (!p) return;
-    var n = [].filter.call(p.childNodes, function (x) { return x.nodeType === 3 && x.nodeValue.trim(); })[0]; if (!n) return;
-    var altText = n.nodeValue; n.nodeValue = ' ' + STICKY + ' '; p.setAttribute('data-ow-cta', 'mobile_sticky');
-    var wahl = function () { var c = document.getElementById('anfrage-box'); if (c && window.kfGoto) window.kfGoto(c, { terminart: 'checkin' }); };
+    // St. Gallen: die Leiste hat das Label bereits in .scb-l1 verpackt (StickyCtaBar).
+    var l1 = p.querySelector('.scb-l1'), n = l1 ? l1.firstChild : [].filter.call(p.childNodes, function (x) { return x.nodeType === 3 && x.nodeValue.trim(); })[0]; if (!n) return;
+    var altText = n.nodeValue; n.nodeValue = l1 ? STICKY : ' ' + STICKY + ' '; p.setAttribute('data-ow-cta', 'mobile_sticky');
+    var wahl = function () { var c = document.getElementById(KARTE); if (c && window.kfGoto) window.kfGoto(c, { terminart: 'checkin' }); };
     p.addEventListener('click', wahl);
     zurueck.push(function () { n.nodeValue = altText; p.removeAttribute('data-ow-cta'); p.removeEventListener('click', wahl); });
   });
@@ -62,7 +63,7 @@ const angebot = k.banner.angebot.replace(/(\S+-\S+)/, '<span class="ow-nw">$1</s
   html.ow-aus [data-ow="on"]{display:none!important}
   html.ow-aus [data-ow="off"]{display:inline!important}
   /* Markenblau dominant; Bern nur als Akzent: goldener Bär, feine rot-goldene Abschlusslinie, schwarze Schrift auf dem Button. */
-  .ow-banner{margin-top:var(--header-h,76px);background:#155FC4;color:#fff;font-family:var(--font-sans,'Figtree',system-ui,sans-serif);border-bottom:3px solid #C8102E;box-shadow:inset 0 -2px 0 #F4C95D}
+  .ow-banner{margin-top:var(--header-h,76px);background:#155FC4;color:#fff;font-family:var(--font-sans,'Figtree',system-ui,sans-serif);border-bottom:3px solid var(--ow-l1,#C8102E);box-shadow:inset 0 -2px 0 var(--ow-l2,#F4C95D)}
   html:not(.ow-aus) .ow-banner ~ .lsr-hero.hlsg{padding-top:0!important}
   .ow-in{max-width:1360px;margin:0 auto;padding:14px 40px 16px;display:flex;align-items:center;gap:22px}
   .ow-baer{flex:0 0 auto;color:#F4C95D}
@@ -72,6 +73,8 @@ const angebot = k.banner.angebot.replace(/(\S+-\S+)/, '<span class="ow-nw">$1</s
   .ow-nw{white-space:nowrap}
   .ow-angebot{font-weight:800;font-size:17px;letter-spacing:-.01em;margin-right:6px}
   .ow-text{color:rgba(255,255,255,.88)}
+  .ow-text-m{display:none}
+  @media(max-width:640px){.ow-text-d{display:none}.ow-text-m{display:inline}}
   .ow-sub{margin:4px 0 0;text-wrap:balance;font-size:15.5px;line-height:1.45;color:#fff}
   .ow-cta{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:#fff;color:#171B1A;font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.2;text-decoration:none;white-space:nowrap}
   .ow-cta:hover{background:#FFF3D3}
@@ -79,7 +82,7 @@ const angebot = k.banner.angebot.replace(/(\S+-\S+)/, '<span class="ow-nw">$1</s
   @media(max-width:900px){.ow-in{gap:14px;padding:14px 20px 16px}.ow-cta{padding:0 16px;font-size:15px}.ow-sub{font-size:14.5px;text-wrap:wrap}.ow-angebot{display:block;margin:0;font-size:16px}}
   @media(max-width:640px){
     .ow-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;padding:8px 16px 10px}
-    .ow-baer{width:54px;height:30px}
+    .ow-baer{width:var(--mw);height:var(--mh)}
     .ow-txt{display:contents}
     .ow-banner .ow-h{flex-direction:column;gap:0;font-size:19px;line-height:1.15}
     .ow-datum{font-size:15.5px}
@@ -93,13 +96,13 @@ const angebot = k.banner.angebot.replace(/(\S+-\S+)/, '<span class="ow-nw">$1</s
   }
   @media(max-width:359px){
     .ow-in{gap:4px 10px}
-    .ow-baer{width:45px;height:25px}
+    .ow-baer{width:var(--kw);height:var(--kh)}
     .ow-banner .ow-h{font-size:16px;letter-spacing:-.03em}
     .ow-cta{font-size:15px}
     html:not(.ow-aus) body.tcm-warm .lsr-hero.hlsg.hlsg.hlsg .lsr-ctas > a[data-ow-cta]{font-size:15px!important;padding:10px 12px!important}
   }
   /* Formular: Kampagnenkopf über den Tabs, kompaktere Angebotsliste (nur solange die Kampagne läuft). */
-  .kf.sgf.sgf .ow-kopf{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:10px 14px;border-radius:14px;background:#155FC4;color:#fff;box-shadow:inset 0 -2px 0 #F4C95D}
+  .kf.sgf.sgf .ow-kopf{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:10px 14px;border-radius:14px;background:#155FC4;color:#fff;box-shadow:inset 0 -2px 0 var(--ow-k,#F4C95D)}
   .ow-kopf-baer{flex:0 0 auto;color:#F4C95D}
   .kf.sgf.sgf .ow-kopf-t{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;font-size:17px;line-height:1.25;letter-spacing:-.01em;color:#fff}
   .ow-kopf-t strong{font-weight:800}
@@ -111,10 +114,12 @@ const angebot = k.banner.angebot.replace(/(\S+-\S+)/, '<span class="ow-nw">$1</s
     html:not(.ow-aus) .kf.sgf.sgf .sgf-list:has([data-ow="on"]){gap:3px}
     html:not(.ow-aus) .kf.sgf.sgf .sgf-line:has([data-ow="on"]){margin-bottom:8px;line-height:1.4}
   }
-  @media(max-width:389px){.kf.sgf.sgf .ow-kopf{gap:8px}.ow-kopf-baer{width:42px;height:24px}.kf.sgf.sgf .ow-kopf-t{font-size:15px}}
+  @media(max-width:389px){.kf.sgf.sgf .ow-kopf{gap:8px}.ow-kopf-baer{width:var(--mw);height:var(--mh)}.kf.sgf.sgf .ow-kopf-t{font-size:15px}}
   @media(max-width:359px){
     .kf.sgf.sgf .ow-kopf{padding:7px 12px;margin-bottom:8px}
     .ow-kopf-baer{display:none}
+    .kf.sgf.sgf .ow-kopf--lang{padding:7px 10px}
+    .kf.sgf.sgf .ow-kopf--lang .ow-kopf-t strong{font-size:14px;letter-spacing:-.025em;white-space:nowrap}
     .kf.sgf.sgf .ow-kopf-t{font-size:15px}
     .ow-kopf-t span{font-size:14px}
     html:not(.ow-aus) .kf.sgf.sgf:has(.ow-kopf) .kf-opts{margin-bottom:8px}
