@@ -8,6 +8,9 @@ import { ONEDOC_SG_WIDGET, ONEDOC_SG_WIDGET_2, ONEDOC_SG_WIDGET_URL } from '../d
 import { locationTeamHtml } from '../lib/location-team';
 import { tabsForm, NETWORK_REVIEW_STRIP as SG_NETWORK_REVIEW_STRIP } from '../lib/form-tabs';
 import SgLayoutStyles from './standort/SgLayoutStyles.astro';
+import OeffnungswocheBanner from './standort/OeffnungswocheBanner.astro';
+import { oeffnungswoche, owText } from '../data/oeffnungswoche.mjs';
+import { owFormKopf } from '../lib/oeffnungswoche';
 
 // teil: 'oben' (Hero, Formular, OneDoc-Popup, Team) oder 'ende' (Seitenende: offenes OneDoc-Widget + zweites Formular, slot body-insert).
 const { sitekey, teil = 'oben' } = Astro.props;
@@ -26,8 +29,13 @@ const SG_FORM = {
   kopfTitel: 'Termin anfragen',
 };
 // SG-Karte (20.11.2026, nur diese Instanz): Terminart-Tabs via src/lib/form-tabs.ts; Angebotstexte/Submit/Erfolgsmeldung St. Gallen.
-const SG_PANEL_A = '<div class="sgf-panel sgf-panel--checkin"><p class="sgf-t">Dein Erstgespräch ist <em class="sgf-accent">gratis</em></p><p class="sgf-line">30 Minuten, kostenlos, für Neupatient:innen in St. Gallen.</p>' +
-  '<ul class="sgf-list"><li>TCM-Check und ausführliches Erstgespräch</li><li>Einschätzung durch anerkannte Therapeut:innen (EMR/ASCA)</li><li>Ohne Behandlung, ohne Verpflichtung</li><li>Ehrliche Einschätzung, ob TCM bei dir hilft. Wenn nicht, sagen wir es dir.</li></ul></div>';
+// Befristete Kampagne «Tage der offenen Tür» (src/data/oeffnungswoche.mjs): reguläre und Kampagnenfassung nebeneinander, endet ohne Zutun.
+const ow = oeffnungswoche('st-gallen');
+const SG_PUNKTE = ['TCM-Check und ausführliches Erstgespräch', 'Einschätzung durch anerkannte Therapeut:innen (EMR/ASCA)', 'Ohne Behandlung, ohne Verpflichtung', 'Ehrliche Einschätzung, ob TCM bei dir hilft. Wenn nicht, sagen wir es dir.'];
+const SG_PANEL_A = `<div class="sgf-panel sgf-panel--checkin"><p class="sgf-t">${owText('Dein Erstgespräch ist <em class="sgf-accent">gratis</em>', ow?.formular.titel)}</p><p class="sgf-line">${owText('30 Minuten, kostenlos, für Neupatient:innen in St. Gallen.', ow?.formular.zeile)}</p>` +
+  `<ul class="sgf-list">${SG_PUNKTE.map((t, i) => `<li>${owText(t, ow?.formular.punkte[i])}</li>`).join('')}</ul></div>`;
+const SG_SUB = owText('Gratis-Ersttermin (30 Minuten, Erstgespräch ohne Behandlung) oder Ersttermin mit Behandlung. Wir melden uns persönlich.', ow?.formular.sub);
+const SG_CTA = owText('30 Min. gratis Termin anfragen ⚡️', ow?.hero.cta);
 const SG_PANEL_B = '<div class="sgf-panel sgf-panel--behandlung"><p class="sgf-t">Ersttermin mit Behandlung</p><p class="sgf-line">90 Minuten: persönliches Gespräch, TCM-Diagnostik und erste Behandlung. Krankenkasse anerkannt, Zusatzversicherung je nach Police.</p></div>';
 const sgForm = (raw: string, p: string, cardId: string) => tabsForm(raw, {
   p, cardId, panelA: SG_PANEL_A, panelB: SG_PANEL_B, submitCheckin: 'Gratis Erstgespräch anfragen',
@@ -40,21 +48,22 @@ const card = teil === 'ende' ? '' : sgForm(renderKontaktForm({
   // Both historical anchors must continue working, including legacy check-in links.
   compatAnchors: ['first30', 'termin-formular'],
   formName: 'Hero-Termin-StGallen', formular: 'Hero-Termin-StGallen', quelleDetail: 'Hero St. Gallen · reguläres Terminformular',
-}), 'kf-sg-hero', 'offer-form');
+}), 'kf-sg-hero', 'offer-form').replace('<p class="kf-intro kf-sec-h"', (ow ? owFormKopf(ow) : '') + '<p class="kf-intro kf-sec-h"');
 const cardEnde = teil === 'ende' ? sgForm(renderKontaktForm({
   ...SG_FORM, instance: 'sg-ende', cardId: 'offer-form-ende',
   formName: 'Ende-Termin-StGallen', formular: 'Ende-Termin-StGallen', quelleDetail: 'Seitenende St. Gallen · Terminformular',
 }), 'kf-sg-ende', 'offer-form-ende') : '';
 ---
 {teil !== 'ende' && (<>
+{ow && <OeffnungswocheBanner k={ow} standortId="st-gallen" />}
 <section class="lsr-hero hlsg">
   <div class="lsr-inner">
     <div class="lsr-left">
-      <span class="lsr-eyebrow">TCM.ch Praxis · St. Gallen</span>
+      <span class="lsr-eyebrow" set:html={owText('TCM.ch Praxis · St. Gallen', ow?.hero.eyebrow)}></span>
       <h1 class="lsr-h1">Akupunktur &amp; TCM in <span class="lsr-accent">St. Gallen</span></h1>
-      <p class="lsr-lead"><span class="lsr-lead-d">Persönliche TCM und Akupunktur am Oberen Graben, nahe dem Bahnhof St. Gallen.</span><span class="lsr-lead-m">Am Oberen Graben, nahe dem Bahnhof.</span></p>
+      <p class="lsr-lead"><span class="lsr-lead-d" set:html={owText('Persönliche TCM und Akupunktur am Oberen Graben, nahe dem Bahnhof St. Gallen.', ow?.hero.lead)}></span><span class="lsr-lead-m" set:html={owText('Am Oberen Graben, nahe dem Bahnhof.', ow?.hero.leadMobil)}></span></p>
       <div class="lsr-ctas">
-        <a href="#termin-formular" class="lsr-btn-primary tcm-btn tcm-btn--primary tcm-btn--hero" data-booking-sheet="sg" data-booking-wish="checkin" data-kf-terminart="checkin" data-care-cta="hero-checkin">30 Min. gratis Termin anfragen ⚡️</a>
+        <a href="#termin-formular" class="lsr-btn-primary tcm-btn tcm-btn--primary tcm-btn--hero" data-booking-sheet="sg" data-booking-wish="checkin" data-kf-terminart="checkin" data-care-cta="hero-checkin" data-ow-cta={ow ? 'hero' : undefined} set:html={SG_CTA}></a>
         <a href="#online-buchen" class="lsr-btn-ghost tcm-btn tcm-btn--outline tcm-btn--hero lsr-d" data-onedoc-sheet data-care-cta="hero-onedoc">Termin online buchen</a>
         {/* Mobile (bis 640px): WhatsApp als zweiter Button im Outline-Stil; «Online buchen» wandert in die Textlink-Zeile. */}
         <a href={SG_WA} target="_blank" rel="noopener noreferrer" class="lsr-btn-ghost tcm-btn tcm-btn--outline tcm-btn--hero lsr-m" data-care-cta="hero-wa"><Fragment set:html={WA_SVG} /> Per WhatsApp schreiben</a>
@@ -127,7 +136,7 @@ const cardEnde = teil === 'ende' ? sgForm(renderKontaktForm({
       <span id="termin" class="sgt-anchor" aria-hidden="true"></span>
       <div class="sgt-head">
         <h2 class="section-title" id="sgt-h">Termin in <em>St. Gallen</em></h2>
-        <p class="sgt-sub">Gratis-Ersttermin (30 Minuten, Erstgespräch ohne Behandlung) oder Ersttermin mit Behandlung. Wir melden uns persönlich.</p>
+        <p class="sgt-sub" set:html={SG_SUB}></p>
       </div>
       <Fragment set:html={SG_NETWORK_REVIEW_STRIP} />
       <div class="sgt-form"><Fragment set:html={card} /></div>
