@@ -13,21 +13,25 @@ export const OEFFNUNGSWOCHEN = {
     banner: {
       titel: 'Tage der offenen Tür in Bern',
       datum: '4.–10. Januar 2027',
-      text: 'Entdecken Sie unsere neue TCM-Praxis in Bern und sichern Sie sich Ihren kostenlosen 30-Minuten-Kennenlerntermin.',
-      cta: 'Jetzt gratis Termin sichern',
+      angebot: 'Kostenloser 30-Minuten-Kennenlerntermin',
+      text: 'Lerne unsere neue Praxis in Bern persönlich kennen.',
+      cta: 'Gratis Kennenlerntermin sichern',
     },
     hero: {
       eyebrow: 'Neueröffnung – Tage der offenen Tür',
-      lead: 'Vom 4.–10. Januar 2027 laden wir Sie herzlich ein, unsere neue TCM-Praxis in Bern im Rahmen eines kostenlosen 30-Minuten-Kennenlerntermins kennenzulernen.',
+      lead: 'Vom 4.–10. Januar 2027 laden wir dich herzlich ein, unsere neue TCM-Praxis in Bern im Rahmen eines kostenlosen 30-Minuten-Kennenlerntermins kennenzulernen.',
       /** Mobil kurz: Datum und Angebot stehen direkt darüber im Banner. */
-      leadMobil: 'Lernen Sie unsere neue TCM-Praxis mitten in der Berner Altstadt kennen.',
+      leadMobil: 'Lerne unsere neue TCM-Praxis mitten in der Berner Altstadt kennen.',
       cta: 'Gratis Kennenlerntermin sichern',
     },
     formular: {
       sub: 'Kostenloser 30-Minuten-Kennenlerntermin oder Ersttermin mit Behandlung. Termine nach Verfügbarkeit, wir melden uns persönlich.',
-      titel: 'Kostenloser 30-Minuten-<em class="sgf-accent">Kennenlerntermin</em>',
-      anlass: 'Anlässlich unserer Tage der offenen Tür vom 4.–10. Januar 2027.',
-      submit: 'Gratis Termin anfragen',
+      titel: 'Dein kostenloser <em class="sgf-accent">Kennenlerntermin</em>',
+      zeile: '30 Minuten gratis – exklusiv zur Neueröffnung unserer TCM-Praxis in Bern.',
+      /** Gleiche vier Punkte wie regulär, nur kürzer. */
+      punkte: ['TCM-Kurzcheck mit Zungen- und Pulsdiagnostik', 'Persönliche Beratung und Krankenkassen-Check', 'Anerkannte Therapeut:innen (EMR/ASCA)', 'Unverbindlich und ohne Behandlung'],
+      submit: 'Gratis Kennenlerntermin anfragen',
+      wunschzeit: 'Wunschzeit (optional)',
     },
     sticky: 'Gratis Kennenlerntermin',
   },
