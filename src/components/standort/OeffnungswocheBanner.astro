@@ -5,21 +5,27 @@
 // Wappenzeichen und Verwechselbares sind dem Gemeinwesen vorbehalten (WSchG Art. 8, Beweislast Art. 19, Strafe Art. 28).
 // Das Skript setzt zusätzlich Button- und Sticky-Text, meldet Kampagnen-Klicks (keine Conversion) und schaltet am Ende alles zurück.
 import { owSymbol } from '../../lib/oeffnungswoche';
+import { oeffnungswoche, kampagneSeite } from '../../data/oeffnungswoche.mjs';
 const { k, standortId } = Astro.props;
 const baer = k.ohneSymbol ? '' : owSymbol(k); // Startseiten: ohne Regionalsymbol
+// Startseiten: ein Button je Standort, nur solange dessen Kampagne läuft; der Bern-Hinweis nur mit Bern-Button.
+const ziele = k.ziele?.filter((z) => (z.kampagne.startsWith('/') ? kampagneSeite(z.kampagne) : oeffnungswoche(z.kampagne)));
+const text = !ziele || ziele.some((z) => z.ort === 'bern') ? k.banner.text : '';
 // Umbruch nur nach «Kostenloser», nie mitten im zusammengesetzten Wort.
 const angebot = k.banner.angebot.replace(/(\S+-\S+)/, '<span class="ow-nw">$1</span>');
 ---
-<section class="ow-banner" data-ow="on" aria-labelledby="ow-banner-h" style={`--ow-l1:${k.linie[0]};--ow-l2:${k.linie[1]}`}>
+{(!ziele || ziele.length > 0) && <section class="ow-banner" data-ow="on" aria-labelledby="ow-banner-h" style={`--ow-l1:${k.linie[0]};--ow-l2:${k.linie[1]}`}>
   <div class="ow-in">
     <Fragment set:html={baer} />
     <div class="ow-txt">
       <p class="ow-h"><span id="ow-banner-h">{k.banner.titel}</span> <span class="ow-datum">{k.banner.datumKurz ? <><span class="ow-text-d">{k.banner.datum}</span><span class="ow-text-m">{k.banner.datumKurz}</span></> : k.banner.datum}</span></p>
-      <p class="ow-sub"><strong class="ow-angebot" set:html={angebot}></strong> {k.banner.textMobil ? <><span class="ow-text ow-text-d">{k.banner.text}</span><span class="ow-text ow-text-m">{k.banner.textMobil}</span></> : <span class="ow-text">{k.banner.text}</span>}</p>
+      <p class="ow-sub"><strong class="ow-angebot" set:html={angebot}></strong> {k.banner.textMobil ? <><span class="ow-text ow-text-d">{k.banner.text}</span><span class="ow-text ow-text-m">{k.banner.textMobil}</span></> : <span class="ow-text">{text}</span>}</p>
     </div>
-    <a class="ow-cta" href={k.seite?.ziel ?? '#termin-formular'} data-kf-terminart="checkin" data-en-wish={k.seite?.wish ? 'checkin' : undefined} data-care-cta="oeffnungswoche-banner" data-ow-cta="banner">{k.banner.cta}</a>
+    {ziele
+      ? <nav class="ow-ziele" aria-label={k.banner.titel}>{ziele.map((z) => <a class="ow-cta" href={z.href} data-ow-cta="banner" data-ow-ziel={z.ort}>{z.name} <span aria-hidden="true">→</span></a>)}</nav>
+      : <a class="ow-cta" href={k.seite?.ziel ?? '#termin-formular'} data-kf-terminart="checkin" data-en-wish={k.seite?.wish ? 'checkin' : undefined} data-care-cta="oeffnungswoche-banner" data-ow-cta="banner">{k.banner.cta}</a>}
   </div>
-</section>
+</section>}
 <script is:inline data-ow="on" define:vars={{ K: k.id, BIS: k.bis, SUBMIT: k.formular.submit, WUNSCH: k.formular.wunschzeit, STICKY: k.sticky ?? null, ORT: standortId, KARTE: k.karte ?? null, SEITE: k.seite ?? null, LANG: k.sprache ?? null }}>
 (function () {
   var html = document.documentElement, bis = new Date(BIS).getTime(), zurueck = [];
@@ -37,6 +43,9 @@ const angebot = k.banner.angebot.replace(/(\S+-\S+)/, '<span class="ow-nw">$1</s
     var a = e.target && e.target.closest && e.target.closest('[data-ow-cta]');
     if (!a || vorbei()) return;
     var ev = { event: 'kampagne_cta_click', kampagne: K, cta_position: a.getAttribute('data-ow-cta'), standort: ORT }; if (LANG) ev.sprache = LANG;
+    // Startseiten: Zielstandort melden und Kampagnen-Parameter der aktuellen URL (UTM, Klick-IDs) an die Zielseite weitergeben.
+    var z = a.getAttribute('data-ow-ziel');
+    if (z) { ev.ziel_standort = z; try { var u = new URL(a.href), n = 0; new URLSearchParams(location.search).forEach(function (v, key) { if (/^(utm_|gclid$|gbraid$|wbraid$|gad_|fbclid$|msclkid$)/.test(key) && !u.searchParams.has(key)) { u.searchParams.set(key, v); n++; } }); if (n) a.href = u.toString(); } catch (_) {} }
     (window.dataLayer = window.dataLayer || []).push(ev);
   }, true);
   // Läuft vor kontakt-form.js (defer) und vor dem ersten Einblenden der Sticky-Leiste.
@@ -121,6 +130,8 @@ const angebot = k.banner.angebot.replace(/(\S+-\S+)/, '<span class="ow-nw">$1</s
   @media(max-width:640px){.ow-text-d{display:none}.ow-text-m{display:inline}}
   .ow-sub{margin:4px 0 0;text-wrap:balance;font-size:15.5px;line-height:1.45;color:#fff}
   .ow-cta{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:#fff;color:#171B1A;font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.2;text-decoration:none;white-space:nowrap}
+  .ow-ziele{flex:0 0 auto;display:flex;gap:8px}
+  .ow-ziele .ow-cta{gap:6px;padding:0 18px}
   .ow-cta:hover{background:#FFF3D3}
   .ow-cta:focus-visible{outline:3px solid #F4C95D;outline-offset:3px}
   @media(max-width:900px){.ow-in{gap:14px;padding:14px 20px 16px}.ow-cta{padding:0 16px;font-size:15px}.ow-sub{font-size:14.5px;text-wrap:wrap}.ow-angebot{display:block;margin:0;font-size:16px}}
@@ -133,6 +144,8 @@ const angebot = k.banner.angebot.replace(/(\S+-\S+)/, '<span class="ow-nw">$1</s
     .ow-sub{text-wrap:wrap;grid-column:1/-1;margin:1px 0 0;font-size:14px;line-height:1.35}
     .ow-angebot{font-size:16.5px;line-height:1.25}
     .ow-cta{grid-column:1/-1;margin-top:5px;min-height:44px;padding:0 14px;font-size:16px}
+    .ow-ziele{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:5px}
+    .ow-ziele .ow-cta{grid-column:auto;margin-top:0;padding:0 4px;gap:4px;font-size:15px}
   }
   @media(max-width:389px){
     .ow-banner .ow-h{font-size:18px}
@@ -143,6 +156,7 @@ const angebot = k.banner.angebot.replace(/(\S+-\S+)/, '<span class="ow-nw">$1</s
     .ow-baer{width:var(--kw);height:var(--kh)}
     .ow-banner .ow-h{font-size:16px;letter-spacing:-.03em}
     .ow-cta{font-size:15px}
+    .ow-ziele{gap:5px}.ow-ziele .ow-cta{font-size:14px;letter-spacing:-.02em}
     html:not(.ow-aus) body.tcm-warm .lsr-hero.hlsg.hlsg.hlsg .lsr-ctas > a[data-ow-cta]{font-size:15px!important;padding:10px 12px!important}
   }
   /* Formular: Kampagnenkopf über den Tabs, kompaktere Angebotsliste (nur solange die Kampagne läuft). */
