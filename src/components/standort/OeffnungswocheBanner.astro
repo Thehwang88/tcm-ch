@@ -20,7 +20,7 @@ const angebot = k.banner.angebot.replace(/(\S+-\S+)/, '<span class="ow-nw">$1</s
     <a class="ow-cta" href="#termin-formular" data-kf-terminart="checkin" data-care-cta="oeffnungswoche-banner" data-ow-cta="banner">{k.banner.cta}</a>
   </div>
 </section>
-<script is:inline data-ow="on" define:vars={{ K: k.id, BIS: k.bis, SUBMIT: k.formular.submit, STICKY: k.sticky, ORT: standortId }}>
+<script is:inline data-ow="on" define:vars={{ K: k.id, BIS: k.bis, SUBMIT: k.formular.submit, WUNSCH: k.formular.wunschzeit, STICKY: k.sticky, ORT: standortId }}>
 (function () {
   var html = document.documentElement, bis = new Date(BIS).getTime(), zurueck = [];
   var vorbei = function () { return Date.now() >= bis; };
@@ -46,6 +46,8 @@ const angebot = k.banner.angebot.replace(/(\S+-\S+)/, '<span class="ow-nw">$1</s
       var alt = card.getAttribute('data-kf-submit-checkin'), btn = card.querySelector('[data-kf-submit]');
       var setze = function (von, zu) { card.setAttribute('data-kf-submit-checkin', zu); if (btn && btn.firstChild && btn.firstChild.nodeValue.trim() === von) btn.firstChild.nodeValue = zu + ' '; };
       setze(alt, SUBMIT); zurueck.push(function () { setze(SUBMIT, alt); });
+      var wz = card.querySelector('input[name="wunschzeit"]'), wzAlt = wz && wz.getAttribute('placeholder');
+      if (wz) { wz.setAttribute('placeholder', WUNSCH); zurueck.push(function () { wz.setAttribute('placeholder', wzAlt); }); }
     });
     var p = document.querySelector('.scb-bar .scb-primary'); if (!p) return;
     var n = [].filter.call(p.childNodes, function (x) { return x.nodeType === 3 && x.nodeValue.trim(); })[0]; if (!n) return;
@@ -96,6 +98,35 @@ const angebot = k.banner.angebot.replace(/(\S+-\S+)/, '<span class="ow-nw">$1</s
     .ow-cta{font-size:15px}
     html:not(.ow-aus) body.tcm-warm .lsr-hero.hlsg.hlsg.hlsg .lsr-ctas > a[data-ow-cta]{font-size:15px!important;padding:10px 12px!important}
   }
+  /* Formular: Kampagnenkopf über den Tabs, kompaktere Angebotsliste (nur solange die Kampagne läuft). */
+  .kf.sgf.sgf .ow-kopf{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:10px 14px;border-radius:14px;background:#155FC4;color:#fff;box-shadow:inset 0 -2px 0 #F4C95D}
+  .ow-kopf-baer{flex:0 0 auto;color:#F4C95D}
+  .kf.sgf.sgf .ow-kopf-t{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;font-size:17px;line-height:1.25;letter-spacing:-.01em;color:#fff}
+  .ow-kopf-t strong{font-weight:800}
+  .ow-kopf-t span{font-size:15px;font-weight:700;color:#FFE3A0;white-space:nowrap}
+  html:not(.ow-aus) .kf.sgf.sgf:has(.ow-kopf) .kf-opts{margin-bottom:12px}
+  @media(max-width:640px){
+    .kf.sgf.sgf .ow-kopf{padding:8px 12px;gap:10px}
+    .kf.sgf.sgf .ow-kopf-t{font-size:16px}
+    html:not(.ow-aus) .kf.sgf.sgf .sgf-list:has([data-ow="on"]){gap:3px}
+    html:not(.ow-aus) .kf.sgf.sgf .sgf-line:has([data-ow="on"]){margin-bottom:8px;line-height:1.4}
+  }
+  @media(max-width:389px){.kf.sgf.sgf .ow-kopf{gap:8px}.ow-kopf-baer{width:42px;height:24px}.kf.sgf.sgf .ow-kopf-t{font-size:15px}}
+  @media(max-width:359px){
+    .kf.sgf.sgf .ow-kopf{padding:7px 12px;margin-bottom:8px}
+    .ow-kopf-baer{display:none}
+    .kf.sgf.sgf .ow-kopf-t{font-size:15px}
+    .ow-kopf-t span{font-size:14px}
+    html:not(.ow-aus) .kf.sgf.sgf:has(.ow-kopf) .kf-opts{margin-bottom:8px}
+    html:not(.ow-aus) .kf.sgf.sgf:has(.ow-kopf) .kf-opt{padding:6px 4px!important}
+    html:not(.ow-aus) .kf.sgf.sgf:has(.ow-kopf) .kf-opt-t{font-size:14px!important;line-height:1.2}
+    html:not(.ow-aus) .kf.sgf.sgf:has(.ow-kopf) .sgf-panel{margin-bottom:10px}
+    html:not(.ow-aus) .kf.sgf.sgf .sgf-t:has([data-ow="on"]){font-size:20px;margin-bottom:3px}
+    html:not(.ow-aus) .kf.sgf.sgf .sgf-line:has([data-ow="on"]){font-size:14px;margin-bottom:6px}
+    html:not(.ow-aus) .kf.sgf.sgf .sgf-list:has([data-ow="on"]) li{font-size:14px;line-height:1.35}
+  }
+  @media(min-width:360px) and (max-width:640px){html:not(.ow-aus) .kf.sgf.sgf [data-kf-submit]{white-space:nowrap;padding-left:12px;padding-right:12px;gap:6px}}
+  @media(max-width:359px){html:not(.ow-aus) .kf.sgf.sgf [data-kf-submit]{font-size:15px;padding-left:10px;padding-right:10px;gap:6px}}
   /* Hero-Label während der Kampagne auch mobil (sonst dort ausgeblendet). */
   @media(max-width:640px){
     html:not(.ow-aus) body.tcm-warm .lsr-hero.hlsg.hlsg.hlsg .lsr-eyebrow:has([data-ow="on"]){display:block!important;margin:0 0 8px!important;letter-spacing:.04em!important}

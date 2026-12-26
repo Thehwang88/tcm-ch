@@ -26,9 +26,12 @@ export const OEFFNUNGSWOCHEN = {
     },
     formular: {
       sub: 'Kostenloser 30-Minuten-Kennenlerntermin oder Ersttermin mit Behandlung. Termine nach Verfügbarkeit, wir melden uns persönlich.',
-      titel: 'Kostenloser 30-Minuten-<em class="sgf-accent">Kennenlerntermin</em>',
-      anlass: 'Anlässlich unserer Tage der offenen Tür vom 4.–10. Januar 2027.',
-      submit: 'Gratis Termin anfragen',
+      titel: 'Dein kostenloser <em class="sgf-accent">Kennenlerntermin</em>',
+      zeile: '30 Minuten gratis – exklusiv zur Neueröffnung unserer TCM-Praxis in Bern.',
+      /** Gleiche vier Punkte wie regulär, nur kürzer. */
+      punkte: ['TCM-Kurzcheck mit Zungen- und Pulsdiagnostik', 'Persönliche Beratung und Krankenkassen-Check', 'Anerkannte Therapeut:innen (EMR/ASCA)', 'Unverbindlich und ohne Behandlung'],
+      submit: 'Gratis Kennenlerntermin anfragen',
+      wunschzeit: 'Wunschzeit (optional)',
     },
     sticky: 'Gratis Kennenlerntermin',
   },
