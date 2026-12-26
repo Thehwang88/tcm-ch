@@ -14,7 +14,7 @@ const angebot = k.banner.angebot.replace(/(\S+-\S+)/, '<span class="ow-nw">$1</s
   <div class="ow-in">
     <Fragment set:html={baer} />
     <div class="ow-txt">
-      <p class="ow-h"><span id="ow-banner-h">{k.banner.titel}</span> <span class="ow-datum">{k.banner.datum}</span></p>
+      <p class="ow-h"><span id="ow-banner-h">{k.banner.titel}</span> <span class="ow-datum">{k.banner.datumKurz ? <><span class="ow-text-d">{k.banner.datum}</span><span class="ow-text-m">{k.banner.datumKurz}</span></> : k.banner.datum}</span></p>
       <p class="ow-sub"><strong class="ow-angebot" set:html={angebot}></strong> {k.banner.textMobil ? <><span class="ow-text ow-text-d">{k.banner.text}</span><span class="ow-text ow-text-m">{k.banner.textMobil}</span></> : <span class="ow-text">{k.banner.text}</span>}</p>
     </div>
     <a class="ow-cta" href="#termin-formular" data-kf-terminart="checkin" data-care-cta="oeffnungswoche-banner" data-ow-cta="banner">{k.banner.cta}</a>
@@ -132,6 +132,8 @@ const angebot = k.banner.angebot.replace(/(\S+-\S+)/, '<span class="ow-nw">$1</s
   }
   @media(min-width:360px) and (max-width:640px){html:not(.ow-aus) .kf.sgf.sgf [data-kf-submit]{white-space:nowrap;padding-left:12px;padding-right:12px;gap:6px}}
   @media(max-width:359px){html:not(.ow-aus) .kf.sgf.sgf [data-kf-submit]{font-size:15px;padding-left:10px;padding-right:10px;gap:6px}}
+  /* Zürich: zweite Zeile der Sticky-Leiste («Auch als Gratis 360°-Check») wäre während der Kampagne doppelt. */
+  html:not(.ow-aus) .scb-primary[data-ow-cta] .scb-l2{display:none}
   /* Hero-Label während der Kampagne auch mobil (sonst dort ausgeblendet). */
   @media(max-width:640px){
     html:not(.ow-aus) body.tcm-warm .lsr-hero.hlsg.hlsg.hlsg .lsr-eyebrow:has([data-ow="on"]){display:block!important;margin:0 0 8px!important;letter-spacing:.04em!important}

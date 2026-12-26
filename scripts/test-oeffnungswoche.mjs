@@ -12,7 +12,7 @@ const imBuild = Object.keys(OEFFNUNGSWOCHEN).filter((s) => /data-ow="on"/.test(s
 
 console.log('A. Umfang');
 const mit = fs.readdirSync(DIST, { recursive: true }).map(String).filter((f) => f.endsWith('.html') && /data-ow=/.test(fs.readFileSync(path.join(DIST, f), 'utf8'))).map((f) => f.split(path.sep).join('/'));
-ok(mit.join() === imBuild.map((s) => `standorte/${s}/index.html`).join(), `Kampagnen-Markup nur auf: ${mit.join(', ') || 'keiner Seite'}`);
+ok(mit.sort().join() === imBuild.map((s) => `standorte/${s}/index.html`).sort().join(), `Kampagnen-Markup nur auf: ${mit.join(', ') || 'keiner Seite'}`);
 for (const s of Object.keys(OEFFNUNGSWOCHEN)) if (oeffnungswoche(s)) ok(imBuild.includes(s), `${s}: laufende Kampagne ist im Build`);
 if (!imBuild.length) { console.log('Keine laufende Kampagne.'); process.exit(fails ? 1 : 0); }
 
@@ -29,10 +29,12 @@ await new Promise((r) => srv.listen(0, r)); const BASE = `http://localhost:${srv
 const browser = await puppeteer.launch({ executablePath: process.env.CHROMIUM || undefined, args: ['--no-sandbox'] });
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 // Reguläre Fassung je Standort (nach dem Ende): Sendebutton, ein Satz des regulären Angebots.
-const REG = { bern: { submit: 'Gratis Check-in anfragen', text: 'Du entscheidest danach in Ruhe' }, 'st-gallen': { submit: 'Gratis Erstgespräch anfragen', text: 'Dein Erstgespräch ist gratis' } };
+const STD = { submit: 'Gratis Check-in anfragen', text: 'Du entscheidest danach in Ruhe' };
+const REG = { bern: STD, 'zuerich-bahnhofstrasse': STD, 'zuerich-oerlikon': STD, 'zuerich-hoengg': STD, 'st-gallen': { submit: 'Gratis Erstgespräch anfragen', text: 'Dein Erstgespräch ist gratis' } };
+const NUR = (process.argv.find((a) => a.startsWith('--only=')) || '').slice(7); // lokal: ein Standort
 const FREMD = '/standorte/basel/';
 
-for (const slug of imBuild) {
+for (const slug of imBuild.filter((s) => !NUR || s === NUR)) {
   const reg = REG[slug]; if (!reg) { ok(false, `${slug}: REG-Eintrag im Test fehlt`); continue; }
   const k = OEFFNUNGSWOCHEN[slug], ende = Date.parse(k.bis), iso = (t) => new Date(t).toISOString();
   console.log(`B. Worker ${slug} (Ende ${k.bis})`);
@@ -50,10 +52,10 @@ for (const slug of imBuild) {
   };
   const lage = (p) => p.evaluate((karte) => { const v = (s) => { const e = document.querySelector(s); return !!e && e.getClientRects().length > 0; }; const box = document.getElementById(karte);
     const hero = document.querySelector('.lsr-hero'), nav = document.querySelector('#mainNav');
-    return { banner: v('.ow-banner'), text: document.querySelector('main, body').innerText, cta: document.querySelector('[data-care-cta="hero-checkin"]').innerText.trim(), sticky: document.querySelector('.scb-primary').textContent.trim(),
+    return { banner: v('.ow-banner'), text: document.querySelector('main, body').innerText, cta: document.querySelector('[data-care-cta="hero-checkin"]').innerText.trim(), sticky: (document.querySelector('.scb-primary .scb-l1') || document.querySelector('.scb-primary')).textContent.trim(),
       submit: box.querySelector('[data-kf-submit]').textContent.trim(), kopf: v('#' + karte + ' .ow-kopf'), wz: box.querySelector('[name=wunschzeit]').placeholder, padTop: parseInt(getComputedStyle(hero).paddingTop), nav: nav.offsetHeight, ueber: document.documentElement.scrollWidth - innerWidth }; }, k.karte);
   const regulaer = (l) => !l.banner && !l.kopf && l.wz !== k.formular.wunschzeit && l.text.includes(reg.text) && l.cta.startsWith('30 Min. gratis Termin anfragen') && l.sticky.startsWith('Termin anfragen') && l.submit.startsWith(reg.submit) && l.padTop === l.nav && !/offenen Tür|Kennenlerntermin/.test(l.text);
-  const aktiv = (l) => l.banner && l.kopf && l.wz === k.formular.wunschzeit && l.cta === k.hero.cta && l.sticky === k.sticky && l.submit.startsWith(k.formular.submit) && l.padTop === 0 && l.ueber <= 0 && [k.banner.titel, k.banner.datum, k.banner.angebot, k.banner.cta, k.formular.zeile, ...k.formular.punkte].every((x) => l.text.includes(x)) && [k.banner.text, k.banner.textMobil].some((x) => x && l.text.includes(x)) && !l.text.includes(reg.text);
+  const aktiv = (l) => l.banner && l.kopf && l.wz === k.formular.wunschzeit && l.cta === k.hero.cta && l.sticky === k.sticky && l.submit.startsWith(k.formular.submit) && l.padTop === 0 && l.ueber <= 0 && [k.banner.titel, k.banner.angebot, k.banner.cta, k.formular.zeile, ...k.formular.punkte].every((x) => l.text.includes(x)) && [k.banner.text, k.banner.textMobil].some((x) => x && l.text.includes(x)) && [k.banner.datum, k.banner.datumKurz].some((x) => x && l.text.includes(x)) && !l.text.includes(reg.text);
 
   console.log(`C. Browser ${slug}`);
   await Promise.all([[0, 'heute', 1440], [Date.parse('2027-01-01T12:00:00+01:00'), 'nach dem Ende der globalen Aktion (01.01.2027)', 320], [ende - 60000, 'letzte Minute', 390]].map(async ([t, n, w]) => { const p = await open(t, w); ok(aktiv(await lage(p)) && !p.err.length, `aktiv ${n}, ${w}px${p.err.join(' ')}`); await p.close(); }));
