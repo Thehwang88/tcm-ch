@@ -87,7 +87,20 @@ for (const pfad of seitenImBuild.filter((p) => !NUR || p === NUR)) {
   const w = async (now, url = pfad) => { const r = await mf.dispatchFetch('https://tcm.ch' + url, { method: 'POST', body: quelle, headers: { 'x-now': now } }); return [await r.text(), r.headers.get('etag')]; };
   const [an, etagAn] = await w(iso(ende - 1000)); const [aus, etagAus] = await w(iso(ende));
   ok(an === quelle && !etagAn, 'Worker letzte Sekunde: Kampagne unverändert, kein ETag');
-  ok(!/data-ow/.test(aus) && !aus.includes(k.id) && ![k.banner.titel, k.hero.cta, k.formular.zeile, k.formular.submit].some((x) => aus.includes(x)) && !etagAus, 'Worker ab Ende: kein Kampagnenrest im HTML, kein ETag');
+  ok(!/data-ow/.test(aus) && !aus.includes(k.id) && ![k.banner.titel, k.banner.cta, k.hero?.cta, k.formular.zeile, k.formular.submit, k.hinweis].some((x) => x && aus.includes(x)) && !etagAus, 'Worker ab Ende: kein Kampagnenrest im HTML, kein ETag');
+  if (k.nurBanner) { // Startseite: nur Banner und Hinweis; Hero, H1 und Formular bleiben.
+    const seiteAuf = async (now, breite) => { const p = await browser.newPage(); await p.setViewport({ width: breite, height: 844 }); p.err = []; p.posts = 0; p.on('pageerror', (e) => p.err.push(e.message));
+      await p.setRequestInterception(true); p.on('request', (r) => { if (r.method() === 'POST') p.posts++; r.url().startsWith(BASE) && r.method() === 'GET' ? r.continue() : r.abort(); });
+      if (now) await p.evaluateOnNewDocument((t) => { const D = Date, off = t - D.now(); window.Date = class extends D { constructor(...a) { a.length ? super(...a) : super(D.now() + off); } static now() { return D.now() + off; } }; }, now);
+      await p.goto(BASE + pfad, { waitUntil: 'load' }); await pause(400); return p; };
+    const stand = (p) => p.evaluate(() => { const bn = document.querySelector('.ow-banner'), h = document.querySelector('#heroPatient, .lsr-hero'); return { banner: bn.getClientRects().length > 0, luecke: Math.round(h.getBoundingClientRect().top - bn.getBoundingClientRect().bottom), text: document.body.innerText, ueber: document.documentElement.scrollWidth - innerWidth }; });
+    for (const breite of [320, 1440]) { const p = await seiteAuf(0, breite), l = await stand(p); ok(l.banner && l.luecke === 0 && l.ueber <= 0 && l.text.includes(k.banner.titel) && l.text.includes(k.hinweis) && !p.err.length, `aktiv ${breite}px: Banner direkt über dem Hero, Hinweis im Angebot${p.err.join(' ')}`); await p.close(); }
+    { const p = await seiteAuf(ende, 390), l = await stand(p); ok(!l.banner && !l.text.includes(k.hinweis) && !l.text.includes(k.banner.cta) && !p.err.length, 'ab Ende: reguläre Seite ohne Worker'); await p.close(); }
+    { const p = await seiteAuf(0, 390); await p.evaluate(() => { window.dataLayer = window.dataLayer || []; window.__n = window.dataLayer.length; }); await p.click('.ow-cta'); await pause(1900);
+      const r = await p.evaluate((z) => { const f = document.querySelector(z + ' input[name=telefon]').getBoundingClientRect(), ev = window.dataLayer.slice(window.__n).filter((x) => x && x.event); return { sicht: f.height > 0 && f.top < innerHeight && f.bottom > 0 || !!document.querySelector('dialog[open]'), wahl: document.querySelector(z + ' input[name=terminart]:checked')?.value, k: ev.filter((x) => x.event === 'kampagne_cta_click'), conv: ev.some((x) => /^(formular_senden|generate_lead|conversion)$/.test(x.event)) }; }, k.seite.ziel);
+      ok(r.wahl === 'checkin' && r.k.length === 1 && r.k[0].kampagne === k.id && r.k[0].cta_position === 'banner' && !r.conv && !p.posts && !p.err.length, `390px Banner: Gratis-Termin gewählt, 1 Klick-Event, keine Conversion${r.sicht ? '' : ' (Feld nicht im Bild)'}`); await p.close(); }
+    continue;
+  }
   const open = async (now, breite = 390) => {
     const p = await browser.newPage(); await p.setViewport({ width: breite, height: 844 }); p.err = []; p.posts = 0; p.on('pageerror', (e) => p.err.push(e.message));
     await p.setRequestInterception(true); p.on('request', (r) => { if (r.method() === 'POST') p.posts++; r.url().startsWith(BASE) && r.method() === 'GET' ? r.continue() : r.abort(); });
