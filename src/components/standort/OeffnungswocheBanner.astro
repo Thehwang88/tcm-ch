@@ -4,9 +4,9 @@
 // https://www.phylopic.org/images/5629fae2-1da6-479d-bfeb-08a59a58121a. Bewusst NICHT der Bär aus dem Berner Wappen:
 // Wappenzeichen und Verwechselbares sind dem Gemeinwesen vorbehalten (WSchG Art. 8, Beweislast Art. 19, Strafe Art. 28).
 // Das Skript setzt zusätzlich Button- und Sticky-Text, meldet Kampagnen-Klicks (keine Conversion) und schaltet am Ende alles zurück.
-import { owSymbole } from '../../lib/oeffnungswoche';
+import { owSymbol } from '../../lib/oeffnungswoche';
 const { k, standortId } = Astro.props;
-const baer = owSymbole(k);
+const baer = k.ohneSymbol ? '' : owSymbol(k); // Startseiten: ohne Regionalsymbol
 // Umbruch nur nach «Kostenloser», nie mitten im zusammengesetzten Wort.
 const angebot = k.banner.angebot.replace(/(\S+-\S+)/, '<span class="ow-nw">$1</span>');
 ---
@@ -94,11 +94,10 @@ const angebot = k.banner.angebot.replace(/(\S+-\S+)/, '<span class="ow-nw">$1</s
   html:not(.ow-aus) .ow-banner ~ .lsr-hero.hlsg{padding-top:0!important}
   /* Zürich-Funnel: Banner steht vor .akz, deren Kopfabstand entfällt. Englische Seiten: <main> ist bereits unter dem Header. */
   html:not(.ow-aus) .ow-banner ~ .akz{padding-top:0!important}
-  /* Startseite: Banner vor #home-content; drei Symbole nebeneinander. */
+  /* Startseite: Banner vor #home-content; ohne Symbol. */
   html:not(.ow-aus) body .ow-banner ~ #home-content{padding-top:0!important}
-  .ow-syms{flex:0 0 auto;display:flex;align-items:flex-end;gap:10px}
-  @media(max-width:640px){.ow-syms{gap:6px}.ow-syms .ow-baer{width:calc(var(--mw)*.8);height:calc(var(--mh)*.8)}}
-  @media(max-width:359px){.ow-syms .ow-baer{width:calc(var(--kw)*.8);height:calc(var(--kh)*.8)}}
+  /* Englische Startseite: Banner liegt in main#home-content; dessen Abschnitts-Padding gilt hier nicht. */
+  #home-content > .ow-banner.ow-banner{padding-top:0!important;padding-bottom:0!important}
   html[lang^="en"] .ow-banner{margin-top:0}
   html[lang^="en"]:not(.ow-aus) main.akz:has(> .ow-banner){padding-top:0!important}
   /* Formularkopf ausserhalb der Standort-Karte (Funnel, englische Seiten). */

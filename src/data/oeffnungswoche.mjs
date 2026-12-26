@@ -143,10 +143,10 @@ const funnelDe = zuerich('unsere TCM-Praxen in Zürich', {
   leadMobil: 'Lerne unsere Zürcher Praxen jetzt persönlich kennen.',
 });
 export const SEITEN = {
-  // Startseite: nur ein gemeinsames Banner (alle drei Symbole) und der Hinweis im Gratis-Angebot; Hero, H1 und Formular bleiben.
+  // Startseite: nur ein gemeinsames Banner (ohne Regionalsymbole) und der Hinweis im Gratis-Angebot; Hero, H1 und Formular bleiben.
   '/': {
     id: 'tage_der_offenen_tuer_2027', sprache: 'de', nurBanner: true, ...ZEITRAUM,
-    symbol: 'baer', symbole: ['baer', 'stiftskirche', 'grossmuenster'], linie: ['#F4C95D', '#FFFFFF'], kopfLinie: '#F4C95D',
+    ohneSymbol: true, linie: ['#F4C95D', '#FFFFFF'], kopfLinie: '#F4C95D',
     banner: {
       titel: 'Tage der offenen Tür', datum: ZEITRAUM.datum, datumKurz: ZEITRAUM.kurz,
       angebot: 'Kostenloser 30-Minuten-Kennenlerntermin',
@@ -160,6 +160,18 @@ export const SEITEN = {
     ...funnelDe, karte: undefined,
     banner: { ...funnelDe.banner, textMobil: 'Lerne unsere Praxen persönlich kennen.' },
     seite: { ziel: '#zh-funnel', radio: 'zh-ta-checkin', sticky: '#stickyCta .sc-btn--form', submit: '[data-kf-huelle="zuerich-funnel"] button[type="submit"]' },
+  },
+  // Englische Startseite: nur das gemeinsame Banner; der Klick schreibt den Gratis-Wunsch in die Nachricht (keine Terminart-Auswahl).
+  '/en/': {
+    id: 'tage_der_offenen_tuer_2027', sprache: 'en', nurBanner: true, ...ZEITRAUM,
+    ohneSymbol: true, linie: ['#F4C95D', '#FFFFFF'], kopfLinie: '#F4C95D',
+    banner: {
+      titel: 'Open Days', datum: ZEITRAUM.en, datumKurz: ZEITRAUM.enKurz,
+      angebot: 'Free 30-minute introductory consultation',
+      text: 'In St. Gallen, Zurich and Bern (from January).',
+      cta: 'Book your free consultation',
+    },
+    formular: {}, seite: { ziel: '#home-contact-form', msg: { sel: '#en-home-form [name="anliegen"]', text: EN_WUNSCH } },
   },
   '/en/acupuncture-zurich/': zuerichEn('our TCM clinics in Zurich', {
     lead: 'Three locations in Zürich: Bahnhofstrasse, Oerlikon and Höngg. Discover our clinics during our open days, in English.',
