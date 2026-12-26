@@ -1,13 +1,17 @@
 ---
 // Eröffnungsbanner eines Standorts (src/data/oeffnungswoche.mjs), direkt unter dem fixen Header, scrollt mit der Seite.
-// Bärensymbol: eigene Zeichnung, bewusst kein Wappen (kein Schild, kein Schrägbalken, kein amtlicher Bezug).
+// Bärensymbol src/data/braunbaer.svg: Braunbär (Ursus arctos) von Margot Michaud, CC0 1.0 (kommerziell frei), Quelle
+// https://www.phylopic.org/images/5629fae2-1da6-479d-bfeb-08a59a58121a. Bewusst NICHT der Bär aus dem Berner Wappen:
+// Wappenzeichen und Verwechselbares sind dem Gemeinwesen vorbehalten (WSchG Art. 8, Beweislast Art. 19, Strafe Art. 28).
 // Das Skript setzt zusätzlich Button- und Sticky-Text, meldet Kampagnen-Klicks (keine Conversion) und schaltet am Ende alles zurück.
+import baerSvg from '../../data/braunbaer.svg?raw';
 const { k, standortId } = Astro.props;
+const baer = baerSvg.replace('<svg ', '<svg class="ow-baer" width="74" height="41" aria-hidden="true" focusable="false" ');
 const text = k.banner.text.replace('30-Minuten-', '<span class="ow-nw">30-Minuten-</span>');
 ---
 <section class="ow-banner" data-ow="on" aria-labelledby="ow-banner-h">
   <div class="ow-in">
-    <svg class="ow-baer" viewBox="0 8 96 52" width="74" height="40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 31.5C4.2 29.6 7 27.4 10 25.6C11.2 22.4 13.6 19.8 16.8 18.4C16.2 15.6 18 13.4 20.4 13.6C22.6 13.8 23.8 15.4 23.6 17.4C27.4 17.6 30.6 16.4 34.4 13.6C39.4 10 46 9.4 52 11C59 12.8 66 12.4 73 14.4C82 17 88 23.6 89 32.6C89.8 40 88.8 47 90.4 53.4L92.2 56.2C92.8 57.6 92 58.6 90.6 58.6L80.6 58.6C79.4 58.6 78.8 57.6 79 56.4C79.6 51.6 78 46.6 74.2 43.2C73.4 47 71.2 50.4 68.4 52.8L70 56C70.6 57.6 69.8 58.6 68.4 58.6L58.6 58.6C57.2 58.6 56.6 57.4 57 56.2C58.6 51.6 59.8 46.8 59.4 42.2C54 43.8 48.6 43.8 43.6 42.6C43.8 47.4 45 51.8 47 55.8C47.6 57.4 46.8 58.6 45.4 58.6L35 58.6C33.8 58.6 33.2 57.8 33 56.6C32.4 52 31.2 47.6 29.4 43.6C27.4 47.4 24.4 50.6 21 53.2L21.4 55.8C21.6 57.6 20.8 58.6 19.4 58.6L10.6 58.6C9 58.6 8.4 57.2 9.2 55.8C12.6 50.6 16.4 45.4 18.2 39.4C18.6 37.8 18.6 36.4 18.2 35.2C15 35.8 11.6 36.2 8.4 36.2C6 36.2 3.4 35.4 2.8 33.8C2.4 33 2.6 32.2 3 31.5Z"/><circle cx="15.4" cy="25.2" r="1.2" fill="#155FC4"/></svg>
+    <Fragment set:html={baer} />
     <div class="ow-txt">
       <p class="ow-h"><span id="ow-banner-h">{k.banner.titel}</span> <span class="ow-datum">{k.banner.datum}</span></p>
       <p class="ow-sub" set:html={text}></p>
@@ -70,7 +74,7 @@ const text = k.banner.text.replace('30-Minuten-', '<span class="ow-nw">30-Minute
   @media(max-width:900px){.ow-in{gap:16px;padding:14px 20px 16px}.ow-cta{padding:0 18px}}
   @media(max-width:640px){
     .ow-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:12px 20px 16px}
-    .ow-baer{width:52px;height:28px}
+    .ow-baer{width:54px;height:30px}
     .ow-txt{display:contents}
     .ow-banner .ow-h{flex-direction:column;gap:1px;font-size:19px}
     .ow-datum{font-size:15.5px}
@@ -79,7 +83,7 @@ const text = k.banner.text.replace('30-Minuten-', '<span class="ow-nw">30-Minute
   }
   @media(max-width:359px){
     .ow-in{gap:4px 10px}
-    .ow-baer{width:44px;height:24px}
+    .ow-baer{width:45px;height:25px}
     .ow-banner .ow-h{font-size:16px;letter-spacing:-.03em}
     html:not(.ow-aus) body.tcm-warm .lsr-hero.hlsg.hlsg.hlsg .lsr-ctas > a[data-ow-cta]{font-size:15px!important;padding:10px 12px!important}
   }
