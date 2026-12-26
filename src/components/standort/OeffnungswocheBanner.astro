@@ -1,0 +1,90 @@
+---
+// Eröffnungsbanner eines Standorts (src/data/oeffnungswoche.mjs), direkt unter dem fixen Header, scrollt mit der Seite.
+// Bärensymbol: eigene Zeichnung, bewusst kein Wappen (kein Schild, kein Schrägbalken, kein amtlicher Bezug).
+// Das Skript setzt zusätzlich Button- und Sticky-Text, meldet Kampagnen-Klicks (keine Conversion) und schaltet am Ende alles zurück.
+const { k, standortId } = Astro.props;
+const text = k.banner.text.replace('30-Minuten-', '<span class="ow-nw">30-Minuten-</span>');
+---
+<section class="ow-banner" data-ow="on" aria-labelledby="ow-banner-h">
+  <div class="ow-in">
+    <svg class="ow-baer" viewBox="0 8 96 52" width="74" height="40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 31.5C4.2 29.6 7 27.4 10 25.6C11.2 22.4 13.6 19.8 16.8 18.4C16.2 15.6 18 13.4 20.4 13.6C22.6 13.8 23.8 15.4 23.6 17.4C27.4 17.6 30.6 16.4 34.4 13.6C39.4 10 46 9.4 52 11C59 12.8 66 12.4 73 14.4C82 17 88 23.6 89 32.6C89.8 40 88.8 47 90.4 53.4L92.2 56.2C92.8 57.6 92 58.6 90.6 58.6L80.6 58.6C79.4 58.6 78.8 57.6 79 56.4C79.6 51.6 78 46.6 74.2 43.2C73.4 47 71.2 50.4 68.4 52.8L70 56C70.6 57.6 69.8 58.6 68.4 58.6L58.6 58.6C57.2 58.6 56.6 57.4 57 56.2C58.6 51.6 59.8 46.8 59.4 42.2C54 43.8 48.6 43.8 43.6 42.6C43.8 47.4 45 51.8 47 55.8C47.6 57.4 46.8 58.6 45.4 58.6L35 58.6C33.8 58.6 33.2 57.8 33 56.6C32.4 52 31.2 47.6 29.4 43.6C27.4 47.4 24.4 50.6 21 53.2L21.4 55.8C21.6 57.6 20.8 58.6 19.4 58.6L10.6 58.6C9 58.6 8.4 57.2 9.2 55.8C12.6 50.6 16.4 45.4 18.2 39.4C18.6 37.8 18.6 36.4 18.2 35.2C15 35.8 11.6 36.2 8.4 36.2C6 36.2 3.4 35.4 2.8 33.8C2.4 33 2.6 32.2 3 31.5Z"/><circle cx="15.4" cy="25.2" r="1.2" fill="#155FC4"/></svg>
+    <div class="ow-txt">
+      <p class="ow-h"><span id="ow-banner-h">{k.banner.titel}</span> <span class="ow-datum">{k.banner.datum}</span></p>
+      <p class="ow-sub" set:html={text}></p>
+    </div>
+    <a class="ow-cta" href="#termin-formular" data-kf-terminart="checkin" data-care-cta="oeffnungswoche-banner" data-ow-cta="banner">{k.banner.cta}</a>
+  </div>
+</section>
+<script is:inline data-ow="on" define:vars={{ K: k.id, BIS: k.bis, SUBMIT: k.formular.submit, STICKY: k.sticky, ORT: standortId }}>
+(function () {
+  var html = document.documentElement, bis = new Date(BIS).getTime(), zurueck = [];
+  var vorbei = function () { return Date.now() >= bis; };
+  var aus = function () {
+    if (html.classList.contains('ow-aus')) return;
+    html.classList.add('ow-aus');
+    zurueck.forEach(function (f) { f(); });
+  };
+  if (vorbei()) { aus(); return; }
+  document.addEventListener('visibilitychange', function () { if (vorbei()) aus(); });
+  setTimeout(function () { if (vorbei()) aus(); }, Math.min(bis - Date.now() + 500, 2147483647));
+  // Vor dem Popup-Skript (document, capture) am window: genau ein Klick-Event je Kampagnen-CTA, keine Conversion.
+  window.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('[data-ow-cta]');
+    if (!a || vorbei()) return;
+    (window.dataLayer = window.dataLayer || []).push({ event: 'kampagne_cta_click', kampagne: K, cta_position: a.getAttribute('data-ow-cta'), standort: ORT });
+  }, true);
+  // Läuft vor kontakt-form.js (defer) und vor dem ersten Einblenden der Sticky-Leiste.
+  document.addEventListener('readystatechange', function start() {
+    if (document.readyState !== 'interactive') return;
+    document.removeEventListener('readystatechange', start);
+    document.querySelectorAll('[data-kf][data-kf-submit-checkin]').forEach(function (card) {
+      var alt = card.getAttribute('data-kf-submit-checkin'), btn = card.querySelector('[data-kf-submit]');
+      var setze = function (von, zu) { card.setAttribute('data-kf-submit-checkin', zu); if (btn && btn.firstChild && btn.firstChild.nodeValue.trim() === von) btn.firstChild.nodeValue = zu + ' '; };
+      setze(alt, SUBMIT); zurueck.push(function () { setze(SUBMIT, alt); });
+    });
+    var p = document.querySelector('.scb-bar .scb-primary'); if (!p) return;
+    var n = [].filter.call(p.childNodes, function (x) { return x.nodeType === 3 && x.nodeValue.trim(); })[0]; if (!n) return;
+    var altText = n.nodeValue; n.nodeValue = ' ' + STICKY + ' '; p.setAttribute('data-ow-cta', 'mobile_sticky');
+    var wahl = function () { var c = document.getElementById('anfrage-box'); if (c && window.kfGoto) window.kfGoto(c, { terminart: 'checkin' }); };
+    p.addEventListener('click', wahl);
+    zurueck.push(function () { n.nodeValue = altText; p.removeAttribute('data-ow-cta'); p.removeEventListener('click', wahl); });
+  });
+})();
+</script>
+<style is:global>
+  html.ow-aus [data-ow="on"]{display:none!important}
+  html.ow-aus [data-ow="off"]{display:inline!important}
+  /* Markenblau dominant; Bern nur als Akzent: goldener Bär, feine rot-goldene Abschlusslinie, schwarze Schrift auf dem Button. */
+  .ow-banner{margin-top:var(--header-h,76px);background:#155FC4;color:#fff;font-family:var(--font-sans,'Figtree',system-ui,sans-serif);border-bottom:3px solid #C8102E;box-shadow:inset 0 -2px 0 #F4C95D}
+  html:not(.ow-aus) .ow-banner ~ .lsr-hero.hlsg{padding-top:0!important}
+  .ow-in{max-width:1360px;margin:0 auto;padding:14px 40px 16px;display:flex;align-items:center;gap:22px}
+  .ow-baer{flex:0 0 auto;color:#F4C95D}
+  .ow-txt{flex:1 1 auto;min-width:0}
+  .ow-banner .ow-h{margin:0;color:#fff!important;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+  .ow-datum{font-size:17px;font-weight:700;letter-spacing:-.01em;color:#FFE3A0;white-space:nowrap}
+  .ow-nw{white-space:nowrap}
+  .ow-sub{margin:4px 0 0;text-wrap:balance;font-size:15.5px;line-height:1.45;color:#fff}
+  .ow-cta{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:#fff;color:#171B1A;font-size:16px;font-weight:700;letter-spacing:-.01em;line-height:1.2;text-decoration:none;white-space:nowrap}
+  .ow-cta:hover{background:#FFF3D3}
+  .ow-cta:focus-visible{outline:3px solid #F4C95D;outline-offset:3px}
+  @media(max-width:900px){.ow-in{gap:16px;padding:14px 20px 16px}.ow-cta{padding:0 18px}}
+  @media(max-width:640px){
+    .ow-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:12px 20px 16px}
+    .ow-baer{width:52px;height:28px}
+    .ow-txt{display:contents}
+    .ow-banner .ow-h{flex-direction:column;gap:1px;font-size:19px}
+    .ow-datum{font-size:15.5px}
+    .ow-sub{text-wrap:wrap;grid-column:1/-1;font-size:15px;line-height:1.4}
+    .ow-cta{grid-column:1/-1;margin-top:8px;min-height:46px}
+  }
+  @media(max-width:359px){
+    .ow-in{gap:4px 10px}
+    .ow-baer{width:44px;height:24px}
+    .ow-banner .ow-h{font-size:16px;letter-spacing:-.03em}
+    html:not(.ow-aus) body.tcm-warm .lsr-hero.hlsg.hlsg.hlsg .lsr-ctas > a[data-ow-cta]{font-size:15px!important;padding:10px 12px!important}
+  }
+  /* Hero-Label während der Kampagne auch mobil (sonst dort ausgeblendet). */
+  @media(max-width:640px){
+    html:not(.ow-aus) body.tcm-warm .lsr-hero.hlsg.hlsg.hlsg .lsr-eyebrow:has([data-ow="on"]){display:block!important;margin:0 0 8px!important;letter-spacing:.04em!important}
+  }
+</style>

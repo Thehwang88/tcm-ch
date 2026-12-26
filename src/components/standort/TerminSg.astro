@@ -8,8 +8,10 @@ import { waHref } from '../../data/standorte';
 import { renderKontaktForm } from '../../lib/kontakt-form';
 import { tabsForm, NETWORK_REVIEW_STRIP } from '../../lib/form-tabs';
 import SgLayoutStyles from './SgLayoutStyles.astro';
+import { oeffnungswoche, owText } from '../../data/oeffnungswoche.mjs';
 const { data, sitekey, teil = 'oben' } = Astro.props as { data: Standort; sitekey: string; teil?: 'oben' | 'ende' };
 const oben = teil === 'oben';
+const ow = oeffnungswoche(data.slug);
 const inst = oben ? 'standort-oben' : 'standort';
 const cardId = oben ? 'anfrage-box' : 'anfrage-box-ende';
 const raw = renderKontaktForm({
@@ -17,7 +19,10 @@ const raw = renderKontaktForm({
   ...(oben ? { compatAnchors: ['termin-formular'] } : {}),
   wunschzeit: true, sitekey, headingTag: 'h3', ruhig: true, zusatzOffen: true, kopfTitel: 'Termin anfragen', waHref: waHref(data.nap.telefon),
 });
-const panelA = `<div class="sgf-panel sgf-panel--checkin"><p class="sgf-t">Kostenloser TCM 360°-<em class="sgf-accent">Check-in</em></p><p class="sgf-line">30 Minuten, kostenlos, für Neupatient:innen in ${data.stadt}.</p>` +
+const titelA = owText('Kostenloser TCM 360°-<em class="sgf-accent">Check-in</em>', ow?.formular.titel);
+const anlass = ow && oben ? '<span data-ow="on">' + ow.formular.anlass + ' </span>' : '';
+const sub = owText('Kostenloser TCM 360°-Check-in (30 Minuten) oder Ersttermin mit Behandlung. Wir melden uns persönlich.', ow?.formular.sub);
+const panelA = `<div class="sgf-panel sgf-panel--checkin"><p class="sgf-t">${titelA}</p><p class="sgf-line">${anlass}30 Minuten, kostenlos, für Neupatient:innen in ${data.stadt}.</p>` +
   '<ul class="sgf-list"><li>Persönlicher TCM-Kurzcheck mit Zungen- und Pulsdiagnostik</li><li>Zeit für deine Fragen und Krankenkassen-Check</li><li>Einschätzung durch anerkannte Therapeut:innen (EMR/ASCA)</li><li>Ohne Behandlung, unverbindlich. Du entscheidest danach in Ruhe.</li></ul></div>';
 const panelB = '<div class="sgf-panel sgf-panel--behandlung"><p class="sgf-t">Ersttermin mit Behandlung</p><p class="sgf-line">90 Minuten: persönliches Gespräch, TCM-Diagnostik und erste Behandlung. Krankenkasse anerkannt, Zusatzversicherung je nach Police.</p></div>';
 const card = tabsForm(raw, { p: 'kf-' + inst, cardId, panelA, panelB, ohneAlternativen: true });
@@ -30,7 +35,7 @@ const card = tabsForm(raw, { p: 'kf-' + inst, cardId, panelA, panelB, ohneAltern
         {oben ? (
           <Fragment>
             <h2 class="section-title" id="sgt-h">Termin in <em>{data.stadt}</em></h2>
-            <p class="sgt-sub">Kostenloser TCM 360°-Check-in (30 Minuten) oder Ersttermin mit Behandlung. Wir melden uns persönlich.</p>
+            <p class="sgt-sub" set:html={sub}></p>
           </Fragment>
         ) : (
           <Fragment>

@@ -61,6 +61,8 @@ jobs:
           node --input-type=module -e "import p from 'puppeteer'; console.log('CHROMIUM='+await p.executablePath())" >> "$GITHUB_ENV"
       - name: Appointment CTAs reach their booking form (all pages anchors, all location/funnel routes in browser)
         run: node scripts/test-appointment-ctas.mjs
+      - name: Temporary opening campaigns (scope, Worker and browser expiry, CTAs, no conversions)
+        run: node scripts/test-oeffnungswoche.mjs
       - name: SG Ersttermin default and explicit check-in (mock browser, no submissions)
         run: node scripts/test-sg-ersttermin-default.mjs
       - name: Mobile team swipe and visible next-card peek (Chromium)

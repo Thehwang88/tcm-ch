@@ -1,0 +1,72 @@
+// Gate: befristete Eröffnungskampagnen (src/data/oeffnungswoche.mjs). Nach `npm run build`: node scripts/test-oeffnungswoche.mjs
+//  A. Statisch: Kampagnen-Markup nur auf der Seite mit aktiver Kampagne.  B. Worker (echte Middleware in workerd, simulierte Zeit):
+//  bis zum Ende unverändert, ab `bis` reguläre Fassung ohne ETag.  C. Browser (simulierte Zeit): aktiv inkl. nach dem 31.12.,
+//  Ablauf beim Laden und in offenem Tab, CTAs, Vorauswahl, genau ein Klick-Event, nie eine Conversion. Es wird nichts gesendet.
+import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http';
+import puppeteer from 'puppeteer'; import { build } from 'esbuild'; import { Miniflare } from 'miniflare';
+import { OEFFNUNGSWOCHEN, oeffnungswoche } from '../src/data/oeffnungswoche.mjs';
+let fails = 0; const ok = (c, m) => { if (!c) fails++; console.log(`  ${c ? '✓' : '✗'} ${m}`); };
+const DIST = path.resolve('dist');
+const seite = (slug) => fs.readFileSync(path.join(DIST, 'standorte', slug, 'index.html'), 'utf8');
+const imBuild = Object.keys(OEFFNUNGSWOCHEN).filter((s) => /data-ow="on"/.test(seite(s)));
+
+console.log('A. Umfang');
+const mit = fs.readdirSync(DIST, { recursive: true }).map(String).filter((f) => f.endsWith('.html') && /data-ow=/.test(fs.readFileSync(path.join(DIST, f), 'utf8'))).map((f) => f.split(path.sep).join('/'));
+ok(mit.join() === imBuild.map((s) => `standorte/${s}/index.html`).join(), `Kampagnen-Markup nur auf: ${mit.join(', ') || 'keiner Seite'}`);
+for (const s of Object.keys(OEFFNUNGSWOCHEN)) if (oeffnungswoche(s)) ok(imBuild.includes(s), `${s}: laufende Kampagne ist im Build`);
+if (!imBuild.length) { console.log('Keine laufende Kampagne.'); process.exit(fails ? 1 : 0); }
+
+const { outputFiles: [mw] } = await build({ stdin: { resolveDir: process.cwd(), contents: `import { onRequest } from './functions/_middleware.js';
+  export default { async fetch(request) { const t = request.headers.get('x-now'), echt = Date.now; Date.now = () => Date.parse(t); try {
+    const body = await request.text();
+    const r = await onRequest({ request: new Request(request.url), next: async () => new Response(body, { headers: { 'content-type': 'text/html; charset=utf-8', etag: '"x"' } }) });
+    return new Response(await r.text(), r); } finally { Date.now = echt; } } };` }, bundle: true, write: false, format: 'esm' });
+const mf = new Miniflare({ modules: true, script: mw.text, compatibilityDate: '2026-06-01' });
+const worker = async (slug, now, url = `/standorte/${slug}/`) => { const r = await mf.dispatchFetch('https://tcm.ch' + url, { method: 'POST', body: seite(slug), headers: { 'x-now': now } }); return [await r.text(), r.headers.get('etag')]; };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.avif': 'image/avif', '.woff2': 'font/woff2' };
+const srv = http.createServer((q, r) => { let p = path.join(DIST, decodeURIComponent(q.url.split('?')[0])); if (p.endsWith(path.sep) || q.url.split('?')[0].endsWith('/')) p = path.join(p, 'index.html'); fs.readFile(p, (e, b) => { r.writeHead(e ? 404 : 200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' }); r.end(b); }); });
+await new Promise((r) => srv.listen(0, r)); const BASE = `http://localhost:${srv.address().port}`;
+const browser = await puppeteer.launch({ executablePath: process.env.CHROMIUM || undefined, args: ['--no-sandbox'] });
+const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+
+for (const slug of imBuild) {
+  const k = OEFFNUNGSWOCHEN[slug], ende = Date.parse(k.bis), iso = (t) => new Date(t).toISOString();
+  console.log(`B. Worker ${slug} (Ende ${k.bis})`);
+  const [an, etagAn] = await worker(slug, iso(ende - 1000)); const [aus, etagAus] = await worker(slug, iso(ende));
+  ok(an === seite(slug) && !etagAn, 'letzte Sekunde: Kampagne unverändert, kein ETag');
+  ok(!/data-ow/.test(aus) && !aus.includes(k.id) && ![k.banner.titel, k.hero.eyebrow, k.hero.cta, k.formular.anlass, k.sticky].some((x) => aus.includes(x)) && !etagAus, 'ab Ende: kein Kampagnenrest im HTML, kein ETag');
+  const [fremd, etagFremd] = await worker(slug, iso(ende), '/standorte/st-gallen/');
+  ok(fremd === seite(slug) && etagFremd === '"x"', 'andere Standortseiten: Antwort unberührt');
+
+  const open = async (now, w = 390) => {
+    const p = await browser.newPage(); await p.setViewport({ width: w, height: 844 }); const err = []; p.on('pageerror', (e) => err.push(e.message)); p.err = err; p.posts = 0;
+    await p.setRequestInterception(true); p.on('request', (r) => { if (r.method() === 'POST') p.posts++; r.url().startsWith(BASE) && r.method() === 'GET' ? r.continue() : r.abort(); });
+    if (now) await p.evaluateOnNewDocument((t) => { const D = Date, off = t - D.now(); window.Date = class extends D { constructor(...a) { a.length ? super(...a) : super(D.now() + off); } static now() { return D.now() + off; } }; }, now);
+    await p.goto(`${BASE}/standorte/${slug}/`, { waitUntil: 'load' }); await pause(400); return p;
+  };
+  const lage = (p) => p.evaluate(() => { const v = (s) => { const e = document.querySelector(s); return !!e && e.getClientRects().length > 0; }; const box = document.querySelector('#anfrage-box');
+    const hero = document.querySelector('.lsr-hero'), nav = document.querySelector('#mainNav');
+    return { banner: v('.ow-banner'), text: document.querySelector('main, body').innerText, cta: document.querySelector('[data-care-cta="hero-checkin"]').innerText.trim(), sticky: document.querySelector('.scb-primary').textContent.trim(),
+      submit: box.querySelector('[data-kf-submit]').textContent.trim(), padTop: parseInt(getComputedStyle(hero).paddingTop), nav: nav.offsetHeight, ueber: document.documentElement.scrollWidth - innerWidth }; });
+  const regulaer = (l) => !l.banner && l.cta.startsWith('30 Min. gratis Termin anfragen') && l.sticky.startsWith('Termin anfragen') && l.submit.startsWith('Gratis Check-in anfragen') && l.padTop === l.nav && !/offenen Tür|Kennenlerntermin/.test(l.text);
+  const aktiv = (l) => l.banner && l.cta === k.hero.cta && l.sticky === k.sticky && l.submit.startsWith(k.formular.submit) && l.padTop === 0 && l.ueber <= 0 && [k.banner.titel, k.banner.datum, k.banner.text, k.banner.cta, k.formular.anlass].every((x) => l.text.includes(x)) && !/TCM 360°-Check-in/.test(l.text);
+
+  console.log(`C. Browser ${slug}`);
+  await Promise.all([[0, 'heute', 1440], [Date.parse('2027-01-01T12:00:00+01:00'), 'nach dem Ende der globalen Aktion (01.01.2027)', 320], [ende - 60000, 'letzte Minute', 390]].map(async ([t, n, w]) => { const p = await open(t, w); ok(aktiv(await lage(p)) && !p.err.length, `aktiv ${n}, ${w}px${p.err.join(' ')}`); await p.close(); }));
+  await Promise.all([320, 1440].map(async (w) => { const p = await open(ende, w); ok(regulaer(await lage(p)) && !p.err.length, `ab Ende: reguläre Seite ohne Worker, ${w}px`); await p.close(); }));
+  { const p = await open(ende - 4000); const vor = aktiv(await lage(p)); await pause(4800); ok(vor && regulaer(await lage(p)), 'offener Tab schaltet am Ende selbst zurück'); await p.close(); }
+
+  const klick = async (w, sel, name) => {
+    const p = await open(0, w); if (name === 'mobile_sticky') { await p.evaluate(() => document.querySelector('#page-standort').scrollIntoView({ behavior: 'instant' })); await pause(700); }
+    await p.evaluate(() => { const r = document.querySelector('#anfrage-box input[name=terminart][value=behandlung]'); r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); window.dataLayer = window.dataLayer || []; window.__n = window.dataLayer.length; });
+    await pause(200); await p.click(sel); await pause(1900);
+    const r = await p.evaluate(() => { const c = document.querySelector('#anfrage-box'), q = c.getBoundingClientRect(), ev = window.dataLayer.slice(window.__n).filter((x) => x && x.event); const f = c.querySelector('input[name=telefon]').getBoundingClientRect();
+      return { dialog: !!c.closest('dialog[open]'), top: q.top, sicht: q.top < innerHeight * .6 && q.bottom > 100 && f.height > 0, wahl: c.querySelector('input[name=terminart]:checked')?.value, frei: [...c.querySelectorAll('input[name=terminart]')].every((x) => !x.disabled), ort: c.getAttribute('data-kf-standort-id'), k: ev.filter((x) => x.event === 'kampagne_cta_click'), conv: ev.some((x) => /formular_senden|submit|generate_lead/.test(x.event)), pfad: location.pathname }; });
+    ok(r.sicht && r.dialog === (name === 'hero') && r.wahl === 'checkin' && r.frei && r.ort === slug && r.k.length === 1 && r.k[0].cta_position === name && r.k[0].kampagne === k.id && !r.conv && !p.posts && !p.err.length && r.pfad === `/standorte/${slug}/`, `${w}px ${name}: Formular sichtbar, Gratis-Termin gewählt, 1 Klick-Event, keine Conversion`);
+    await p.close();
+  };
+  for (const w of [320, 390]) for (const [s, n] of [['.ow-cta', 'banner'], ['[data-ow-cta="hero"]', 'hero'], ['.scb-primary', 'mobile_sticky']]) await klick(w, s, n);
+  for (const [s, n] of [['.ow-cta', 'banner'], ['[data-ow-cta="hero"]', 'hero']]) await klick(1440, s, n);
+}
+await browser.close(); srv.close(); await mf.dispose();
+console.log(fails ? `${fails} Fehler` : 'OK'); process.exit(fails ? 1 : 0);
