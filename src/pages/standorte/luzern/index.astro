@@ -12,7 +12,7 @@ import SpaPage from '../../../layouts/SpaPage.astro';
 import ClinicalLead from '../../../components/standort/ClinicalLead.astro';
 import { locationTeamHtml } from '../../../lib/location-team';
 import { symptomCards } from '../../../data/symptom-cards';
-import { therapyCards } from '../../../data/therapy-cards';
+import { therapyPhotoCardsHtml } from '../../../lib/therapy-photo-cards';
 import '../../../styles/location-hero.css';
 
 const url = 'https://tcm.ch/standorte/luzern/';
@@ -31,9 +31,7 @@ const anchor = (i: number, name: string) => `${i % 2 === 0 ? 'Akupunktur' : 'TCM
 
 // Therapien-Grid: dieselben 8 Karten in derselben Reihenfolge wie /standorte/st-gallen/.
 // Kräutertherapie steht wie dort NICHT im Grid, sondern in der kt-wrap-Sektion darunter.
-const therapien = ['akupunktur', 'gesichtsakupunktur', 'schroepfen', 'tuina', 'akupressur', 'shiatsu', 'gua-sha', 'physiotherapie']
-  .map((slug) => ({ slug, c: therapyCards[slug], tagline: therapyCards[slug]?.tagline }))
-  .filter((x) => x.c);
+const therapien = ['akupunktur', 'gesichtsakupunktur', 'schroepfen', 'tuina', 'akupressur', 'shiatsu', 'gua-sha', 'physiotherapie'];
 
 const faqs = [
   {
@@ -217,11 +215,7 @@ const schema = [
         </div>
         <p class="svc-sub">Wir orientieren uns am Spektrum unserer übrigen Standorte. Neben Akupunktur prüfen wir Schröpfen in Luzern, Tuina in Luzern und chinesische Kräutertherapie. Das definitive Angebot hängt vom künftigen Team ab. Was bei dir sinnvoll ist, entscheiden wir nach dem Erstgespräch, nicht vorher.</p>
       </div>
-      <div class="svc-grid">
-        {therapien.map(({ slug, c, tagline }) => (
-          <a href={`/therapien/${slug}/`} class="svc-card reveal"> <div class="svc-photo-wrap"> <img width={c.w} height={c.h} src={c.img} alt={`${c.name} bei TCM.ch`} class="svc-photo" loading="lazy" style={`object-position:${c.objectPos}`}> <div class="svc-photo-top-bar"></div> </div> <div class="svc-body"> <div class="svc-name">{c.name}</div> <div class="svc-tagline">{tagline}</div> <div class="svc-meta"> <span class="svc-badge svc-badge--time"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 15.5 14"></polyline></svg>{c.time}</span> <span class="svc-badge svc-badge--ins">{c.ins}</span> </div> <div class="svc-cta">Mehr erfahren <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div> </div> </a>
-        ))}
-      </div>
+      <Fragment set:html={therapyPhotoCardsHtml(therapien, (slug) => `/therapien/${slug}/`)} />
       <p style="margin:22px 0 0;font-size:15px;line-height:1.6;color:var(--mid);max-width:72ch">Geht es dir vor allem um Verspannungen und nicht um eine ganze Behandlungsserie? Angebot, Dauer und Preise stehen auf der Seite <a href="/massage-luzern/" style="color:var(--brand-black);font-weight:700">Massage in Luzern</a>, die Warteliste läuft dort genauso.</p>
     </div>
   </section>

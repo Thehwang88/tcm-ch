@@ -30,3 +30,20 @@ a.sg-cro-therapy-card{color:inherit!important;text-decoration:none!important}
 @media(max-width:1050px){.sg-cro-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:767px){.sg-cro-section{padding:36px 16px}.sg-cro-heading{margin-bottom:19px}.sg-cro-grid{gap:11px}.sg-cro-card{min-height:134px;padding:17px 16px}.sg-cro-card h3{font-size:16px}.sg-cro-card p{font-size:13px}.sg-cro-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.sg-cro-grid{grid-template-columns:1fr}.sg-cro-card{min-height:auto;gap:7px}.sg-cro-therapy-card{min-height:118px!important}.sg-cro-links{grid-template-columns:1fr}.sg-cro-booking>a{width:100%;box-sizing:border-box}}
+/* Therapie-Fotokarten: gleiche Optik wie #s-behandlungen auf der Startseite (src/lib/therapy-photo-cards.ts). */
+.tfk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}
+a.tfk-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid #E1E7EC;border-radius:18px;background:#fff;color:inherit!important;text-decoration:none!important;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+a.tfk-card:hover{border-color:#B7CADB;box-shadow:0 9px 26px rgba(14,36,52,.08);transform:translateY(-2px)}
+a.tfk-card:focus-visible{outline:3px solid #1A73E8;outline-offset:3px}
+.tfk-photo{display:block;aspect-ratio:8/5;flex-shrink:0;overflow:hidden}
+.tfk-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.tfk-body{display:flex;flex:1;flex-direction:column;gap:7px;min-width:0;padding:16px 17px 17px}
+.tfk-card h3{margin:0;font-size:clamp(19px,1.55vw,23px);font-weight:800;letter-spacing:-.03em;line-height:1.2;color:#111A1C}
+.tfk-card p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.9em;margin:0;font-size:14px;line-height:1.45;color:#586876}
+.tfk-cta{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:10px;color:#555B59;font-size:14px;line-height:1.3;font-weight:600}
+.tfk-cta svg{flex:0 0 14px;color:#1A73E8;transition:transform .18s ease}
+.tfk-card:hover .tfk-cta svg{transform:translateX(2px)}
+.tfk-more>.tfk-grid{padding:18px}
+@media(max-width:1050px){.tfk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tfk-grid{grid-template-columns:minmax(0,1fr);gap:10px}a.tfk-card{display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);min-height:144px;border-radius:15px}.tfk-photo{position:relative;aspect-ratio:auto;min-height:144px}.tfk-photo img{position:absolute;inset:0}.tfk-body{padding:13px 14px;gap:5px}.tfk-card h3{font-size:clamp(17px,4.5vw,20px);line-height:1.22}.tfk-card p{min-height:0;font-size:13px;line-height:1.4}.tfk-cta{padding-top:7px;font-size:13px}.tfk-more>.tfk-grid{padding:12px}}
+@media(prefers-reduced-motion:reduce){a.tfk-card,.tfk-cta svg{transition:none}a.tfk-card:hover{transform:none}}
