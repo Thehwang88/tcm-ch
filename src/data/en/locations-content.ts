@@ -288,6 +288,6 @@ export const locationContent: Record<string, LocationContent> = {
 };
 
 /** Default therapy set (DE slugs) for clinics without a standorte.ts entry; mapped to EN therapies by deSlug. */
-export const DEFAULT_THERAPIES = ['akupunktur', 'schroepfen', 'tuina', 'kraeutertherapie', 'moxibustion', 'elektroakupunktur'];
+export const DEFAULT_THERAPIES = ['akupunktur', 'gesichtsakupunktur', 'schroepfen', 'tuina', 'akupressur', 'shiatsu', 'gua-sha', 'physiotherapie', 'kraeutertherapie', 'moxibustion', 'elektroakupunktur'];
 /** Default condition set (DE slugs) for clinics without a standorte.ts entry. */
 export const DEFAULT_CONDITIONS = ['rueckenschmerzen', 'nackenschmerzen', 'migraene', 'schlafprobleme', 'stress-burnout', 'kinderwunsch'];

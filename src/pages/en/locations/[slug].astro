@@ -16,7 +16,9 @@ import ClinicalLead from '../../../components/en/ClinicalLead.astro';
 import { getStandort, waHref } from '../../../data/standorte';
 import { site } from '../../../data/site';
 import { clinics, enLocationPath, formatHours, locationImages, isRedirectedClinic, mapsPlaceUrl, mapsDirectionsUrl, type Clinic } from '../../../data/locations';
-import { therapies, enTherapyPath, therapyImages } from '../../../data/therapies';
+import { therapies, enTherapyPath } from '../../../data/therapies';
+import { enHome } from '../../../data/en-home-mirror';
+import { therapyPhotoCardsHtml } from '../../../lib/therapy-photo-cards';
 import { conditions, enConditionPath } from '../../../data/conditions';
 import { symptomCards } from '../../../data/symptom-cards';
 import { PLANNED_PRESELECT } from '../../../data/standort-optionen';
@@ -58,6 +60,12 @@ const hero = content.hero
 // ── Therapies / conditions offered here (DE slugs → EN pages; DE-only conditions link to the DE page, labelled) ──
 const therapySlugs = de?.therapien ?? DEFAULT_THERAPIES;
 const offeredTherapies = therapySlugs.map((d) => therapies.find((t) => t.deSlug === d)).filter(Boolean) as typeof therapies;
+// Photo cards as on /en/ («How we treat.»): name and one-liner come from the EN homepage; the others get a short line here (two lines on the card).
+const shortText: Record<string, string> = { kraeutertherapie: 'Individually prepared herbal formulas.', moxibustion: 'Warmth applied to specific points.', elektroakupunktur: 'Acupuncture with a gentle electric pulse.' };
+const homeText = new Map([...enHome.therapies.matchAll(/href="\/en\/therapies\/([^"/]+)\/"[\s\S]*?class="svc-name">([^<]+)<[\s\S]*?class="svc-tagline">([^<]+)</g)].map((m) => [m[1], { name: m[2], tagline: m[3] }]));
+if (homeText.size !== 8) throw new Error('EN location: expected 8 therapy cards in en-home-mirror.ts, found ' + homeText.size);
+const therapyByDe = (d: string) => offeredTherapies.find((t) => t.deSlug === d)!;
+const therapyText = (d: string) => { const t = therapyByDe(d); return { ...(homeText.get(t.slug) ?? { name: t.name, tagline: shortText[d] ?? t.summary }), cta: 'Learn more' }; };
 const conditionSlugs = de?.beschwerden ?? DEFAULT_CONDITIONS;
 const offeredConditions = conditionSlugs.map((d) => {
   const en = conditions.find((c) => c.deSlug === d);
@@ -213,19 +221,13 @@ const schema = underReview || (id === 'luzern' && planned && !street) ? [breadcr
   {!planned && <Practitioners clinicId={id} clinicName={name} />}
   <ClinicalLead clinicId={id} />
 
+  <link rel="stylesheet" href="/sg-compact.css" />
   <section class="ev-section ev-section" id="therapies">
     <div class="wrap">
       <p class="ev-label">Treatments</p>
       <h2 class="ev-h2">{planned ? `Planned treatments in ${name}` : `Treatments in ${name}`}</h2>
       <p class="ev-sub">{planned ? 'The final range is confirmed at the opening. Each method is explained on its own page.' : 'What is offered here, and when each method is a sensible option. Each page explains the method, what a session is like and what the evidence says.'}</p>
-      <div class="ev-grid ev-grid--4">
-        {offeredTherapies.map((t) => (
-          <a class="ev-card ev-card--media" href={enTherapyPath(t.slug)}>
-            {therapyImages[t.slug] && <img src={therapyImages[t.slug].src} alt={therapyImages[t.slug].alt} width="1120" height="746" loading="lazy" decoding="async" />}
-            <div class="ev-card__body"><h3>{t.name}</h3><p>{t.summary}</p></div>
-          </a>
-        ))}
-      </div>
+      <Fragment set:html={therapyPhotoCardsHtml(offeredTherapies.map((t) => t.deSlug), (d) => enTherapyPath(therapyByDe(d).slug), { moreLabel: 'View more therapies', text: therapyText })} />
       <p class="ev-sub" style="margin:22px 0 0"><a href="/en/therapies/">All therapies</a></p>
     </div>
   </section>
