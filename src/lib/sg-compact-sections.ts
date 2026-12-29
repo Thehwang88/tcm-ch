@@ -2,6 +2,7 @@
 // Keeps all underlying educational pages discoverable, and makes booking primary.
 import { NETZ_BESCHWERDEN } from '../data/standorte';
 import { symptomCards } from '../data/symptom-cards';
+import { therapyPhotoCardsHtml } from './therapy-photo-cards';
 
 export const SG_THERAPIE_SLUGS = [
   'akupunktur', 'tuina', 'schroepfen', 'kraeutertherapie',
@@ -9,44 +10,21 @@ export const SG_THERAPIE_SLUGS = [
   'physiotherapie', 'massage',
 ] as const;
 
-const therapies = [
-  { slug: 'akupunktur', title: 'Akupunktur', copy: 'Gezielte Behandlung mit feinen Nadeln.' },
-  { slug: 'tuina', title: 'Tuina-Massage', copy: 'Manuelle Behandlung aus der chinesischen Medizin.' },
-  { slug: 'schroepfen', title: 'Schröpfen', copy: 'Traditionelle Methode mit Unterdruckgläsern.' },
-  { slug: 'kraeutertherapie', title: 'Chinesische Kräuter', copy: 'Individuell zusammengestellte Kräuterrezepturen.' },
-  { slug: 'gesichtsakupunktur', title: 'Gesichtsakupunktur' },
-  { slug: 'akupressur', title: 'Akupressur' },
-  { slug: 'shiatsu', title: 'Shiatsu' },
-  { slug: 'gua-sha', title: 'Gua Sha' },
-  { slug: 'physiotherapie', title: 'Physiotherapie' },
-  { slug: 'massage', title: 'Medizinische Massage' },
-];
 const esc = (s: string) => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const thref = (slug: string) => '/therapien/' + slug + '/?standort=st-gallen';
 const shref = (slug: string) => '/beschwerden/' + slug + '/?standort=st-gallen';
 
 export function sgTherapienCompactHtml(leaf: string): string {
-  if (therapies.length !== SG_THERAPIE_SLUGS.length ||
-      therapies.some((t,i) => t.slug !== SG_THERAPIE_SLUGS[i] ||
-        !(leaf.includes('href="/therapien/' + t.slug + '/"') ||
-          leaf.includes('href="/therapien/' + t.slug + '/?standort=st-gallen"')))) {
+  if (SG_THERAPIE_SLUGS.some(slug =>
+        !(leaf.includes('href="/therapien/' + slug + '/"') ||
+          leaf.includes('href="/therapien/' + slug + '/?standort=st-gallen"')))) {
     throw new Error('SG therapy URLs changed in legacy leaf; review compact cards');
   }
-  const cards = therapies.slice(0,4).map(t =>
-    '<a class="sg-cro-card sg-cro-therapy-card" href="' + thref(t.slug) + '">' +
-      '<h3>' + esc(t.title) + '</h3><p>' + esc(t.copy || '') + '</p>' +
-      '<span class="sg-cro-card-link">Zur Therapie <span aria-hidden="true">↗</span></span></a>'
-  ).join('');
-  const more = therapies.slice(4).map(t =>
-    '<a href="' + thref(t.slug) + '">' + esc(t.title) + ' <span aria-hidden="true">↗</span></a>'
-  ).join('');
   return '<section class="section sg-cro-section sg-cro-therapien" id="sg-therapien" aria-labelledby="sg-therapien-h">' +
-    '<div class="wrap"><div class="sg-cro-heading"><div class="section-label">Unsere Methoden</div>' +
+    '<div class="wrap"><div class="sg-cro-heading"><div class="section-label">Unsere Therapien</div>' +
     '<h2 class="section-title" id="sg-therapien-h">TCM-Therapien in <em>St. Gallen</em></h2>' +
     '<p>Die passende Behandlung wählen wir gemeinsam anhand deines Anliegens.</p></div>' +
-    '<div class="sg-cro-grid">' + cards + '</div>' +
-    '<details class="sg-cro-more" id="sg-more-therapien"><summary>Weitere Therapien ansehen <span aria-hidden="true">+</span></summary>' +
-      '<div class="sg-cro-links">' + more + '</div></details></div></section>';
+    therapyPhotoCardsHtml(SG_THERAPIE_SLUGS, thref, { moreId: 'sg-more-therapien' }) + '</div></section>';
 }
 
 const groups = [

@@ -19,10 +19,10 @@ import { herbstState } from '../../data/herbst-sg';
 const herbst = herbstState();
 import { clinics, isRedirectedClinic } from '../../data/locations';
 import { prefillStandort } from '../../data/form-prefill';
-import homeBody from '../../data/home-body.html?raw';
 import { getTherapeut, therapeuten, teamCardHtml, getPublicTherapistProfile } from '../../data/therapeuten';
 import { getStandort, standorte, NETZ_BESCHWERDEN } from '../../data/standorte';
 import { symptomCards } from '../../data/symptom-cards';
+import { therapyPhotoCardsHtml } from '../../lib/therapy-photo-cards';
 import { sgTherapienCompactHtml, sgBeschwerdenCompactHtml } from '../../lib/sg-compact-sections';
 import { hautLinksFor, hautLinksHtml } from '../../data/haut-links';
 import { ksLinksFor, ksLinksHtml } from '../../data/koerpersignale-links';
@@ -226,8 +226,7 @@ if (migrated) {
     const card = emanuela ? teamCardHtml(getPublicTherapistProfile(emanuela)) : '';
     const ph = outBody.indexOf('<div style="display:grid;grid-template-columns:1fr;gap:16px;margin:20px 0;max-width:300px">');
     if (card && ph >= 0) outBody = outBody.slice(0, ph) + '<div class="team-grid bf-therapist" style="max-width:360px;margin:20px 0">' + card + '</div>' + outBody.slice(endOfDiv(outBody, ph));
-    const hg0 = homeBody.indexOf('<div class="svc-grid">');
-    const homeGrid = hg0 >= 0 ? homeBody.slice(hg0, endOfDiv(homeBody, hg0)) : '';
+    const homeGrid = therapyPhotoCardsHtml(['akupunktur', 'gesichtsakupunktur', 'schroepfen', 'tuina', 'akupressur', 'shiatsu', 'gua-sha', 'physiotherapie'], (s) => `/therapien/${s}/`);
     const lg0 = outBody.indexOf('<div class="svc-grid">');
     if (homeGrid && lg0 >= 0) outBody = outBody.slice(0, lg0) + homeGrid + outBody.slice(endOfDiv(outBody, lg0));
   }
