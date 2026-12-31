@@ -272,8 +272,8 @@ export const standorte: Record<string, Standort> = {
     },
     hero: {
       banner: 'Standort Basel',
-      leadMobil: 'Steinenvorstadt 73, Basel. Anfragen auf Deutsch oder Englisch.',
-      lead: 'An der Steinenvorstadt 73 in Basel kannst du Akupunktur, Tuina oder Schröpfen anfragen.',
+      leadMobil: 'Akupunktur, Tuina und Schröpfen in der Basler Innenstadt.',
+      lead: 'Du bist unsicher, ob Akupunktur, Tuina oder Schröpfen zu dir passt? Beschreibe uns bei der Anfrage kurz dein Anliegen.',
       sub: 'Abrechnung über die Zusatzversicherung, je nach Kasse und Modell. Anfragen sind auf Deutsch und Englisch möglich.',
       image: '/images/basel-reception.webp',
       imageAlt: 'Symbolbild: Empfangsbereich einer TCM.ch Praxis',
@@ -410,7 +410,7 @@ export const standorte: Record<string, Standort> = {
     ],
     "hero": {
       "banner": "Standort Frauenfeld",
-      "lead": "Akupunktur in der Praxis Hwang an der Rheinstrasse 25.",
+      "lead": "Dein Termin für Akupunktur findet in der Praxis Hwang Frauenfeld statt.",
       "sub": "Du fragst über TCM.ch an. Wir koordinieren deinen Termin mit unserer Partnerpraxis in Frauenfeld. Dort behandeln dich Therapeut:innen mit Ausbildung und Praxiserfahrung in der Schweiz und in Südkorea.",
       "image": "/img/standorte/frauenfeld.webp",
       "imageAlt": "Praxis Hwang Frauenfeld, Rheinstrasse 25",
