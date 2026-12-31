@@ -272,8 +272,8 @@ export const standorte: Record<string, Standort> = {
     },
     hero: {
       banner: 'Standort Basel',
-      leadMobil: 'Mitten in der Basler Innenstadt.',
-      lead: 'Akupunktur und TCM mitten in der Basler Innenstadt, an der Steinenvorstadt.',
+      leadMobil: 'Akupunktur, Tuina und Schröpfen in der Basler Innenstadt.',
+      lead: 'Du bist unsicher, ob Akupunktur, Tuina oder Schröpfen zu dir passt? Beschreibe uns bei der Anfrage kurz dein Anliegen.',
       sub: 'Abrechnung über die Zusatzversicherung, je nach Kasse und Modell. Anfragen sind auf Deutsch und Englisch möglich.',
       image: '/images/basel-reception.webp',
       imageAlt: 'Symbolbild: Empfangsbereich einer TCM.ch Praxis',
@@ -294,7 +294,7 @@ export const standorte: Record<string, Standort> = {
       geo: { lat: 47.5528, lng: 7.5878 },
     },
     intro: {
-      body: '<h2>Deine TCM-Praxis in Basel</h2><p>Unsere Praxis für Akupunktur und Traditionelle Chinesische Medizin (TCM) in Basel liegt an der Steinenvorstadt 73. Behandelt wird nach demselben Prinzip wie an allen TCM.ch-Standorten: viel Zeit pro Termin und eine klare Diagnostik.</p><p>Der Ablauf ist überall gleich. Beim ersten Termin nehmen wir uns Zeit, hören zu, schauen Vorbefunde an und machen eine TCM-Diagnostik. Erst danach steht fest, ob <a href="/therapien/akupunktur/">Akupunktur</a>, <a href="/therapien/schroepfen/">Schröpfen</a>, <a href="/therapien/tuina/">Tuina</a> oder eine <a href="/therapien/kraeutertherapie/">Kräuterrezeptur</a> sinnvoll ist, und in welcher Reihenfolge. Wir sagen dir auch, wenn wir dir nicht weiterhelfen können, und verweisen dich dann weiter. Wie ein Termin Schritt für Schritt abläuft, was er kostet und was die Studien zu Akupunktur hergeben, steht ausführlich unter <a href="/wissen/tcm-basel-erfahrungen-ablauf/">Erfahrungen &amp; Ablauf</a>. Einen Überblick bietet auch unsere Seite zum <a href="/akupunktur-tcm-basel/">Ablauf einer Akupunktur-Behandlung</a>.</p><p>Anfragen sind auf Deutsch und Englisch möglich. Gerade bei Beschwerden und in der Anamnese ist es wichtig, sich möglichst genau ausdrücken zu können.</p><p>Was deine Zusatzversicherung übernimmt, hängt von Kasse und Modell ab; wir rechnen es dir vorher vor, mehr dazu unter <a href="/krankenkassen/">Krankenkasse</a> und <a href="/standorte/basel/kosten/">Akupunktur Kosten Basel</a>.</p>',
+      body: '<h2>Deine TCM-Praxis in Basel</h2><p>Unsere Praxis für Akupunktur und Traditionelle Chinesische Medizin (TCM) in Basel liegt an der Steinenvorstadt 73. Behandelt wird nach demselben Prinzip wie an allen TCM.ch-Standorten: viel Zeit pro Termin und eine klare Diagnostik.</p><p>Der Ablauf ist überall gleich. Beim ersten Termin nehmen wir uns Zeit, hören zu, schauen Vorbefunde an und machen eine TCM-Diagnostik. Erst danach steht fest, ob <a href="/therapien/akupunktur/">Akupunktur</a>, <a href="/therapien/schroepfen/">Schröpfen</a>, <a href="/therapien/tuina/">Tuina</a> oder eine <a href="/therapien/kraeutertherapie/">Kräuterrezeptur</a> sinnvoll ist, und in welcher Reihenfolge. Wir sagen dir auch, wenn wir dir nicht weiterhelfen können, und verweisen dich dann weiter. Wie ein Termin Schritt für Schritt abläuft, was er kostet und was die Studien zu Akupunktur hergeben, steht ausführlich unter <a href="/wissen/tcm-basel-erfahrungen-ablauf/">Erfahrungen &amp; Ablauf</a>. Einen Überblick bietet auch unsere Seite zum <a href="/akupunktur-tcm-basel/">Ablauf einer Akupunktur-Behandlung</a>.</p><p>Anfragen sind auf Deutsch und Englisch möglich. Gerade bei Beschwerden und in der Anamnese ist es wichtig, sich möglichst genau ausdrücken zu können.</p><p>Du möchtest zuerst wissen, was eine Sitzung kostet? Frag uns nach der geplanten Dauer und dem Betrag für den ersten Termin in Basel. Auf der Seite <a href="/standorte/basel/kosten/">Kosten der Akupunktur in Basel</a> siehst du, wie wir abrechnen. Was deine <a href="/krankenkassen/">Zusatzversicherung</a> davon übernimmt, klärst du mit deiner Kasse.</p>',
       einzugsgebiet: '<h2>Wo du uns in Basel findest</h2><p>Die Praxis liegt an der Steinenvorstadt 73, mitten in der Innenstadt, gut erreichbar aus Grossbasel und Kleinbasel, aus dem Gundeli, St. Johann, St. Alban und Bachletten sowie aus Riehen, Allschwil, Binningen, Münchenstein, Birsfelden und Reinach.</p><p>Ein Punkt, der Basel von anderen Städten unterscheidet: die Grenze. Aus Weil am Rhein, Lörrach und Grenzach-Wyhlen auf deutscher Seite und aus Saint-Louis, Hégenheim und Mulhouse auf französischer Seite ist die Basler Innenstadt oft schneller erreicht als das nächste grössere Zentrum im eigenen Land. Für Grenzgänger:innen, die ohnehin in Basel arbeiten, liegt ein Termin damit auf dem Arbeitsweg. Wie die Abrechnung in dem Fall läuft, steht unten im FAQ.</p>',
     },
     extraBlock: '<section class="section" id="einzugsgebiet"><div class="wrap"><div class="section-label">Einzugsgebiet</div><h2 class="section-title">Für Basel-Stadt und <em>Baselland</em></h2><p class="section-sub">Unsere Basler Praxis liegt in der Innenstadt und ist auch aus dem Baselbiet gut erreichbar, etwa aus Liestal oder Sissach mit der S-Bahn bis Basel SBB.</p><div class="cl-links" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;margin-bottom:22px"><a href="/akupunktur-tcm-basel/" class="cl-chip">Ablauf einer Behandlung</a><a href="/standorte/basel/kosten/" class="cl-chip">Kosten &amp; Krankenkasse</a><a href="/massage-basel/" class="cl-chip">Massage Basel</a><a href="/wissen/tcm-basel-erfahrungen-ablauf/" class="cl-chip">Erfahrungen &amp; Ablauf</a></div><div class="cl-links" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">' + ['Basel-Stadt','Riehen','Bettingen','Binningen','Allschwil','Münchenstein','Reinach','Muttenz','Pratteln','Oberwil','Therwil','Liestal','Sissach','Birsfelden'].map((o) => '<span class="cl-chip" style="cursor:default;display:inline-flex;align-items:center;padding:8px 12px;border:1px solid var(--border);border-radius:999px;background:#fff;line-height:1.2">' + o + '</span>').join('') + '</div></div></section>',
@@ -343,8 +343,8 @@ export const standorte: Record<string, Standort> = {
     ],
     hero: {
       banner: 'Standort Kreuzlingen',
-      lead: 'Persönliche TCM, die dich wirklich ernst nimmt.',
-      sub: 'Die Praxis Hwang an der Romanshornerstrasse 1 ist Partnerpraxis im TCM.ch Netzwerk. Deine Anfrage koordinieren wir über TCM.ch.',
+      lead: 'Dein Termin findet in der Praxis Hwang Kreuzlingen statt.',
+      sub: 'Du fragst über TCM.ch an, wir koordinieren den Termin mit unserer Partnerpraxis an der Romanshornerstrasse 1. Für die Anreise kannst du die Verbindungen über Kreuzlingen und Kreuzlingen Hafen vergleichen.',
       image: '/img/standorte/kreuzlingen.webp',
       imageAlt: 'Praxis Hwang Kreuzlingen, Romanshornerstrasse 1',
       locationHook: 'Praxis Hwang · Romanshornerstrasse 1, 8280 Kreuzlingen',
@@ -410,8 +410,8 @@ export const standorte: Record<string, Standort> = {
     ],
     "hero": {
       "banner": "Standort Frauenfeld",
-      "lead": "Zeit zum Zuhören, bevor wir behandeln.",
-      "sub": "Die Praxis Hwang an der Rheinstrasse 25 ist Partnerpraxis im TCM.ch Netzwerk: Therapeut:innen mit Ausbildung und Praxiserfahrung in der Schweiz und in Südkorea. Deine Anfrage koordinieren wir über TCM.ch.",
+      "lead": "Dein Termin für Akupunktur findet in der Praxis Hwang Frauenfeld statt.",
+      "sub": "Du fragst über TCM.ch an. Wir koordinieren deinen Termin mit unserer Partnerpraxis in Frauenfeld. Dort behandeln dich Therapeut:innen mit Ausbildung und Praxiserfahrung in der Schweiz und in Südkorea.",
       "image": "/img/standorte/frauenfeld.webp",
       "imageAlt": "Praxis Hwang Frauenfeld, Rheinstrasse 25",
       "locationHook": "Praxis Hwang · Rheinstrasse 25, 8500 Frauenfeld"
