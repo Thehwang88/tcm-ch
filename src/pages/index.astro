@@ -136,7 +136,7 @@ const homeHtmlStory = homeHtmlCards.replace(homeHeritageAnchor, homeHeritageHtml
 // Befristete Kampagne «Tage der offenen Tür» (src/data/oeffnungswoche.mjs): Banner über dem Hero, Hinweis im Gratis-Angebot doppelt
 // (regulär + Kampagne), damit Worker und Browser nach dem Ende ohne neuen Build die reguläre Fassung zeigen.
 const ow = kampagneSeite('/');
-const OW_NOTE = 'Ohne Behandlung. Eine spätere Therapie wird regulär verrechnet. Angebot bis 31.12.2026 an teilnehmenden Standorten.';
+const OW_NOTE = 'Ohne Behandlung. Eine spätere Therapie wird regulär verrechnet. Angebot bis 31.01.2027 an teilnehmenden Standorten.';
 if (ow && homeHtmlStory.split(OW_NOTE).length !== 2) throw new Error('index.astro: Hinweis im Gratis-Angebot nicht gefunden');
 const homeHtml = ow ? homeHtmlStory.replace(OW_NOTE, owText(OW_NOTE, ow.hinweis)) : homeHtmlStory;
 ---
