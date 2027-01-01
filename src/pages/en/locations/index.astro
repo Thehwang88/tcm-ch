@@ -19,7 +19,7 @@ const itemListLd = {
   itemListElement: clinics.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: `Acupuncture & TCM in ${c.name}`, url: `https://tcm.ch${enLocationPath(c.id)}` })),
 };
 const esc = (s: string) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const mainIds = ['zuerich-bahnhofstrasse','zuerich-oerlikon','zuerich-hoengg','st-gallen','winterthur-marktgasse','basel','bern'] as const;
+const mainIds = ['zuerich-oerlikon','zuerich-bahnhofstrasse','zuerich-hoengg','st-gallen','winterthur-marktgasse','basel','bern'] as const;
 // Includes a planning-only editorial row (Zug); not part of the clinic/booking registry.
 const additionalIds = ['frauenfeld','kreuzlingen','bottighofen','wil','rorschach','luzern','zug'] as const;
 const displayName: Record<string,string> = { 'winterthur-marktgasse': 'Winterthur' };

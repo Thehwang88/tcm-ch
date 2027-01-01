@@ -36,7 +36,7 @@ if (!rawBody.includes(ZH_STANDORTE)) throw new Error('akupunktur-tcm-zuerich: St
 // Zürich-specific rendering of the same minimal homepage location-card design.
 // Keep the existing zh_standort_card_click engagement event on every clickable surface.
 // Booking stays IN this Zürich funnel; the existing form and conversion tracking are untouched.
-const ZH_CLINIC_IDS = ['zuerich-bahnhofstrasse', 'zuerich-oerlikon', 'zuerich-hoengg'] as const;
+const ZH_CLINIC_IDS = ['zuerich-oerlikon', 'zuerich-bahnhofstrasse', 'zuerich-hoengg'] as const;
 const escCard = (s: string) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const pin = '<svg class="home-loc-pin" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>';
 const zhCards = '<div class="sc-grid sc-grid--3 zh-home-loc-grid">' +
@@ -96,7 +96,7 @@ const owErsetze = (html: string, alt: string, neu: string) => {
 const mitKampagne = (html: string) => {
   if (!ow) return html;
   const E = '<span class="lsr-eyebrow">', L = '<p class="lsr-lead">', M = '<p class="lsr-lead zh-hero-mobile-summary">';
-  const eyebrow = 'TCM.ch Netzwerk · Zürich', lead = 'Drei Standorte in Zürich: Bahnhofstrasse, Oerlikon und Höngg. Wir helfen dir, die passende Praxis und einen Termin zu finden.', mobil = 'Wir finden den passenden Standort und Termin für dich.';
+  const eyebrow = 'TCM.ch Netzwerk · Zürich', lead = 'Drei Standorte in Zürich: Oerlikon, Bahnhofstrasse und Höngg. Wir helfen dir, die passende Praxis und einen Termin zu finden.', mobil = 'Wir finden den passenden Standort und Termin für dich.';
   const cta = `placement:'hero'})">Termin anfragen</a>`, sub = '<p class="kf-kopf-sub">Wir melden uns mit einem passenden Termin an einem unserer Zürcher Standorte.</p>';
   const kopf = '<div class="kf-kopf"><h3 class="kf-h inline-form-title">Termin bei TCM.ch finden</h3>';
   let h = owErsetze(html, E + eyebrow + '</span>', E + owText(eyebrow, ow.hero.eyebrow) + '</span>');
@@ -122,7 +122,7 @@ if (endCtaAt < 0) throw new Error('akupunktur-tcm-zuerich: End-CTA nicht gefunde
 
 const title = 'TCM & Akupunktur Zürich: Chinesische Medizin | TCM.ch';
 const description =
-  'TCM und Akupunktur in Zürich: Vergleiche Bahnhofstrasse, Oerlikon und Höngg. Wähle deine Praxis oder frage den nächsten passenden Termin an.';
+  'TCM und Akupunktur in Zürich: Vergleiche Oerlikon, Bahnhofstrasse und Höngg. Wähle deine Praxis oder frage den nächsten passenden Termin an.';
 
 const schema = [
   // Hub = Zürcher Netzwerk-Übersicht, KEINE eigene physische Praxis: CollectionPage über die
@@ -141,8 +141,8 @@ const schema = [
     mainEntity: {
       '@type': 'ItemList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'TCM.ch Bahnhofstrasse – Bahnhofstrasse 37, 8001 Zürich', url: 'https://tcm.ch/standorte/zuerich-bahnhofstrasse/' },
-        { '@type': 'ListItem', position: 2, name: 'TCM.ch Oerlikon – Ohmstrasse 14, 8050 Zürich', url: 'https://tcm.ch/standorte/zuerich-oerlikon/' },
+        { '@type': 'ListItem', position: 1, name: 'TCM.ch Oerlikon – Ohmstrasse 14, 8050 Zürich', url: 'https://tcm.ch/standorte/zuerich-oerlikon/' },
+        { '@type': 'ListItem', position: 2, name: 'TCM.ch Bahnhofstrasse – Bahnhofstrasse 37, 8001 Zürich', url: 'https://tcm.ch/standorte/zuerich-bahnhofstrasse/' },
         { '@type': 'ListItem', position: 3, name: 'Zürich Höngg – Praxis Hwang, Partnerpraxis im TCM.ch Netzwerk', url: 'https://tcm.ch/standorte/zuerich-hoengg/' },
       ],
     },
@@ -162,7 +162,7 @@ const schema = [
     mainEntity: [
       { '@type': 'Question', name: 'Wie findet ihr die passende Zürcher Praxis für mich?', acceptedAnswer: { '@type': 'Answer', text: 'Sag uns einfach, wo du in Zürich einen Termin suchst und was dir wichtig ist - nächste Praxis oder schnellster Termin. Wir schlagen dir den passenden Standort vor.' } },
       { '@type': 'Question', name: 'Kann ich einfach den nächsten freien Termin anfragen?', acceptedAnswer: { '@type': 'Answer', text: 'Ja. Wähle im Formular «Schnellster Termin» oder nutze den Shortcut «Nächsten Termin finden» - wir suchen den frühesten freien Termin an unseren Zürcher Standorten.' } },
-      { '@type': 'Question', name: 'Kann ich aus jedem Zürcher Quartier anfragen?', acceptedAnswer: { '@type': 'Answer', text: 'Ja. Unsere Praxen an der Bahnhofstrasse, in Oerlikon und in Höngg verteilen sich über die Stadt. Sag uns dein Quartier, wir schlagen dir die passende Praxis vor.' } },
+      { '@type': 'Question', name: 'Kann ich aus jedem Zürcher Quartier anfragen?', acceptedAnswer: { '@type': 'Answer', text: 'Ja. Unsere Praxen in Oerlikon, an der Bahnhofstrasse und in Höngg verteilen sich über die Stadt. Sag uns dein Quartier, wir schlagen dir die passende Praxis vor.' } },
       { '@type': 'Question', name: 'Werden die Kosten von der Zusatzversicherung übernommen?', acceptedAnswer: { '@type': 'Answer', text: 'Akupunktur und TCM laufen über die Zusatzversicherung, nicht über die Grundversicherung. Unsere Therapeut:innen sind EMR- und ASCA-anerkannt; je nach Kasse und Modell werden häufig 80 bis 100 Prozent übernommen. Wir prüfen deine Deckung kostenlos vor dem ersten Termin.' } },
       { '@type': 'Question', name: 'Was passiert, wenn am nächsten Standort nichts frei ist?', acceptedAnswer: { '@type': 'Answer', text: 'Dann bieten wir dir den nächsten freien Termin an einem anderen Zürcher Standort an. Du entscheidest, ob du lieber wartest oder ausweichst.' } },
     ],

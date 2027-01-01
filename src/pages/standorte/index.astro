@@ -8,7 +8,7 @@ import { mapsDirectionsUrl } from '../../data/locations';
 // partner / additional locations remain crawlable in a collapsed native disclosure.
 // All booking / contact form logic and analytics events remain untouched.
 const esc = (s: string) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const mainIds = ['zuerich-bahnhofstrasse','zuerich-oerlikon','zuerich-hoengg','st-gallen','winterthur-marktgasse','basel','bern'] as const;
+const mainIds = ['zuerich-oerlikon','zuerich-bahnhofstrasse','zuerich-hoengg','st-gallen','winterthur-marktgasse','basel','bern'] as const;
 // Includes planning-only editorial rows (Zug, Goldküste); not part of the clinic/booking registry.
 const additionalIds = ['frauenfeld','kreuzlingen','bottighofen','wil','rorschach','luzern','zug','goldkueste'] as const;
 const displayName: Record<string,string> = { 'winterthur-marktgasse': 'Winterthur Marktgasse' };

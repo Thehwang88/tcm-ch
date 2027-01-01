@@ -183,7 +183,7 @@ export function renderKontaktForm(o: KontaktFormOpts): string {
   // One native global selector with clinic/partner groups. No additional input,
   // no shadow selection state: canonical values, prefills, offer gates and events
   // follow the existing shared handler. Luzern uses its dedicated waitlist.
-  const MAIN_LOCATION_IDS = ['zuerich-bahnhofstrasse', 'zuerich-oerlikon', 'zuerich-hoengg', 'winterthur-marktgasse', 'st-gallen', 'basel', 'bern'];
+  const MAIN_LOCATION_IDS = ['zuerich-oerlikon', 'zuerich-bahnhofstrasse', 'zuerich-hoengg', 'winterthur-marktgasse', 'st-gallen', 'basel', 'bern'];
   const SECONDARY_LOCATION_IDS = ['frauenfeld', 'kreuzlingen', 'bottighofen', 'wil', 'rorschach'];
   const globalOpts = fixed ? [] : globalOptions();
   const allVisibleOpts = [...MAIN_LOCATION_IDS, ...SECONDARY_LOCATION_IDS, 'andere']
