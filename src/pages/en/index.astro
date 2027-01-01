@@ -41,7 +41,7 @@ const cityCards = cityIds.map(id => {
  const m=meta[id],hub=id==='zuerich-hub',c=clinicById(hub?'zuerich-oerlikon':id),planned=c.status!=='operational';
  const href=hub?'/en/acupuncture-zurich/':enLocationPath(c.id);
  const img=m.image??c.bild?.src;
- const address=hub?'Three Zürich clinics to choose from':c.street&&c.postalCode?c.street+', '+c.postalCode+' '+c.city:'Central Switzerland · Opening 2027';
+ const address=hub?'Oerlikon · Bahnhofstrasse · Höngg':c.street&&c.postalCode?c.street+', '+c.postalCode+' '+c.city:'Central Switzerland · Opening 2027';
  const hours=planned?'Opening 2027 · Waitlist':c.openingHours.length?c.openingHours.map(x=>esc(x.replace(/Mo/g,'Mon').replace(/Fr/g,'Fri').replace(/Sa/g,'Sat').replace(/-/g,'–'))).join('<br>'):'Hours on request';
  const visual=img?'<img class="home-loc-img" src="'+esc(img)+'" alt="'+esc(m.illustration?'Illustration of TCM.ch '+m.name:'TCM.ch '+m.name)+'" width="1200" height="675" loading="lazy" decoding="async">':'<span class="home-loc-upcoming-visual" aria-hidden="true"><span>TCM.CH</span><strong>'+esc(m.name)+'</strong></span>';
  const badge=m.illustration?'<span class="home-loc-visual-note">Illustration</span>':'';

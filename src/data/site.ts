@@ -16,8 +16,8 @@ export const site = {
 
 // Publicly promoted TCM.ch locations (historical Münzgasse slug redirects to Marktgasse).
 export const standorte = [
-  { id: 'zuerich-bahnhofstrasse', label: 'Zürich Bahnhofstrasse' },
   { id: 'zuerich-oerlikon', label: 'Zürich Oerlikon' },
+  { id: 'zuerich-bahnhofstrasse', label: 'Zürich Bahnhofstrasse' },
   { id: 'zuerich-hoengg', label: 'Zürich Höngg' },
   { id: 'winterthur-marktgasse', label: 'Winterthur Marktgasse' },
   { id: 'frauenfeld', label: 'Frauenfeld' },

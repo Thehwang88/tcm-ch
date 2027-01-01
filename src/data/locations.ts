@@ -202,7 +202,10 @@ export const clinics: Clinic[] = [
 export const HWANG_WINTERTHUR_URL = 'https://www.hwang.ch/standorte/winterthur';
 export const REDIRECTED_CLINICS = new Set(['winterthur-muenzgasse']);
 export const isRedirectedClinic = (id: string) => REDIRECTED_CLINICS.has(id);
-export const publicClinics = clinics.filter((c) => !c.vorVertrag && !REDIRECTED_CLINICS.has(c.id));
+// Shared public menus and forms. Keep the source registry and explicit selections intact.
+const publicOrder = (c: Clinic) => c.id === 'zuerich-oerlikon' ? 0 : c.id === 'zuerich-bahnhofstrasse' ? 1 : c.id === 'zuerich-hoengg' ? 2 : 3;
+export const publicClinics = clinics.filter((c) => !c.vorVertrag && !REDIRECTED_CLINICS.has(c.id))
+  .sort((a, b) => publicOrder(a) - publicOrder(b));
 
 // Conditions patients most commonly come for. Linked to the DE /beschwerden
 // deep pages for now (EN equivalents not built yet). ids = DE symptom slugs.

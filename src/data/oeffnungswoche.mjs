@@ -139,7 +139,7 @@ const EN_WUNSCH = 'I would like a free 30-minute introductory consultation if av
 const enStandort = (slug, clinic, hero) => zuerichEn(clinic, hero, { ziel: '#appointment', wish: true, submit: `#en-location-form-${slug} .ev-btn__label` });
 const funnelDe = zuerich('unsere TCM-Praxen in Zürich', {
   eyebrow: `Tage der offenen Tür · ${ZEITRAUM.kurz}`,
-  lead: 'Drei Standorte in Zürich: Bahnhofstrasse, Oerlikon und Höngg. Lerne unsere Praxen während unserer Tage der offenen Tür persönlich kennen.',
+  lead: 'Drei Standorte in Zürich: Oerlikon, Bahnhofstrasse und Höngg. Lerne unsere Praxen während unserer Tage der offenen Tür persönlich kennen.',
   leadMobil: 'Lerne unsere Zürcher Praxen jetzt persönlich kennen.',
 });
 export const SEITEN = {
@@ -183,7 +183,7 @@ export const SEITEN = {
     formular: {},
   },
   '/en/acupuncture-zurich/': zuerichEn('our TCM clinics in Zurich', {
-    lead: 'Three locations in Zürich: Bahnhofstrasse, Oerlikon and Höngg. Discover our clinics during our open days, in English.',
+    lead: 'Three locations in Zürich: Oerlikon, Bahnhofstrasse and Höngg. Discover our clinics during our open days, in English.',
     leadMobil: 'Discover our Zürich clinics during our open days.',
   }, { ziel: '#zh-funnel', msg: { sel: '#en-zurich-form [name="anliegen"]', text: EN_WUNSCH }, submit: '#en-zurich-form .ev-btn__label' }),
   // Englische Standortseiten: Hero-Text bleibt der reguläre aus locations-content.ts, ergänzt um einen Satz (ZurichClinicMirror).
