@@ -1,6 +1,6 @@
 // Test: QR-Hilfsseiten /qr/ (Google-Bewertungen). Nach `npm run build`:
 //   node scripts/test-qr.mjs [dist] [screenshot-ordner]
-// Prüft: genau 7 Standorte (Marke, Adresse, Link wie verifiziert), noindex, nicht in der Sitemap,
+// Prüft: genau 8 Standorte (Marke, Adresse, Link wie verifiziert), noindex, nicht in der Sitemap,
 // /QR-Weiterleitung, keine verbotenen Elemente, QR-Payloads (PNG + gerendertes SVG) automatisch
 // dekodiert = reviewUrl, mobil 390 px: Auswahl → Standort → zurück, zuletzt gewählt, Kopieren,
 // Teilen (nativ + Fallback), Download, Druckansicht. Alle externen Requests blockiert.
@@ -20,14 +20,15 @@ const EXPECT = [
   ['hwang-oerlikon', 'Praxis Hwang', 'Zürich Oerlikon', 'Schulstrasse 3', '8050 Zürich', 'https://g.page/r/CWvCIjz1UVjqEBM/review'],
   ['tcm-st-gallen', 'TCM.ch', 'St. Gallen', 'Oberer Graben 22', '9000 St. Gallen', 'https://g.page/r/CceZScux5dkEEBM/review'],
   ['tcm-basel', 'TCM.ch', 'Basel', 'Steinenvorstadt 73', '4051 Basel', 'https://g.page/r/CTWwHST7OMRkEBM/review'],
+  ['tcm-bern', 'TCM.ch', 'Bern', 'Marktgasse 50', '3011 Bern', 'https://g.page/r/Cc-8v24uT1zEEBM/review'],
   ['tcm-zuerich-bahnhofstrasse', 'TCM.ch', 'Zürich Bahnhofstrasse', 'Bahnhofstrasse 37', '8001 Zürich', 'https://g.page/r/CSnM49Ef7r1uEBM/review'],
 ];
 
 console.log('\nDaten');
-ok(REVIEW_LOCATIONS.length === 7, 'genau 7 Standorte');
+ok(REVIEW_LOCATIONS.length === 8, 'genau 8 Standorte');
 ok(JSON.stringify(REVIEW_LOCATIONS.map((l) => [l.id, l.brand, l.name, l.street, l.zipCity, l.reviewUrl])) === JSON.stringify(EXPECT), 'ids, Marken, Standorte, Adressen und Links wie verifiziert');
 ok(REVIEW_LOCATIONS.every((l) => !l.reviewUrl || /^https:\/\/g\.page\/r\/[A-Za-z0-9_-]+\/review$/.test(l.reviewUrl)), 'nur direkte g.page-Bewertungslinks (keine Maps-/Kurz-/Fremd-URLs)');
-ok(!REVIEW_LOCATIONS.some((l) => /Ohmstrasse|Marktgasse|Bellevue/i.test(l.street + l.name)), 'Abgrenzung: kein TCM.ch Oerlikon/Marktgasse, kein Bellevue');
+ok(!REVIEW_LOCATIONS.some((l) => /Ohmstrasse|Marktgasse 78|Bellevue/i.test(l.street + l.name)), 'Abgrenzung: kein TCM.ch Oerlikon/Winterthur Marktgasse, kein Bellevue');
 
 console.log('\nOhne verifizierten Link (Unit-Test, Astro-Container)');
 {
@@ -93,7 +94,7 @@ const noOverflow = (pg) => pg.evaluate(() => document.documentElement.scrollWidt
 let pg = await newPage(false);
 await pg.goto(origin + '/qr/', { waitUntil: 'load' });
 const list = await pg.evaluate(() => [...document.querySelectorAll('.qr-group')].map((g) => ({ brand: g.querySelector('h2').textContent, items: [...g.querySelectorAll('.qr-item')].map((a) => a.innerText.replace(/\s+/g, ' ').trim()) })));
-ok(list.length === 2 && list[0].brand === 'Praxis Hwang' && list[1].brand === 'TCM.ch' && list[0].items.length === 4 && list[1].items.length === 3, 'Auswahl: 2 Marken, 4 + 3 Standorte', JSON.stringify(list));
+ok(list.length === 2 && list[0].brand === 'Praxis Hwang' && list[1].brand === 'TCM.ch' && list[0].items.length === 4 && list[1].items.length === 4, 'Auswahl: 2 Marken, 4 + 4 Standorte', JSON.stringify(list));
 ok(EXPECT.every((e) => list.flatMap((g) => g.items).some((t) => t.includes(e[2]) && t.includes(e[3]) && t.includes(e[4]))), 'jeder Eintrag mit Stadt + vollständiger Adresse');
 ok(await pg.$eval('#qr-last', (e) => e.hidden && getComputedStyle(e).display === 'none' && e.getBoundingClientRect().height === 0), 'ohne Verlauf kein «Zuletzt gewählt» (auch nicht als leere Fläche)');
 ok(await noOverflow(pg), 'Auswahl ohne horizontales Scrollen');
@@ -168,7 +169,7 @@ await pg.waitForFunction(() => document.querySelector('.qr-status').textContent.
 ok((await pg.evaluate(() => navigator.clipboard.readText())) === 'https://g.page/r/CWvCIjz1UVjqEBM/review', 'Teilen ohne native Freigabe: Fallback kopiert den Link');
 await pg.close();
 
-// Alle sieben Ansichten: gerenderter QR = Link
+// Alle acht Ansichten: gerenderter QR = Link
 pg = await newPage(false);
 for (const l of REVIEW_LOCATIONS) {
   await pg.goto(origin + '/qr/' + l.id + '/', { waitUntil: 'load' });

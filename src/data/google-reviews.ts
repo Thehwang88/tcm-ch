@@ -1,7 +1,7 @@
 // Google-Bewertungslinks je Standort — Quelle fuer /qr/ (QR-Hilfsseiten, noindex).
 //
-// Genau diese sieben Standorte. Jeder reviewUrl ist der direkte Link aus dem Google
-// Business Profile («Um Rezensionen bitten»), geprueft am 10.11.2026: er leitet auf
+// Genau diese acht Standorte. Jeder reviewUrl ist der direkte Link aus dem Google
+// Business Profile («Um Rezensionen bitten»), geprueft am checkedAt-Datum: er leitet auf
 // Googles Bewertungsseite derselben Praxis weiter (Place-ID → CID = mapsCid).
 //
 // Regeln:
@@ -43,6 +43,8 @@ export const REVIEW_LOCATIONS: ReviewLocation[] = [
     reviewUrl: 'https://g.page/r/CceZScux5dkEEBM/review', mapsCid: '349562997880494535', checkedAt: '2026-11-10' },
   { id: 'tcm-basel', brand: 'TCM.ch', name: 'Basel', street: 'Steinenvorstadt 73', zipCity: '4051 Basel',
     reviewUrl: 'https://g.page/r/CTWwHST7OMRkEBM/review', mapsCid: '7260991150521954357', checkedAt: '2026-11-10' },
+  { id: 'tcm-bern', brand: 'TCM.ch', name: 'Bern', street: 'Marktgasse 50', zipCity: '3011 Bern',
+    reviewUrl: 'https://g.page/r/Cc-8v24uT1zEEBM/review', mapsCid: '14149271190136405199', checkedAt: '2027-01-02' },
   { id: 'tcm-zuerich-bahnhofstrasse', brand: 'TCM.ch', name: 'Zürich Bahnhofstrasse', street: 'Bahnhofstrasse 37', zipCity: '8001 Zürich',
     reviewUrl: 'https://g.page/r/CSnM49Ef7r1uEBM/review', mapsCid: '7979795935203150889', checkedAt: '2026-11-10' },
 ];
